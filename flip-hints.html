@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rehave Flip Hints</title>
+<meta name="description" content="Ways to show shoppers there is info on the back of a tap-to-flip product card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,900&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+/* Rehave: indicator ideas for the tap-the-photo flip card (flip-mobile.html option 2). Standalone demo page. */
+:root {
+  --ink: #2e1f3d; --ink2: #6b5a7b; --plum: #7d5a9b; --plum-d: #5b3f78; --blush: #b48ad6; --bg: #fdfaff;
+  --line: #e6daf1; --grad: linear-gradient(90deg, #b48ad6, #7d5a9b); --red: #e2403d; --soft: #f6effb; --was: #a996b8;
+  --serif: "Fraunces", Georgia, serif; --ease: cubic-bezier(.2,.8,.2,1); --cw: min(64vw, 250px);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 120px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 "DM Sans", system-ui, sans-serif; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+h2, h4, p, ul { margin: 0; }
+.serif { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.02em; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 810px) { .wrap { padding: 0 32px; } }
+
+/* ---------- page chrome ---------- */
+.top { position: sticky; top: 0; z-index: 40; background: rgba(253,250,255,.9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.top .r1 { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 56px; }
+.brand { font: italic 400 24px/1 var(--serif); color: var(--plum-d); white-space: nowrap; }
+.brand small { margin-left: 8px; font: 700 10px/1 "DM Sans"; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); font-style: normal; }
+.bag { position: relative; display: grid; place-items: center; width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; background: #fff; border: 1px solid var(--line); }
+.bag svg { width: 18px; height: 18px; fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.bag b { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--red); color: #fff; font-size: 10px; line-height: 18px; text-align: center; transform: scale(0); transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+.bag b.on { transform: scale(1); }
+.jump { position: relative; display: flex; gap: 6px; padding: 0 0 10px; overflow-x: auto; scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { flex-shrink: 0; display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 4px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 12px; font-weight: 600; color: var(--ink2); text-decoration: none; white-space: nowrap; }
+.jump a b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--soft); color: var(--plum-d); font-size: 12px; }
+.jump a.cur { border-color: var(--plum); color: var(--plum-d); }
+.jump a.cur b { background: var(--grad); color: #fff; }
+
+.intro { padding: 40px 0 8px; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--plum); }
+h1 { margin: 10px 0 0; font-size: clamp(36px, 9vw, 64px); line-height: 1.02; letter-spacing: -.045em; font-weight: 500; }
+h1 em { color: var(--plum); }
+.lead { margin-top: 14px; max-width: 620px; font-size: 16px; color: var(--ink2); }
+.lead b { color: var(--ink); }
+
+.opt { padding: 44px 0 8px; border-top: 1px solid var(--line); margin-top: 36px; }
+.opt-h { display: grid; grid-template-columns: 52px 1fr; gap: 4px 14px; align-items: start; }
+.num { grid-row: span 2; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 18px; background: var(--grad); color: #fff; font: italic 500 24px/1 var(--serif); box-shadow: 0 8px 18px rgba(125,90,155,.28); }
+.opt h2 { font-size: 26px; line-height: 1.1; letter-spacing: -.03em; font-weight: 600; }
+.rec { display: inline-block; margin-left: 6px; padding: 3px 9px; border-radius: 999px; background: #e9f6ec; color: #2f7a43; font: 700 11px/1.4 "DM Sans"; letter-spacing: .04em; text-transform: uppercase; vertical-align: middle; }
+.how { font-size: 15px; color: var(--ink2); }
+.how b { color: var(--ink); }
+.pc { display: grid; gap: 4px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--ink2); }
+.pc li { display: flex; gap: 8px; }
+.pc li::before { flex-shrink: 0; width: 18px; font-weight: 900; }
+.pc .y::before { content: "\2713"; color: #2f7a43; }
+.pc .n::before { content: "\2715"; color: var(--red); }
+@media (min-width: 700px) { .pc { grid-template-columns: 1fr 1fr; } }
+.reset { margin-top: 12px; height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--plum-d); font-size: 12px; font-weight: 700; }
+
+.rail { display: flex; gap: 14px; margin: 18px -16px 0; padding: 10px 16px 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { flex: 0 0 var(--cw); scroll-snap-align: start; }
+@media (min-width: 810px) { .rail { margin: 18px -32px 0; padding: 10px 32px 24px; } }
+
+/* ---------- card + flip (tap the photo) ---------- */
+.c { position: relative; min-width: 0; perspective: 1200px; isolation: isolate; }
+.inner { display: grid; height: 100%; transition: transform .7s var(--ease); transform-style: preserve-3d; }
+.face { grid-area: 1 / 1; position: relative; display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1.5px solid var(--line); border-radius: 24px; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.back { transform: rotateY(180deg); padding: 16px; gap: 9px; background: linear-gradient(170deg, #fff, var(--soft)); border-color: var(--blush); cursor: pointer; }
+.c.on .inner { transform: rotateY(180deg); }
+@media (hover: hover) { .c:hover .inner { transform: rotateY(180deg); } }
+.media { position: relative; overflow: hidden; background: var(--soft); aspect-ratio: 1; cursor: pointer; }
+.media > img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; user-select: none; }
+.off { position: absolute; top: 10px; right: 10px; z-index: 3; padding: 4px 10px; border: 2px solid #fff; border-radius: 999px; background: var(--grad); color: #fff; font: 700 12px/1 "DM Sans"; }
+.pad { display: flex; flex: 1; flex-direction: column; gap: 2px; padding: 12px 14px 14px; }
+.name { color: var(--plum); font-size: 15px; font-weight: 600; line-height: 1.3; text-decoration: none; }
+.size { font-size: 12px; color: var(--ink2); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 6px; }
+.price { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
+.now { color: var(--red); font-size: 17px; font-weight: 900; line-height: 1.4; }
+.was { color: var(--was); font-size: 13px; text-decoration: line-through; }
+.rnd { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: var(--grad); color: #fff; box-shadow: 0 6px 14px rgba(125,90,155,.3); }
+.rnd svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 7px; flex: 1; height: 42px; padding: 0 14px; border-radius: 999px; background: var(--grad); box-shadow: 0 6px 14px rgba(125,90,155,.25); color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.btn.ok { background: var(--ink); }
+.undo { display: grid; place-items: center; width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%; background: #fff; border: 1.5px solid var(--line); color: var(--plum-d); font-size: 19px; }
+.back h4 { font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--plum); }
+.back ul { padding: 0; list-style: none; display: grid; gap: 7px; }
+.back li { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; line-height: 1.25; }
+.back li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--grad); flex-shrink: 0; }
+.back p { font-size: 13px; color: var(--ink2); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.brow { display: flex; gap: 8px; margin-top: auto; }
+
+/* ===== 1. card stack edge ===== */
+.k1 .c::before, .k1 .c::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 24px; border: 1.5px solid var(--blush); transition: opacity .3s, transform .5s var(--ease); }
+.k1 .c::before { background: linear-gradient(160deg, #e9dcf5, #c9a9e3); transform: translate(7px, 6px) rotate(2.2deg); }
+.k1 .c::after { background: #efe4f8; transform: translate(3px, 3px) rotate(1deg); opacity: .9; }
+.k1 .c.on::before, .k1 .c.on::after { opacity: 0; transform: none; }
+
+/* ===== 2. ingredient teaser strip ===== */
+.strip { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 3; display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 6px 0 12px; border-radius: 12px; background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 4px 14px rgba(91,63,120,.16); color: var(--plum-d); font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; }
+.strip span { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.strip b { flex-shrink: 0; display: flex; align-items: center; gap: 2px; height: 24px; padding: 0 8px; border-radius: 999px; background: var(--grad); color: #fff; font-size: 11px; font-weight: 800; }
+
+/* ===== 3. folded corner ===== */
+.curl { position: absolute; right: 0; bottom: 0; z-index: 3; width: 44px; height: 44px; border-top-left-radius: 12px; background: linear-gradient(to left top, #b896d0 50%, #e4d3f2 50%, #fdfbff); box-shadow: -3px -3px 7px rgba(46,31,61,.16); animation: breathe 3.6s var(--ease) infinite; }
+@keyframes breathe { 0%, 70%, 100% { width: 44px; height: 44px; } 82% { width: 60px; height: 60px; } }
+
+/* ===== 4. idle tilt ===== */
+@keyframes tilt { 0%, 100% { transform: rotateY(0); } 40% { transform: rotateY(-32deg); } 70% { transform: rotateY(6deg); } }
+.k4 .c.tilt .inner { animation: tilt 1.3s var(--ease); }
+.k4 .c.tilt .front { box-shadow: 6px 0 0 -1px #c9a9e3; }
+
+/* ===== 5. two-dot pager ===== */
+.pager { position: absolute; left: 50%; bottom: 10px; z-index: 3; display: flex; gap: 5px; padding: 5px 7px; border-radius: 999px; background: rgba(255,255,255,.88); transform: translateX(-50%); }
+.pager i { width: 7px; height: 7px; border-radius: 999px; background: var(--line); }
+.pager i.on { width: 18px; background: var(--plum); }
+.back .pager { position: static; transform: none; align-self: center; margin-top: -4px; background: transparent; padding: 0; }
+
+/* ===== 6. ribbon tab ===== */
+.tab { position: absolute; top: 0; left: 14px; z-index: 3; display: grid; place-items: center; width: 26px; height: 74px; padding-bottom: 8px; background: var(--grad); color: #fff; font: 800 9px/1 "DM Sans"; letter-spacing: .16em; writing-mode: vertical-rl; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%); transform-origin: top center; animation: sway 4s ease-in-out infinite; }
+@keyframes sway { 0%, 80%, 100% { transform: rotate(0); } 86% { transform: rotate(-6deg); } 93% { transform: rotate(4deg); } }
+
+/* ===== 7. first-visit coach mark ===== */
+.coach { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; align-content: center; gap: 14px; background: rgba(46,31,61,.38); color: #fff; font-size: 14px; font-weight: 700; text-align: center; transition: opacity .35s; }
+.coach.gone { opacity: 0; pointer-events: none; }
+.tapmark { position: relative; width: 54px; height: 54px; }
+.tapmark i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid #fff; animation: ring 1.6s ease-out infinite; }
+.tapmark i:nth-child(2) { animation-delay: .5s; }
+.tapmark b { position: absolute; inset: 15px; border-radius: 50%; background: #fff; animation: press 1.6s ease-in-out infinite; }
+@keyframes ring { 0% { transform: scale(.4); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
+@keyframes press { 0%, 100% { transform: scale(1); } 20% { transform: scale(.78); } }
+.coach span { padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.18); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+
+/* ===== 8. actives badge ===== */
+.act { position: absolute; top: 10px; left: 10px; z-index: 3; display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 11px 0 9px; border-radius: 999px; background: rgba(255,255,255,.94); box-shadow: 0 4px 12px rgba(91,63,120,.16); color: var(--plum-d); font-size: 12px; font-weight: 700; }
+.act i { display: flex; gap: 3px; }
+.act em { width: 7px; height: 7px; border-radius: 50%; background: var(--grad); }
+.act em:nth-child(2) { opacity: .7; }
+.act em:nth-child(3) { opacity: .45; }
+
+/* toast */
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 70; padding: 11px 18px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; transform: translate(-50%, 30px); opacity: 0; transition: transform .35s var(--ease), opacity .35s; pointer-events: none; }
+.toast.on { transform: translate(-50%, 0); opacity: 1; }
+.end { margin: 48px 0 0; padding: 32px 0 64px; border-top: 1px solid var(--line); text-align: center; color: var(--ink2); font-size: 15px; }
+.end b { color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .inner { transition: none; }
+  .curl, .tab, .tapmark i, .tapmark b, .k4 .c.tilt .inner { animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="r1">
+      <div class="brand">Rehave<small>Flip hints</small></div>
+      <span class="bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11a1.5 1.5 0 0 1-1.5 1.3H7.7A1.5 1.5 0 0 1 6.2 19z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg><b id="bagN">0</b></span>
+    </div>
+    <nav class="jump" id="jump"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <p class="eyebrow">Option 2 &middot; Tap the photo to flip</p>
+    <h1>How do we say <em class="serif">&ldquo;there&rsquo;s more inside&rdquo;?</em></h1>
+    <p class="lead">Every card here works the same way: <b>tap the photo to flip it</b>. Only the hint changes. Scroll through, tap a few, and send me the <b>number</b> that feels right. You can also combine two.</p>
+  </section>
+  <div id="opts"></div>
+  <p class="end">Send me the <b>number</b>, or a combo like <b>&ldquo;2 + 7&rdquo;</b>.</p>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const PH = 'assets/img/shop/studio/';
+  const P = {
+    lotion: { name: 'Anti Hair-Loss Lotion', size: '150 ml', price: 280, old: 350, ing: ['Caffeine', 'Saw palmetto', '0% alcohol'], desc: 'A light scalp lotion. Zero alcohol, silicone and parabens.' },
+    conditioner: { name: 'Grow & Glow Conditioner', size: '400 ml', price: 240, old: 290, ing: ['Keratin', 'Argan oil', 'Silicone free'], desc: 'Detangles and seals in moisture. Silicone and paraben free.' },
+    shampoo: { name: 'Grow & Glow Shampoo', size: '400 ml', price: 240, old: 300, ing: ['Keratin', 'Vitamin B5', 'Sulfate free'], desc: 'A sulfate and silicone free cleanse for fuller-looking hair.' },
+    'cream-xl': { name: 'Hair Cream XL', size: '500 g', price: 540, old: 690, ing: ['Avocado oil', 'Shea butter', 'Vitamin E'], desc: 'Our best seller in a value size. Soft, frizz-free hair all day.' },
+  };
+  const IDS = Object.keys(P);
+  const LE = (n) => 'LE ' + n.toLocaleString('en-US');
+  const off = (p) => Math.round((1 - p.price / p.old) * 100);
+  const BAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11a1.5 1.5 0 0 1-1.5 1.3H7.7A1.5 1.5 0 0 1 6.2 19z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>';
+  const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  const dots = (k) => `<span class="pager" aria-hidden="true"><i${k === 0 ? ' class="on"' : ''}></i><i${k === 1 ? ' class="on"' : ''}></i></span>`;
+
+  /* indicator markup per option (goes inside the photo); `back` adds to the back face */
+  const IND = {
+    1: () => '',
+    2: (p) => `<span class="strip"><span>${p.ing[0]} &middot; ${p.ing[1]}</span><b>+${p.ing.length - 2} &rsaquo;</b></span>`,
+    3: () => '<span class="curl" aria-hidden="true"></span>',
+    4: () => '',
+    5: () => dots(0),
+    6: () => '<span class="tab" aria-hidden="true">INSIDE</span>',
+    7: (p, i) => i === 0 ? '<div class="coach"><div class="tapmark"><i></i><i></i><b></b></div><span>Tap to look inside</span></div>' : '',
+    8: (p) => `<span class="act"><i><em></em><em></em><em></em></i>${p.ing.length} actives</span>`,
+    9: (p, i) => IND[2](p) + IND[7](p, i),
+  };
+  const card = (k, id, i) => { const p = P[id]; return `<article class="c" data-id="${id}"><div class="inner">
+    <div class="face front"><div class="media" data-flip><img src="${PH}${id}-sq.webp" alt="${p.name}" draggable="false"><span class="off">-${off(p)}%</span>${IND[k](p, i)}</div>
+      <div class="pad"><a href="#" class="name" data-open>${p.name}</a><span class="size">${p.size}</span><div class="row"><div class="price"><span class="now">${LE(p.price)}</span><s class="was">${LE(p.old)}</s></div><button type="button" class="rnd" data-add="${id}" aria-label="Add to cart">${PLUS}</button></div></div></div>
+    <div class="face back" data-flip>${k === 5 ? dots(1) : ''}<h4>What's inside</h4><ul>${p.ing.map((x) => `<li>${x}</li>`).join('')}</ul><p>${p.desc}</p>
+      <div class="brow"><button type="button" class="btn" data-add="${id}">${BAG}<span>Add</span></button><button type="button" class="undo" data-flip aria-label="Flip back">&#8634;</button></div></div>
+  </div></article>`; };
+
+  const OPTS = [
+    { t: 'Card stack edge', how: 'A second lavender card <b>peeks out from behind</b> each card, like a deck. No icon, no words. It just looks like there&rsquo;s another layer.',
+      y: ['Clean, nothing covers the photo', 'Feels premium and on-brand'], n: ['Subtle. Some people won&rsquo;t read it as &ldquo;tap me&rdquo;'] },
+    { t: 'Ingredient teaser strip', rec: true, how: 'A frosted strip on the photo <b>shows the first two ingredients</b> and &ldquo;+1&rdquo;. People see real info and tap for the rest.',
+      y: ['Tells you <b>what</b> is behind, not just that something is', 'Useful even without flipping', 'Very clear tap target'], n: ['Covers the bottom of the photo a little'] },
+    { t: 'Folded corner', how: 'The bottom-right corner is <b>curled like a page</b>, showing the lavender back. Every few seconds it lifts a little more.',
+      y: ['Everyone knows &ldquo;page turn&rdquo;', 'Small and elegant'], n: ['Small, so it&rsquo;s easier to miss on a busy page'] },
+    { t: 'Idle tilt', how: 'Every few seconds the card in view <b>turns a little in 3D</b> and shows its lavender edge, then settles back. Nothing is added to the card.',
+      y: ['Zero clutter', 'Movement catches the eye'], n: ['Motion can feel busy if every section does it', 'Easy to miss if you scroll fast'] },
+    { t: 'Two-dot pager', how: 'Two small dots under the photo, <b>like a 2-photo carousel</b>. The second dot lights up on the back.',
+      y: ['A pattern everyone already knows', 'Tiny and tidy'], n: ['People may try to swipe instead of tap'] },
+    { t: '&ldquo;Inside&rdquo; ribbon tab', how: 'A lavender <b>bookmark ribbon</b> hangs from the top of the photo and says INSIDE. It sways now and then.',
+      y: ['Ties to &ldquo;the secret is inside&rdquo;', 'Visible without covering the product'], n: ['One more brand element on the card'] },
+    { t: 'First-visit coach mark', how: 'The first card shows a <b>tap animation once</b>: &ldquo;Tap to look inside&rdquo;. After the first flip it never shows again, and the cards stay clean.',
+      y: ['Teaches once, then gets out of the way', 'Works with any other hint'], n: ['On its own, nothing reminds people later'], reset: true },
+    { t: 'Actives count badge', how: 'A small badge on the photo says <b>&ldquo;3 actives&rdquo;</b> with tiny dots. It invites curiosity: which three?',
+      y: ['Informative and short', 'Looks like a product stamp, not UI'], n: ['Doesn&rsquo;t directly say &ldquo;tap&rdquo;'] },
+    { t: 'Combo: 2 + 7', how: 'The <b>teaser strip</b> on every card, plus the <b>one-time tap animation</b> on the first card. A strong and clear pairing.',
+      y: ['Very clear for first-time visitors', 'Still clean after the first flip'], n: ['Two hints at first, which is a bit more'], reset: true },
+  ];
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  $('#opts').innerHTML = OPTS.map((o, i) => { const k = i + 1; return `<section class="opt k${k}" id="k${k}" data-k="${k}">
+    <div class="opt-h"><span class="num">${k === 9 ? '2+7' : k}</span><h2>${o.t}${o.rec ? '<span class="rec">Recommended</span>' : ''}</h2><p class="how">${o.how}</p></div>
+    <ul class="pc">${o.y.map((x) => `<li class="y">${x}</li>`).join('')}${o.n.map((x) => `<li class="n">${x}</li>`).join('')}</ul>
+    ${o.reset ? '<button type="button" class="reset" data-reset>&#8634; Show the tap hint again</button>' : ''}
+    <div class="rail">${IDS.map((id, j) => card(k, id, j)).join('')}</div></section>`; }).join('');
+  $('#jump').innerHTML = OPTS.map((o, i) => `<a href="#k${i + 1}"><b>${i === 8 ? '+' : i + 1}</b>${o.t.replace(/&[a-z]+;/g, '').replace('Combo: ', '')}</a>`).join('');
+
+  /* ---------- coach mark memory (per section) ---------- */
+  const KEY = (k) => 'rehave-flip-coach-' + k;
+  const seen = (k) => { try { return localStorage.getItem(KEY(k)) === '1'; } catch (e) { return false; } };
+  const remember = (k, v) => { try { v ? localStorage.setItem(KEY(k), '1') : localStorage.removeItem(KEY(k)); } catch (e) {} };
+  $$('.coach').forEach((c) => { if (seen(c.closest('.opt').dataset.k)) c.classList.add('gone'); });
+
+  /* ---------- toast + bag ---------- */
+  let tt, bagN = 0;
+  const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1600); };
+
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    const a = t.closest('[data-add]');
+    if (a) { bagN++; const b = $('#bagN'); b.textContent = bagN; b.classList.add('on'); toast('Added ' + P[a.dataset.add].name);
+      if (a.classList.contains('btn')) { a.classList.add('ok'); setTimeout(() => a.classList.remove('ok'), 1200); } return; }
+    if (t.closest('[data-open]')) { e.preventDefault(); toast('Opens the product page'); return; }
+    const r = t.closest('[data-reset]');
+    if (r) { const s = r.closest('.opt'); remember(s.dataset.k, false); const c = $('.coach', s); if (c) c.classList.remove('gone'); s.querySelector('.rail').scrollTo({ left: 0, behavior: 'smooth' }); toast('Tap hint is back on the first card'); return; }
+    const f = t.closest('[data-flip]');
+    if (f) {
+      const c = f.closest('.c'), on = !c.classList.contains('on');
+      $$('.c.on', c.closest('.rail')).forEach((x) => x !== c && x.classList.remove('on'));
+      c.classList.toggle('on', on);
+      const s = c.closest('.opt'), coach = $('.coach:not(.gone)', s);
+      if (on && coach) { coach.classList.add('gone'); remember(s.dataset.k, true); }
+    }
+  });
+
+  /* flip back when a card leaves the screen */
+  const offIO = new IntersectionObserver((es) => es.forEach((en) => { if (!en.isIntersecting) en.target.classList.remove('on'); }), { threshold: 0.3 });
+  $$('.c').forEach((c) => offIO.observe(c));
+
+  /* ---------- 4. idle tilt: the most visible card in view tilts every few seconds ---------- */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let tiltOn = false;
+  const r4 = $('#k4 .rail');
+  setInterval(() => {
+    if (!tiltOn || reduce) return;
+    const rb = r4.getBoundingClientRect();
+    const vis = $$('.c', r4).filter((c) => { const b = c.getBoundingClientRect(); return b.left >= rb.left - 4 && b.right <= rb.right + 4 && !c.classList.contains('on'); });
+    if (!vis.length) return;
+    const c = vis[Math.floor(Math.random() * vis.length)];
+    c.classList.add('tilt'); setTimeout(() => c.classList.remove('tilt'), 1350);
+  }, 3200);
+
+  /* ---------- section tracking: chip bar (scrolls only the chip bar, never the page) ---------- */
+  const jb = $('#jump');
+  const secIO = new IntersectionObserver((es) => es.forEach((en) => {
+    const s = en.target;
+    if (s.id === 'k4') tiltOn = en.isIntersecting;
+    if (!en.isIntersecting) return;
+    $$('a', jb).forEach((a) => a.classList.toggle('cur', a.getAttribute('href') === '#' + s.id));
+    const cur = $(`a[href="#${s.id}"]`, jb);
+    if (cur) jb.scrollTo({ left: cur.offsetLeft - (jb.clientWidth - cur.offsetWidth) / 2, behavior: 'smooth' });
+  }), { rootMargin: '-45% 0px -45% 0px' });
+  $$('.opt').forEach((s) => secIO.observe(s));
+})();
+</script>
+</body>
+</html>
