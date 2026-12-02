@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rehave Same Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+  <!-- the real production styles, so these cards are the exact mix.html cards -->
+  <link rel="stylesheet" href="assets/zestia.css?v=58">
+  <link rel="stylesheet" href="assets/store.css?v=58">
+  <link rel="stylesheet" href="assets/mix.css?v=58">
+  <style>
+    body { margin: 0; background: linear-gradient(#f1e6f8 0%, #fff 420px); font-family: "DM Sans", system-ui, sans-serif; color: #2d2238; }
+    .demo-top { padding: 34px 0 6px; }
+    .demo-top h1 { margin: 6px 0 10px; font-size: clamp(28px, 4vw, 44px); font-weight: 500; letter-spacing: -.03em; line-height: 1.08; }
+    .demo-top h1 em { font-family: "Fraunces", Georgia, serif; font-style: italic; color: #7d5a9b; }
+    .demo-top p { max-width: 620px; margin: 0; color: #6b5a7b; font-size: 15px; line-height: 1.55; }
+    .eyebrow { margin: 0; color: #7d5a9b; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .opt { padding: 46px 0 0; }
+    .opt-h { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+    .num { display: grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; background: linear-gradient(90deg, #b48ad6, #7d5a9b); color: #fff; font-weight: 900; font-size: 15px; }
+    .opt-h h2 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+    .rec { padding: 3px 10px; border-radius: 999px; background: #fdecec; color: #e2403d; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .opt-p { margin: 0 0 10px; color: #6b5a7b; font-size: 14px; line-height: 1.5; }
+    .phone-wrap { display: none; margin: 4px 0 0; text-align: center; }
+    .phone-wrap p { margin: 0 0 10px; color: #6b5a7b; font-size: 13px; font-weight: 700; }
+    .phone-wrap iframe { width: 390px; height: 640px; border: 10px solid #2d2238; border-radius: 40px; background: #fff; }
+    @media (min-width: 1000px) { .phone-wrap { display: block; } }
+    .end { padding: 50px 0 80px; text-align: center; color: #6b5a7b; font-size: 15px; }
+    /* phone-frame mode: show one option only, like it sits in mix.html */
+    body.phone .demo-top, body.phone .phone-wrap, body.phone .end, body.phone .opt-h, body.phone .opt-p { display: none; }
+    body.phone .opt { display: none; padding-top: 18px; }
+    body.phone .opt.show { display: block; }
+
+    /* ===== the only new parts: a worded "See inside" label + flip-back, same on PC and phone ===== */
+    .mix .fl-see { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0; border: 0; background: none; color: #7d5a9b; font: 700 13px/1 "DM Sans", sans-serif; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .mix .fl-see svg { width: 15px; height: 15px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; }
+    .mix .fl-see:active { transform: scale(.96); }
+    /* 1: small pill under the price (same look as the ingredient tags) */
+    .mix .see-pill { align-self: flex-start; height: 32px; margin-top: 2px; padding: 0 13px 0 10px; border: 1px solid #e6daf1; border-radius: 999px; background: #faf6fd; }
+    /* 2: full-width outline button, same shape as Add To Cart on the back */
+    .mix .see-btn { width: 100%; height: 42px; margin-top: auto; border: 1.5px solid #d9c1ec; border-radius: 999px; background: #fff; font-size: 14px; }
+    .mix .o2 .fl-pad { gap: 9px; }
+    /* the photo flips too; flip-back button on the back */
+    .mix .fl-media[data-fl] { cursor: pointer; }
+    .mix .fl-undo { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid #e6daf1; border-radius: 50%; background: #fff; color: #7d5a9b; font-size: 17px; line-height: 1; cursor: pointer; }
+    .mix .fl-back h4 { padding-right: 40px; }
+    @media (hover: hover) { .mix .fl-undo { display: none; } }
+    .mix .hide-i .fl-info { display: none; }
+    .toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; padding: 12px 18px; border-radius: 999px; background: #2d2238; color: #fff; font-size: 14px; font-weight: 700; transform: translate(-50%, 140%); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+    .toast.on { transform: translate(-50%, 0); }
+  </style>
+</head>
+<body class="mix">
+<main>
+  <header class="demo-top"><div class="wrap">
+    <p class="eyebrow">Look inside &middot; same card everywhere</p>
+    <h1>The PC card, <em>also on the phone.</em></h1>
+    <p>These are the <b>exact cards from the site</b>, using the same styles. The only new thing is one <b>&ldquo;See inside&rdquo;</b> label. It looks the same on PC and on the phone. On PC, hovering flips the card. On a phone, tapping the label or the photo flips it.</p>
+  </div></header>
+
+  <section class="opt o1 hide-i" data-o="1"><div class="wrap">
+    <div class="opt-h"><span class="num">1</span><h2>Small pill under the price</h2><span class="rec">Recommended</span></div>
+    <p class="opt-p">A small lavender pill, styled like the ingredient tags, sits under the price. The &ldquo;i&rdquo; on the photo is removed, so the photo is clean.</p>
+    <div class="s-rail" data-rail></div>
+  </div></section>
+
+  <section class="opt o2 hide-i" data-o="2"><div class="wrap">
+    <div class="opt-h"><span class="num">2</span><h2>Outline button at the bottom</h2></div>
+    <p class="opt-p">A button the same shape as &ldquo;Add To Cart&rdquo; on the back. The front and back look like a pair. The &ldquo;i&rdquo; is removed.</p>
+    <div class="s-rail" data-rail></div>
+  </div></section>
+
+  <section class="opt o3" data-o="3"><div class="wrap">
+    <div class="opt-h"><span class="num">3</span><h2>Today&rsquo;s card, no change</h2></div>
+    <p class="opt-p">For comparison: the current card with the small &ldquo;i&rdquo; on the photo. On a phone, tapping the photo or the &ldquo;i&rdquo; flips it.</p>
+    <div class="s-rail" data-rail></div>
+  </div></section>
+
+  <p class="end wrap">Open this page on your PC and on your phone. The cards are the same. Send me the <b>number</b> you like.</p>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const LE = (n) => 'LE ' + Math.round(n).toLocaleString('en-US');
+  const PH = 'assets/img/shop/studio/';
+  /* same data as assets/shop.js + assets/mix.js */
+  const P = {
+    lotion: { name: 'Anti Hair-Loss Lotion', price: 280, old: 350 },
+    shampoo: { name: 'Grow & Glow Shampoo', price: 240, old: 300 },
+    conditioner: { name: 'Grow & Glow Conditioner', price: 240, old: 290 },
+    cream: { name: 'Caffiplus Hair Cream', price: 320, old: 420 },
+    mask: { name: 'Caffiplus Hair Mask', price: 390, old: 480 },
+    'cream-xl': { name: 'Hair Cream XL', price: 540, old: 690 },
+  };
+  const ING = { cream: ['Avocado oil', 'Shea butter', 'Vitamin E'], 'cream-xl': ['Avocado oil', 'Shea butter', 'Vitamin E'], mask: ['Keratin', 'Shea butter', 'Argan oil'], lotion: ['Caffeine', 'Saw palmetto', '0% alcohol'], shampoo: ['Keratin', 'Vitamin B5', 'Sulfate free'], conditioner: ['Keratin', 'Argan oil', 'Silicone free'] };
+  const FDESC = { cream: 'Whipped avocado oil, shea butter and vitamin E. Melts in for soft, frizz-free hair all day.', 'cream-xl': 'Our best seller in a value size.', mask: 'A weekly deep treatment that strengthens and smooths from root to tip.', lotion: 'A light scalp lotion. Zero alcohol, silicone and parabens.', shampoo: 'A sulfate and silicone free cleanse for fuller-looking hair.', conditioner: 'Detangles and seals in moisture. Silicone and paraben free.' };
+  const off = (p) => Math.round((1 - p.price / p.old) * 100);
+  const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>';
+  const BAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11a1.5 1.5 0 0 1-1.5 1.3H7.7A1.5 1.5 0 0 1 6.2 19z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>';
+  const ROT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>';
+  const EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const corner = (id, p) => `<button type="button" class="c-heart" data-wish aria-pressed="false" aria-label="Save ${p.name}">${HEART}</button><div class="c-tags"><span class="c-off">-${off(p)}%</span></div>`;
+  const ings = (id) => `<div class="c-ings">${ING[id].map((x) => `<span>${x}</span>`).join('')}</div>`;
+  const priceH = (p) => `<div class="fl-price"><span class="fl-now">${LE(p.price)}</span><s class="fl-was">${LE(p.old)}</s></div>`;
+  const SEE = {
+    1: () => `<button type="button" class="fl-see see-pill" data-fl>${ROT}See inside</button>`,
+    2: () => `<button type="button" class="fl-see see-btn" data-fl>${EYE}See what&rsquo;s inside</button>`,
+    3: () => '',
+  };
+  /* card markup copied from assets/mix.js flipCard(); only SEE[o] and the back's flip-back button are new */
+  const flipCard = (o, id) => { const p = P[id]; return `
+    <article class="pc pc-fl" data-id="${id}"><div class="fl-inner">
+      <div class="fl-face fl-front">${corner(id, p)}
+        <div class="fl-media" data-fl><img class="pc-a" src="${PH}${id}-sq.webp" alt="${p.name}" loading="lazy" draggable="false"><button type="button" class="fl-info" data-fl aria-label="Show what is inside">i</button></div>
+        <div class="fl-pad"><h3 class="fl-name">${p.name}</h3>${priceH(p)}${SEE[o]()}</div></div>
+      <div class="fl-face fl-back"><button type="button" class="fl-undo" data-fl aria-label="Flip back">&#8634;</button><h4>What's inside</h4>${ings(id)}<p>${FDESC[id]}</p>
+        ${priceH(p)}
+        <button type="button" class="fl-btn" data-add="${id}">${BAG}<span>Add To Cart</span></button></div>
+    </div></article>`; };
+
+  const ORDER = ['lotion', 'shampoo', 'conditioner', 'cream', 'mask', 'cream-xl'];
+  $$('.opt').forEach((s) => { $('[data-rail]', s).innerHTML = ORDER.map((id) => flipCard(+s.dataset.o, id)).join(''); });
+
+  /* phone-frame mode (?phone=N): one option only, inside the 390px frame */
+  const q = new URLSearchParams(location.search).get('phone');
+  if (q) { document.body.classList.add('phone'); const s = $(`.opt[data-o="${q}"]`); if (s) s.classList.add('show'); }
+  else if (matchMedia('(min-width: 1000px)').matches) {
+    /* on PC: put the same option inside a phone frame under each rail */
+    $$('.opt').forEach((s) => {
+      const w = document.createElement('div'); w.className = 'phone-wrap';
+      w.innerHTML = `<p>Same card on a phone</p><iframe src="flip-same.html?phone=${s.dataset.o}" title="Option ${s.dataset.o} on a phone" loading="lazy"></iframe>`;
+      $('.wrap', s).appendChild(w);
+    });
+  }
+
+  let tT;
+  const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => el.classList.remove('on'), 1600); };
+  document.addEventListener('click', (e) => {
+    const t = e.target; let b;
+    if ((b = t.closest('[data-add]'))) { toast(P[b.dataset.add].name + ' added'); return; }
+    if ((b = t.closest('[data-wish]'))) { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); return; }
+    if ((b = t.closest('[data-fl]'))) {
+      const card = b.closest('.pc-fl'), on = card.classList.toggle('flipped');
+      if (on) $$('.pc-fl.flipped', card.parentNode).forEach((c) => c !== card && c.classList.remove('flipped'));
+    }
+  });
+  /* unflip a card when it leaves the screen */
+  const io = new IntersectionObserver((es) => es.forEach((x) => { if (!x.isIntersecting) x.target.classList.remove('flipped'); }), { threshold: 0.3 });
+  $$('.pc-fl').forEach((c) => io.observe(c));
+
+  /* drag-to-scroll on PC, like the site rails */
+  $$('[data-rail]').forEach((r) => {
+    let x0 = 0, s0 = 0, down = false, moved = false;
+    r.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = false; x0 = e.clientX; s0 = r.scrollLeft; });
+    addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - x0; if (Math.abs(dx) > 5) { moved = true; r.classList.add('drag'); } r.scrollLeft = s0 - dx; });
+    addEventListener('pointerup', () => { if (!down) return; down = false; r.classList.remove('drag'); });
+    r.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  });
+})();
+</script>
+</body>
+</html>
