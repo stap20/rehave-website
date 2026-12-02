@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rehave See Inside Pill</title>
+<meta name="description" content="Ways to show shoppers there is info on the back of a tap-to-flip product card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,900&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+/* Rehave: indicator ideas for the tap-the-photo flip card (flip-mobile.html option 2). Standalone demo page. */
+:root {
+  --ink: #2e1f3d; --ink2: #6b5a7b; --plum: #7d5a9b; --plum-d: #5b3f78; --blush: #b48ad6; --bg: #fdfaff;
+  --line: #e6daf1; --grad: linear-gradient(90deg, #b48ad6, #7d5a9b); --red: #e2403d; --soft: #f6effb; --was: #a996b8;
+  --serif: "Fraunces", Georgia, serif; --ease: cubic-bezier(.2,.8,.2,1); --cw: min(64vw, 250px);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 120px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 "DM Sans", system-ui, sans-serif; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+h2, h4, p, ul { margin: 0; }
+.serif { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.02em; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 810px) { .wrap { padding: 0 32px; } }
+
+/* ---------- page chrome ---------- */
+.top { position: sticky; top: 0; z-index: 40; background: rgba(253,250,255,.9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.top .r1 { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 56px; }
+.brand { font: italic 400 24px/1 var(--serif); color: var(--plum-d); white-space: nowrap; }
+.brand small { margin-left: 8px; font: 700 10px/1 "DM Sans"; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); font-style: normal; }
+.bag { position: relative; display: grid; place-items: center; width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; background: #fff; border: 1px solid var(--line); }
+.bag svg { width: 18px; height: 18px; fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.bag b { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--red); color: #fff; font-size: 10px; line-height: 18px; text-align: center; transform: scale(0); transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+.bag b.on { transform: scale(1); }
+.jump { position: relative; display: flex; gap: 6px; padding: 0 0 10px; overflow-x: auto; scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { flex-shrink: 0; display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 4px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 12px; font-weight: 600; color: var(--ink2); text-decoration: none; white-space: nowrap; }
+.jump a b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--soft); color: var(--plum-d); font-size: 12px; }
+.jump a.cur { border-color: var(--plum); color: var(--plum-d); }
+.jump a.cur b { background: var(--grad); color: #fff; }
+
+.intro { padding: 40px 0 8px; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--plum); }
+h1 { margin: 10px 0 0; font-size: clamp(36px, 9vw, 64px); line-height: 1.02; letter-spacing: -.045em; font-weight: 500; }
+h1 em { color: var(--plum); }
+.lead { margin-top: 14px; max-width: 620px; font-size: 16px; color: var(--ink2); }
+.lead b { color: var(--ink); }
+
+.opt { padding: 44px 0 8px; border-top: 1px solid var(--line); margin-top: 36px; }
+.opt-h { display: grid; grid-template-columns: 52px 1fr; gap: 4px 14px; align-items: start; }
+.num { grid-row: span 2; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 18px; background: var(--grad); color: #fff; font: italic 500 24px/1 var(--serif); box-shadow: 0 8px 18px rgba(125,90,155,.28); }
+.opt h2 { font-size: 26px; line-height: 1.1; letter-spacing: -.03em; font-weight: 600; }
+.rec { display: inline-block; margin-left: 6px; padding: 3px 9px; border-radius: 999px; background: #e9f6ec; color: #2f7a43; font: 700 11px/1.4 "DM Sans"; letter-spacing: .04em; text-transform: uppercase; vertical-align: middle; }
+.how { font-size: 15px; color: var(--ink2); }
+.how b { color: var(--ink); }
+.pc { display: grid; gap: 4px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--ink2); }
+.pc li { display: flex; gap: 8px; }
+.pc li::before { flex-shrink: 0; width: 18px; font-weight: 900; }
+.pc .y::before { content: "\2713"; color: #2f7a43; }
+.pc .n::before { content: "\2715"; color: var(--red); }
+@media (min-width: 700px) { .pc { grid-template-columns: 1fr 1fr; } }
+.reset { margin-top: 12px; height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--plum-d); font-size: 12px; font-weight: 700; }
+
+.rail { display: flex; gap: 14px; margin: 18px -16px 0; padding: 10px 16px 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { flex: 0 0 var(--cw); scroll-snap-align: start; }
+@media (min-width: 810px) { .rail { margin: 18px -32px 0; padding: 10px 32px 24px; } }
+
+/* ---------- card + flip (tap the photo) ---------- */
+.c { position: relative; min-width: 0; perspective: 1200px; isolation: isolate; }
+.inner { display: grid; height: 100%; transition: transform .7s var(--ease); transform-style: preserve-3d; }
+.face { grid-area: 1 / 1; position: relative; display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1.5px solid var(--line); border-radius: 24px; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.back { transform: rotateY(180deg); padding: 16px; gap: 9px; background: linear-gradient(170deg, #fff, var(--soft)); border-color: var(--blush); cursor: pointer; }
+.c.on .inner { transform: rotateY(180deg); }
+@media (hover: hover) { .c:hover .inner { transform: rotateY(180deg); } }
+.media { position: relative; overflow: hidden; background: var(--soft); aspect-ratio: 1; cursor: pointer; }
+.media > img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; user-select: none; }
+.off { position: absolute; top: 10px; right: 10px; z-index: 3; padding: 4px 10px; border: 2px solid #fff; border-radius: 999px; background: var(--grad); color: #fff; font: 700 12px/1 "DM Sans"; }
+.pad { display: flex; flex: 1; flex-direction: column; gap: 2px; padding: 12px 14px 14px; }
+.name { color: var(--plum); font-size: 15px; font-weight: 600; line-height: 1.3; text-decoration: none; }
+.size { font-size: 12px; color: var(--ink2); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 6px; }
+.price { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
+.now { color: var(--red); font-size: 17px; font-weight: 900; line-height: 1.4; }
+.was { color: var(--was); font-size: 13px; text-decoration: line-through; }
+.rnd { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: var(--grad); color: #fff; box-shadow: 0 6px 14px rgba(125,90,155,.3); }
+.rnd svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 7px; flex: 1; height: 42px; padding: 0 14px; border-radius: 999px; background: var(--grad); box-shadow: 0 6px 14px rgba(125,90,155,.25); color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.btn.ok { background: var(--ink); }
+.undo { display: grid; place-items: center; width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%; background: #fff; border: 1.5px solid var(--line); color: var(--plum-d); font-size: 19px; }
+.back h4 { font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--plum); }
+.back ul { padding: 0; list-style: none; display: grid; gap: 7px; }
+.back li { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; line-height: 1.25; }
+.back li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--grad); flex-shrink: 0; }
+.back p { font-size: 13px; color: var(--ink2); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.brow { display: flex; gap: 8px; margin-top: auto; }
+
+/* ===== "See inside" triggers, all outside the photo ===== */
+.si svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; flex-shrink: 0; }
+.si { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--plum-d); white-space: nowrap; transition: background .2s, transform .15s; }
+.si:active { transform: scale(.96); }
+/* 1. pill under the photo */
+.p1 { align-self: flex-start; height: 34px; margin: 0 0 8px; padding: 0 14px 0 11px; border-radius: 999px; background: var(--soft); border: 1.5px solid var(--line); }
+.p1::after { content: ""; position: absolute; inset: -5px; }
+/* 2. full-width outline button */
+.p2 { width: 100%; height: 40px; margin-top: 10px; border-radius: 999px; border: 1.5px solid var(--blush); background: #fff; }
+/* 3. pill next to + */
+.k3 .pad .price { margin-top: 2px; }
+.p3 { height: 40px; padding: 0 14px 0 12px; border-radius: 999px; background: var(--soft); border: 1.5px solid var(--line); }
+/* 4. ingredient band */
+.band { width: 100%; height: 42px; justify-content: flex-start; padding: 0 14px; background: linear-gradient(90deg, #f3e9fb, #e7d8f4); border-bottom: 1px solid var(--line); }
+.band em { font-style: normal; font-weight: 500; color: var(--ink2); }
+.band b { margin-left: auto; font-size: 18px; line-height: 1; }
+/* 5. text link next to size */
+.p5 { position: relative; color: var(--plum); font-size: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.p5::after { content: ""; position: absolute; inset: -12px -6px; }
+/* 6. two equal buttons */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; padding-top: 10px; }
+.p6 { height: 40px; border-radius: 999px; border: 1.5px solid var(--blush); background: #fff; }
+.duo .btn { height: 40px; padding: 0 10px; font-size: 13px; }
+/* toast */
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 70; padding: 11px 18px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; transform: translate(-50%, 30px); opacity: 0; transition: transform .35s var(--ease), opacity .35s; pointer-events: none; }
+.toast.on { transform: translate(-50%, 0); opacity: 1; }
+.end { margin: 48px 0 0; padding: 32px 0 64px; border-top: 1px solid var(--line); text-align: center; color: var(--ink2); font-size: 15px; }
+.end b { color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .inner { transition: none; }
+  .si:active { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="r1">
+      <div class="brand">Rehave<small>See inside pill</small></div>
+      <span class="bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11a1.5 1.5 0 0 1-1.5 1.3H7.7A1.5 1.5 0 0 1 6.2 19z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg><b id="bagN">0</b></span>
+    </div>
+    <nav class="jump" id="jump"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <p class="eyebrow">Option 2 &middot; Classic button</p>
+    <h1>A clear <em class="serif">&ldquo;See inside&rdquo;</em> button.</h1>
+    <p class="lead">The photo stays <b>fully visible</b>. The button sits below it and <b>says what it does</b>. Tap it (or the photo) to flip the card. Scroll through and send me the <b>number</b> you like.</p>
+  </section>
+  <div id="opts"></div>
+  <p class="end">Send me the <b>number</b> you like.</p>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const PH = 'assets/img/shop/studio/';
+  const P = {
+    lotion: { name: 'Anti Hair-Loss Lotion', size: '150 ml', price: 280, old: 350, ing: ['Caffeine', 'Saw palmetto', '0% alcohol'], desc: 'A light scalp lotion. Zero alcohol, silicone and parabens.' },
+    conditioner: { name: 'Grow & Glow Conditioner', size: '400 ml', price: 240, old: 290, ing: ['Keratin', 'Argan oil', 'Silicone free'], desc: 'Detangles and seals in moisture. Silicone and paraben free.' },
+    shampoo: { name: 'Grow & Glow Shampoo', size: '400 ml', price: 240, old: 300, ing: ['Keratin', 'Vitamin B5', 'Sulfate free'], desc: 'A sulfate and silicone free cleanse for fuller-looking hair.' },
+    'cream-xl': { name: 'Hair Cream XL', size: '500 g', price: 540, old: 690, ing: ['Avocado oil', 'Shea butter', 'Vitamin E'], desc: 'Our best seller in a value size. Soft, frizz-free hair all day.' },
+  };
+  const IDS = Object.keys(P);
+  const LE = (n) => 'LE ' + n.toLocaleString('en-US');
+  const off = (p) => Math.round((1 - p.price / p.old) * 100);
+  const BAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11a1.5 1.5 0 0 1-1.5 1.3H7.7A1.5 1.5 0 0 1 6.2 19z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>';
+  const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  const ROT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>';
+  const EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const priceH = (p) => `<div class="price"><span class="now">${LE(p.price)}</span><s class="was">${LE(p.old)}</s></div>`;
+  const rnd = (id) => `<button type="button" class="rnd" data-add="${id}" aria-label="Add to cart">${PLUS}</button>`;
+  const nameH = (p) => `<a href="#" class="name" data-open>${p.name}</a>`;
+  const media = (id, p) => `<div class="media" data-flip><img src="${PH}${id}-sq.webp" alt="${p.name}" draggable="false"><span class="off">-${off(p)}%</span></div>`;
+  const FRONT = {
+    1: (id, p) => `${media(id, p)}<div class="pad"><button type="button" class="si p1" data-flip>${ROT}See inside</button>${nameH(p)}<span class="size">${p.size}</span><div class="row">${priceH(p)}${rnd(id)}</div></div>`,
+    2: (id, p) => `${media(id, p)}<div class="pad">${nameH(p)}<span class="size">${p.size}</span><div class="row">${priceH(p)}${rnd(id)}</div><button type="button" class="si p2" data-flip>${EYE}See what&rsquo;s inside &rsaquo;</button></div>`,
+    3: (id, p) => `${media(id, p)}<div class="pad">${nameH(p)}<span class="size">${p.size}</span>${priceH(p)}<div class="row"><button type="button" class="si p3" data-flip>${ROT}See inside</button>${rnd(id)}</div></div>`,
+    4: (id, p) => `${media(id, p)}<button type="button" class="si band" data-flip>${ROT}See inside<em>&middot; ${p.ing.length} ingredients</em><b>&rsaquo;</b></button><div class="pad">${nameH(p)}<span class="size">${p.size}</span><div class="row">${priceH(p)}${rnd(id)}</div></div>`,
+    5: (id, p) => `${media(id, p)}<div class="pad">${nameH(p)}<span class="size">${p.size} &middot; <button type="button" class="p5" data-flip>See inside &rsaquo;</button></span><div class="row">${priceH(p)}${rnd(id)}</div></div>`,
+    6: (id, p) => `${media(id, p)}<div class="pad">${nameH(p)}<span class="size">${p.size}</span>${priceH(p)}<div class="duo"><button type="button" class="si p6" data-flip>${ROT}See inside</button><button type="button" class="btn" data-add="${id}">${BAG}<span>Add</span></button></div></div>`,
+  };
+  const card = (k, id) => { const p = P[id]; return `<article class="c" data-id="${id}"><div class="inner">
+    <div class="face front">${FRONT[k](id, p)}</div>
+    <div class="face back" data-flip><h4>What's inside</h4><ul>${p.ing.map((x) => `<li>${x}</li>`).join('')}</ul><p>${p.desc}</p>
+      <div class="brow"><button type="button" class="btn" data-add="${id}">${BAG}<span>Add</span></button><button type="button" class="undo" data-flip aria-label="Flip back">&#8634;</button></div></div>
+  </div></article>`; };
+
+  const OPTS = [
+    { t: 'Pill under the photo', rec: true, how: 'A small <b>See inside</b> pill sits right under the photo, above the name. Nothing covers the product.',
+      y: ['The photo is 100% visible', 'It is the first thing you see after the photo', 'Clear words, no guessing'], n: ['Adds one small row to the card'] },
+    { t: 'Full-width button', how: 'A light outline button, <b>See what&rsquo;s inside &rsaquo;</b>, across the bottom of the card.',
+      y: ['The biggest, clearest tap target', 'Looks like a normal button everyone knows'], n: ['Makes the card a bit taller', 'Sits close to the + button'] },
+    { t: 'Pill next to +', how: 'The price moves up under the name. The bottom row has <b>See inside</b> on the left and <b>+</b> on the right.',
+      y: ['Almost no extra height', 'Both actions in one row, easy for thumbs'], n: ['The price is a little less prominent'] },
+    { t: 'Ingredient band', how: 'A lavender band right under the photo: <b>See inside &middot; 3 ingredients &rsaquo;</b>. It looks like part of the card.',
+      y: ['Very visible, full width', 'Says how many ingredients there are'], n: ['Heavier look'] },
+    { t: 'Text link', how: 'Next to the size: <b>150 ml &middot; See inside &rsaquo;</b>, underlined in purple.',
+      y: ['The most minimal', 'No extra height'], n: ['The smallest, so some people will miss it'] },
+    { t: 'Two equal buttons', how: 'The bottom row has <b>See inside</b> and <b>Add</b> side by side, both with words.',
+      y: ['The most explicit, zero guessing', 'Add to cart also gets a word label'], n: ['The tallest card', 'Buttons get narrow on small phones'] },
+  ];
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  $('#opts').innerHTML = OPTS.map((o, i) => { const k = i + 1; return `<section class="opt k${k}" id="k${k}" data-k="${k}">
+    <div class="opt-h"><span class="num">${k === 9 ? '2+7' : k}</span><h2>${o.t}${o.rec ? '<span class="rec">Recommended</span>' : ''}</h2><p class="how">${o.how}</p></div>
+    <ul class="pc">${o.y.map((x) => `<li class="y">${x}</li>`).join('')}${o.n.map((x) => `<li class="n">${x}</li>`).join('')}</ul>
+    ${o.reset ? '<button type="button" class="reset" data-reset>&#8634; Show the tap hint again</button>' : ''}
+    <div class="rail">${IDS.map((id, j) => card(k, id, j)).join('')}</div></section>`; }).join('');
+  $('#jump').innerHTML = OPTS.map((o, i) => `<a href="#k${i + 1}"><b>${i === 8 ? '+' : i + 1}</b>${o.t.replace(/&[a-z]+;/g, '').replace('Combo: ', '')}</a>`).join('');
+
+  /* ---------- coach mark memory (per section) ---------- */
+  const KEY = (k) => 'rehave-flip-coach-' + k;
+  const seen = (k) => { try { return localStorage.getItem(KEY(k)) === '1'; } catch (e) { return false; } };
+  const remember = (k, v) => { try { v ? localStorage.setItem(KEY(k), '1') : localStorage.removeItem(KEY(k)); } catch (e) {} };
+  $$('.coach').forEach((c) => { if (seen(c.closest('.opt').dataset.k)) c.classList.add('gone'); });
+
+  /* ---------- toast + bag ---------- */
+  let tt, bagN = 0;
+  const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1600); };
+
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    const a = t.closest('[data-add]');
+    if (a) { bagN++; const b = $('#bagN'); b.textContent = bagN; b.classList.add('on'); toast('Added ' + P[a.dataset.add].name);
+      if (a.classList.contains('btn')) { a.classList.add('ok'); setTimeout(() => a.classList.remove('ok'), 1200); } return; }
+    if (t.closest('[data-open]')) { e.preventDefault(); toast('Opens the product page'); return; }
+    const r = t.closest('[data-reset]');
+    if (r) { const s = r.closest('.opt'); remember(s.dataset.k, false); const c = $('.coach', s); if (c) c.classList.remove('gone'); s.querySelector('.rail').scrollTo({ left: 0, behavior: 'smooth' }); toast('Tap hint is back on the first card'); return; }
+    const f = t.closest('[data-flip]');
+    if (f) {
+      const c = f.closest('.c'), on = !c.classList.contains('on');
+      $$('.c.on', c.closest('.rail')).forEach((x) => x !== c && x.classList.remove('on'));
+      c.classList.toggle('on', on);
+      const s = c.closest('.opt'), coach = $('.coach:not(.gone)', s);
+      if (on && coach) { coach.classList.add('gone'); remember(s.dataset.k, true); }
+    }
+  });
+
+  /* flip back when a card leaves the screen */
+  const offIO = new IntersectionObserver((es) => es.forEach((en) => { if (!en.isIntersecting) en.target.classList.remove('on'); }), { threshold: 0.3 });
+  $$('.c').forEach((c) => offIO.observe(c));
+
+  /* ---------- section tracking: chip bar (scrolls only the chip bar, never the page) ---------- */
+  const jb = $('#jump');
+  const secIO = new IntersectionObserver((es) => es.forEach((en) => {
+    const s = en.target;
+    if (!en.isIntersecting) return;
+    $$('a', jb).forEach((a) => a.classList.toggle('cur', a.getAttribute('href') === '#' + s.id));
+    const cur = $(`a[href="#${s.id}"]`, jb);
+    if (cur) jb.scrollTo({ left: cur.offsetLeft - (jb.clientWidth - cur.offsetWidth) / 2, behavior: 'smooth' });
+  }), { rootMargin: '-45% 0px -45% 0px' });
+  $$('.opt').forEach((s) => secIO.observe(s));
+})();
+</script>
+</body>
+</html>
