@@ -44,7 +44,7 @@ a { color: inherit; }
 .bag svg { width: 18px; height: 18px; fill: none; stroke: var(--ink); stroke-width: 1.6; }
 .bag b { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--red); color: #fff; font-size: 10px; line-height: 18px; text-align: center; transform: scale(0); transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
 .bag b.on { transform: scale(1); }
-.jump { display: flex; gap: 6px; padding: 0 0 10px; overflow-x: auto; scrollbar-width: none; }
+.jump { position: relative; display: flex; gap: 6px; padding: 0 0 10px; overflow-x: auto; scrollbar-width: none; }
 .jump::-webkit-scrollbar { display: none; }
 .jump a { flex-shrink: 0; display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 4px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 12px; font-weight: 600; color: var(--ink2); text-decoration: none; white-space: nowrap; }
 .jump a b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--soft); color: var(--plum-d); font-size: 12px; }
@@ -457,9 +457,10 @@ h1 em, h2 em { color: var(--plum); }
       if (s.id === 'o6') { clearTimeout(scrollT); scrollT = setTimeout(pickMid, 300); }
       if (hintOn && !s._hinted && s.id !== 'o6') { s._hinted = true; setTimeout(() => hint(s), 350); }
       $$('#jump a').forEach((a) => a.classList.toggle('cur', a.getAttribute('href') === '#' + s.id));
-      const cur = $(`#jump a[href="#${s.id}"]`); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+      const cur = $(`#jump a[href="#${s.id}"]`), jb = $('#jump');
+      if (cur) jb.scrollTo({ left: cur.offsetLeft - (jb.clientWidth - cur.offsetWidth) / 2, behavior: 'smooth' }); /* scroll only the chip bar, never the page */
     } else if (s.id === 'o6') { clearTimeout(autoT); }
-  }), { threshold: 0.55 });
+  }), { rootMargin: '-45% 0px -45% 0px' });
   $$('.opt').forEach((s) => secIO.observe(s));
 })();
 </script>
