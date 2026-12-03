@@ -165,10 +165,6 @@ body.mix { background: var(--bg); color: var(--ink); }
   .mix .qv-card blockquote { font-size: 19px; }
   .mix .qv-track { animation-duration: 45s; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .mix .qv-loop { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
-  .mix .qv-track { animation: none; padding-left: 16px; }
-}
 
 /* ===== main rail option 2: cards.html New in style 2 "Flip to see inside" + the compare switch ===== */
 .mix .rs-switch { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: -4px 0 12px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #6b5a7b; }
