@@ -340,3 +340,10 @@ body.mix { background: var(--bg); color: var(--ink); }
 .mix .fl-rec .fl-undo { position: absolute; top: 12px; right: 12px; z-index: 2; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid #e6daf1; border-radius: 50%; background: #fff; color: #7d5a9b; font-size: 18px; line-height: 1; cursor: pointer; }
 .mix .fl-rec .fl-back h4 { padding-right: 44px; }
 @media (hover: hover) { .mix .fl-rec .fl-undo { display: none; } }
+/* phones (no hover): no flip. Front = photo, name, price, Add To Cart; photo opens quick view for ingredients */
+.mix .fl-rec .fl-add { display: none; }
+@media (hover: none) {
+  .mix .fl-rec .fl-see, .mix .fl-rec .fl-back { display: none; }
+  .mix .fl-rec .fl-add { display: flex; }
+  .mix .fl-rec.flipped .fl-inner { transform: none; }
+}

@@ -202,7 +202,8 @@
       <div class="fl-face fl-front">${corner(p)}
         <div class="fl-media" data-qv="${p.id}" role="button" tabindex="0" aria-label="Quick view ${p.name}"><img class="pc-a" src="${PH}${p.id}-sq.webp" alt="${p.name}" loading="lazy" draggable="false"></div>
         <div class="fl-pad"><h3 class="fl-name">${p.name}</h3><div class="fl-price"><span class="fl-now">${LE(p.price)}</span><s class="fl-was">${LE(p.old)}</s></div>
-          <button type="button" class="fl-see" data-fl>${ROT}<span>See inside</span></button></div></div>
+          <button type="button" class="fl-see" data-fl>${ROT}<span>See inside</span></button>
+          <button type="button" class="fl-btn fl-add" data-addp="${p.id}">${BAG}<span>Add To Cart</span></button></div></div>
       <div class="fl-face fl-back"><button type="button" class="fl-undo" data-fl aria-label="Flip back">&#8634;</button><h4>What's inside</h4>${ings(p)}<p>${FDESC[p.id]}</p>
         <button type="button" class="fl-btn" data-addp="${p.id}">${BAG}<span>Add To Cart</span></button></div>
     </div></article>`;
