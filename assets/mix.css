@@ -329,9 +329,9 @@ body.mix { background: var(--bg); color: var(--ink); }
 }
 @media (max-width: 809px) { .j-stat { left: 50%; right: auto; width: max-content; translate: -50% 0; } }
 
-/* ===== test variant (mix-test.html): ingredients on the front + worded "See inside" button ===== */
+/* ===== test variant (mix-test.html): worded "See inside" button; each fact on one side only ===== */
 .mix .fl-rec .fl-pad { gap: 8px; }
-.mix .fl-rec .fl-front .c-ings { margin: 0; }
+
 .mix .fl-rec .fl-media { cursor: pointer; }
 .mix .fl-rec .fl-see { display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: 100%; height: 42px; margin-top: auto; padding: 0 14px; border: 1.5px solid #d9c1ec; border-radius: 999px; background: #fff; color: #7d5a9b; font: 700 14px/1 "DM Sans", sans-serif; white-space: nowrap; cursor: pointer; transition: background .2s, transform .15s; -webkit-tap-highlight-color: transparent; }
 .mix .fl-rec .fl-see:hover { background: #faf6fd; }

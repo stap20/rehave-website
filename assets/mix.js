@@ -193,18 +193,17 @@
 
   /* ---------- rail card option 2: cards.html New in style 2, "Flip to see inside" (compare with Flair) ---------- */
   const FDESC = { cream: 'Whipped avocado oil, shea butter and vitamin E. Melts in for soft, frizz-free hair all day.', 'cream-xl': 'Our best seller in a value size.', mask: 'A weekly deep treatment that strengthens and smooths from root to tip.', lotion: 'A light scalp lotion. Zero alcohol, silicone and parabens.', shampoo: 'A sulfate and silicone free cleanse for fuller-looking hair.', conditioner: 'Detangles and seals in moisture. Silicone and paraben free.', duo: 'The cream and the mask together, with a free gift.', wash: 'Your full wash day: shampoo, lotion and conditioner.', set: 'All five pieces for the complete Rehave ritual.' };
-  /* test variant (mix-test.html, body data-flip="rec"): ingredients visible on the front, a worded "See inside"
-     button flips the card, the photo opens quick view like every other card, ↺ flips back */
+  /* test variant (mix-test.html, body data-flip="rec"): front = photo, name, price; a worded "See inside"
+     button flips to ingredients + description + Add To Cart (nothing repeated); photo opens quick view; ↺ flips back */
   const FL_REC = document.body.dataset.flip === 'rec';
   const ROT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>';
   const flipCardRec = (p) => `
     <article class="pc pc-fl fl-rec" data-id="${p.id}" data-flip-id="${p.id}"><div class="fl-inner">
       <div class="fl-face fl-front">${corner(p)}
         <div class="fl-media" data-qv="${p.id}" role="button" tabindex="0" aria-label="Quick view ${p.name}"><img class="pc-a" src="${PH}${p.id}-sq.webp" alt="${p.name}" loading="lazy" draggable="false"></div>
-        <div class="fl-pad"><h3 class="fl-name">${p.name}</h3>${ings(p)}<div class="fl-price"><span class="fl-now">${LE(p.price)}</span><s class="fl-was">${LE(p.old)}</s></div>
+        <div class="fl-pad"><h3 class="fl-name">${p.name}</h3><div class="fl-price"><span class="fl-now">${LE(p.price)}</span><s class="fl-was">${LE(p.old)}</s></div>
           <button type="button" class="fl-see" data-fl>${ROT}<span>See inside</span></button></div></div>
       <div class="fl-face fl-back"><button type="button" class="fl-undo" data-fl aria-label="Flip back">&#8634;</button><h4>What's inside</h4>${ings(p)}<p>${FDESC[p.id]}</p>
-        <div class="fl-price"><span class="fl-now">${LE(p.price)}</span><s class="fl-was">${LE(p.old)}</s></div>
         <button type="button" class="fl-btn" data-addp="${p.id}">${BAG}<span>Add To Cart</span></button></div>
     </div></article>`;
   const flipCard = (p) => FL_REC ? flipCardRec(p) : `
