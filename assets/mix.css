@@ -340,10 +340,15 @@ body.mix { background: var(--bg); color: var(--ink); }
 .mix .fl-rec .fl-undo { position: absolute; top: 12px; right: 12px; z-index: 2; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid #e6daf1; border-radius: 50%; background: #fff; color: #7d5a9b; font-size: 18px; line-height: 1; cursor: pointer; }
 .mix .fl-rec .fl-back h4 { padding-right: 44px; }
 @media (hover: hover) { .mix .fl-rec .fl-undo { display: none; } }
-/* phones (no hover): no flip. Front = photo, name, price, Add To Cart; photo opens quick view for ingredients */
-.mix .fl-rec .fl-add { display: none; }
+/* phones (no hover): no flip on any flip card. Front = photo, name, price, Add To Cart; photo opens quick view */
+.mix .pc-fl .fl-add { display: none; }
 @media (hover: none) {
-  .mix .fl-rec .fl-see, .mix .fl-rec .fl-back { display: none; }
-  .mix .fl-rec .fl-add { display: flex; }
-  .mix .fl-rec.flipped .fl-inner { transform: none; }
+  .mix .pc-fl .fl-info, .mix .pc-fl .fl-back, .mix .fl-rec .fl-see { display: none; }
+  .mix .pc-fl .fl-add { display: flex; }
+  .mix .pc-fl.flipped .fl-inner { transform: none; }
 }
+/* flip card front: Most-loved morphing blob behind a bigger product cutout */
+.mix .pc-fl .fl-media { background: #fff; }
+.mix .pc-fl .fl-media .s-blob { width: 74%; height: auto; top: 54%; }
+.mix .pc-fl .fl-media .fl-cut { position: absolute; left: 50%; bottom: 3%; width: auto; height: 88%; max-width: 62%; object-fit: contain; mix-blend-mode: normal; transform: translateX(-50%); filter: drop-shadow(0 18px 20px rgba(60,30,90,.22)); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+@media (hover: hover) { .mix .pc-fl:hover .fl-media .fl-cut { transform: translateX(-50%) translateY(-6px) rotate(-3deg); } }
