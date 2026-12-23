@@ -69,3 +69,6 @@ body.theme-deep.mix .bn-fan img, body.theme-deep .s-qv-media img { mix-blend-mod
 /* ---------- hero ---------- */
 body.theme-deep.mix .mx-hero .j-stage { background: linear-gradient(#e4d2f0, #efe4f6); }
 body.theme-deep #shader-wrap { background-image: url(img/z/hero-shader-deep.webp); }
+/* blob cards (v79): no photo tile behind the blob, cutout not multiplied */
+body.theme-deep.mix .pc-fl .fl-media.fl-media { background: transparent; }
+body.theme-deep.mix .pc-fl .fl-media img.fl-cut { mix-blend-mode: normal; }

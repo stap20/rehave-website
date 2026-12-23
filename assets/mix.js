@@ -83,6 +83,8 @@
     shampoo: ['Keratin', 'Vitamin B5', 'Sulfate free'], conditioner: ['Keratin', 'Argan oil', 'Silicone free'],
     duo: ['Cream', 'Mask', 'Free gift'], wash: ['Shampoo', 'Lotion', 'Conditioner'], set: ['5 pieces', 'Full routine'],
   };
+  /* one-line benefit per ingredient, shown as rows on the Look inside card back */
+  const BENEFIT = { 'Avocado oil': 'Deep moisture', 'Shea butter': 'Softens and seals', 'Vitamin E': 'Protects and adds shine', Keratin: 'Rebuilds strength', 'Argan oil': 'Smooth, frizz-free hair', Caffeine: 'Wakes up the roots', 'Saw palmetto': 'Helps reduce hair fall', '0% alcohol': 'Gentle on the scalp', 'Vitamin B5': 'Fuller-looking hair', 'Sulfate free': 'Mild daily cleanse', 'Silicone free': 'No build-up' };
   const DESC = { mask: 'A weekly deep treatment with keratin, shea butter and argan oil to strengthen and smooth from root to tip.' };
   const G = { soft: 'linear-gradient(160deg,#f4ecfa,#d9c1ec)', repair: 'linear-gradient(160deg,#f8eef4,#e3c2d9)', scalp: 'linear-gradient(160deg,#eef0fa,#c6c8ee)', wash: 'linear-gradient(160deg,#f1ebfb,#cbb8ef)', ritual: 'linear-gradient(160deg,#ecdff7,#b896d0)', fresh: 'linear-gradient(160deg,#fbeff5,#e7c9e0)' };
   const GRAD = { cream: G.soft, 'cream-xl': G.soft, mask: G.repair, lotion: G.scalp, shampoo: G.wash, conditioner: G.fresh, duo: G.repair, wash: G.wash, set: G.ritual };
@@ -94,11 +96,11 @@
 
   /* ---------- cart: same key as shop.js, which owns the drawer, count and gift meter ---------- */
   const getCart = () => store.get('rehave-cart', []);
-  const qtyOf = (id) => (getCart().find((l) => l.k === id) || {}).q || 0;
+  const qtyOf = (id) => (getCart().find((l) => l.k === R.vKey(id)) || {}).q || 0;
   function write(cart, bump) { store.set('rehave-cart', cart); R.sync(bump); }
   let tT;
   function toast(l) {
-    const t = $('#toast'); t.innerHTML = `<img src="${l.img}" alt="">Added to your bag <span style="color:#d9bfea">${LE(l.p)}</span>`;
+    const t = $('#toast'); t.innerHTML = `<img src="${l.img}" alt="">Added to your bag <span style="color:#d9bfea">${l.v ? l.s + ' · ' : ''}${LE(l.p)}</span>`;
     t.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => t.classList.remove('on'), 2200);
   }
   function fly(src) {
@@ -115,14 +117,13 @@
       .to(im, { opacity: 0, duration: 0.15 }, 0.65);
   }
   function addProduct(id, src) {
-    const p = P[id], cart = getCart(), ex = cart.find((l) => l.k === id);
-    const line = { k: id, n: p.name, s: p.size, img: cut(p), p: p.price };
+    const p = P[id], cart = getCart(), line = { ...R.lineOf(id), img: cut(p) }, ex = cart.find((l) => l.k === line.k);
     ex ? ex.q++ : cart.push({ ...line, q: 1 });
     write(cart, true); if (src) fly(src); toast(line);
   }
   function stepQty(id, d, src) {
     if (d > 0) return addProduct(id, src);
-    let cart = getCart(); const l = cart.find((x) => x.k === id); if (!l) return;
+    let cart = getCart(); const k = R.vKey(id), l = cart.find((x) => x.k === k); if (!l) return;
     l.q += d; if (l.q <= 0) cart = cart.filter((x) => x !== l);
     write(cart);
   }
@@ -154,10 +155,13 @@
     return q ? `<div class="pc-step"><button type="button" data-step="-1" aria-label="Remove one">−</button><span>${q}</span><button type="button" data-step="1" aria-label="Add one">+</button></div>`
       : `<button type="button" class="pc-add" data-addp="${id}">${BAG}<span>Add</span></button>`;
   };
+  const vx = (p) => (R.VAR[p.id] ? R.vInfo(p.id) : p);
+  const vOff = (p) => { const x = vx(p); return Math.round((1 - x.price / x.old) * 100); };
+  const vNow = (p) => `data-vnow="${p.id}"`, vOld = (p) => `data-vold="${p.id}"`;
   const cta = (id) => `<div class="pc-cta" data-cta="${id}">${ctaInner(id)}</div>`;
   /* shared card corners: heart top-left, -% + tags top-right (same on every card) */
   const heartBtn = (p) => `<button type="button" class="c-heart" data-wish="${p.id}" aria-pressed="${wish.has(p.id)}" aria-label="Save ${p.name}">${HEART}</button>`;
-  const corner = (p) => `${heartBtn(p)}<div class="c-tags"><span class="c-off">-${off(p)}%</span></div>`;
+  const corner = (p) => `${heartBtn(p)}<div class="c-tags"><span class="c-off" data-voff="${p.id}">-${vOff(p)}%</span></div>`;
   /* ingredient tags in the card body (bundles: the main ingredients of their items) */
   const ings = (p) => `<div class="c-ings">${(p.bundle ? [...new Set(BITEMS[p.id].flatMap((i) => ING[i].filter((x) => !/free|alcohol/i.test(x))))].slice(0, 4) : ING[p.id]).map((x) => `<span>${x}</span>`).join('')}</div>`;
   function syncCTAs(silent) {
@@ -197,38 +201,49 @@
      button flips to ingredients + description + Add To Cart (nothing repeated); photo opens quick view; ↺ flips back */
   const FL_REC = document.body.dataset.flip === 'rec';
   const ROT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>';
-  const flipCardRec = (p) => `
+  /* 10 blob shapes for the Look inside cards (Most-loved morph style). Fixed per card for now; random later: BLOBS[Math.random() * BLOBS.length | 0] */
+  const BLOBS = [
+    '--r1:58% 42% 55% 45%/48% 58% 42% 52%;--r2:42% 58% 45% 55%/58% 44% 56% 42%;--r3:52% 48% 38% 62%/46% 52% 48% 54%',
+    '--r1:63% 37% 54% 46%/55% 48% 52% 45%;--r2:40% 60% 60% 40%/45% 62% 38% 55%;--r3:55% 45% 40% 60%/60% 40% 60% 40%',
+    '--r1:45% 55% 62% 38%/52% 40% 60% 48%;--r2:60% 40% 42% 58%/40% 58% 42% 60%;--r3:38% 62% 55% 45%/58% 46% 54% 42%',
+    '--r1:50% 50% 35% 65%/60% 45% 55% 40%;--r2:62% 38% 58% 42%/42% 60% 40% 58%;--r3:44% 56% 48% 52%/55% 38% 62% 45%',
+    '--r1:40% 60% 50% 50%/62% 50% 50% 38%;--r2:55% 45% 65% 35%/48% 55% 45% 52%;--r3:62% 38% 45% 55%/40% 56% 44% 60%',
+    '--r1:57% 43% 38% 62%/44% 61% 39% 56%;--r2:43% 57% 60% 40%/60% 42% 58% 40%;--r3:50% 50% 55% 45%/38% 54% 46% 62%',
+    '--r1:66% 34% 48% 52%/50% 42% 58% 50%;--r2:46% 54% 36% 64%/56% 60% 40% 44%;--r3:54% 46% 60% 40%/44% 48% 52% 56%',
+    '--r1:48% 52% 58% 42%/38% 56% 44% 62%;--r2:58% 42% 44% 56%/62% 40% 60% 38%;--r3:40% 60% 52% 48%/50% 62% 38% 50%',
+    '--r1:54% 46% 42% 58%/60% 38% 62% 40%;--r2:38% 62% 56% 44%/44% 56% 44% 56%;--r3:60% 40% 46% 54%/52% 44% 56% 48%',
+    '--r1:44% 56% 50% 50%/46% 64% 36% 54%;--r2:60% 40% 38% 62%/58% 46% 54% 42%;--r3:48% 52% 62% 38%/40% 52% 48% 60%'
+  ];
+  /* product cutout in front of a morphing blob: shared by every product card (Look inside, Best sellers, Flash, Hot deals) */
+  const sbl = (p) => (R.VAR[p.id] ? ` data-sblob="${p.id}"` : ''), sbc = (p) => (R.VAR[p.id] ? `--sc:${R.blobC(p.id)};` : ''); // v85 blob = scent tint
+  const blobArt = (p, i = 0) => `<span class="s-blob fl-blob"${sbl(p)} style="--g:${GRAD[p.id]};${sbc(p)}${BLOBS[i % BLOBS.length]};animation-delay:-${(i * 1.7).toFixed(1)}s"></span><img class="pc-a fl-cut" src="${cut(p)}" alt="${p.name}" loading="lazy" draggable="false">`;
+  const ingRows = (p) => `<ul class="fl-ings" style="--g:${GRAD[p.id]}">${ING[p.id].map((x) => `<li><i></i><b>${x}</b>${BENEFIT[x] ? `<span>${BENEFIT[x]}</span>` : ''}</li>`).join('')}</ul>`;
+  const flMeta = (p) => `<div class="fl-meta"><div class="fl-price"><span class="fl-now" ${vNow(p)}>${LE(vx(p).price)}</span><s class="fl-was" ${vOld(p)}>${LE(vx(p).old)}</s></div><span class="fl-sr">${R.VAR[p.id] ? '' : p.size + ' · '}<span class="pc-rate">${STAR}${p.rating.toFixed(1)} <em>(${p.reviews})</em></span></span></div>`; // price on the back too: it has its own Add To Cart
+  const optBtn = (p, cls) => `<button type="button" class="${cls}" ${R.VAR[p.id] ? `data-opn="${p.id}" aria-haspopup="dialog"` : `data-addp="${p.id}"`}>${BAG}<span>Add To Cart</span></button>`; // v82: opens the options panel
+  const flipCardRec = (p, i = 0) => `
     <article class="pc pc-fl fl-rec" data-id="${p.id}" data-flip-id="${p.id}"><div class="fl-inner">
       <div class="fl-face fl-front">${corner(p)}
-        <div class="fl-media" data-qv="${p.id}" role="button" tabindex="0" aria-label="Quick view ${p.name}"><span class="s-blob" style="--g:${GRAD[p.id]}"></span><img class="pc-a fl-cut" src="${cut(p)}" alt="${p.name}" loading="lazy" draggable="false"></div>
-        <div class="fl-pad"><h3 class="fl-name">${p.name}</h3><div class="fl-price"><span class="fl-now">${LE(p.price)}</span><s class="fl-was">${LE(p.old)}</s></div>
+        <div class="fl-media" data-qv="${p.id}" role="button" tabindex="0" aria-label="Quick view ${p.name}">${blobArt(p, i)}</div>
+        <div class="fl-pad"><h3 class="fl-name">${p.name}</h3><div class="fl-price"><span class="fl-now" ${vNow(p)}>${LE(vx(p).price)}</span><s class="fl-was" ${vOld(p)}>${LE(vx(p).old)}</s></div>
           <button type="button" class="fl-see" data-fl>${ROT}<span>See inside</span></button>
           <button type="button" class="fl-btn fl-add" data-addp="${p.id}">${BAG}<span>Add To Cart</span></button></div></div>
-      <div class="fl-face fl-back"><button type="button" class="fl-undo" data-fl aria-label="Flip back">&#8634;</button><h4>What's inside</h4>${ings(p)}<p>${FDESC[p.id]}</p>
-        <button type="button" class="fl-btn" data-addp="${p.id}">${BAG}<span>Add To Cart</span></button></div>
+      <div class="fl-face fl-back">${heartBtn(p)}<button type="button" class="fl-undo" data-fl aria-label="Flip back">&#8634;</button><h4>What's inside</h4>${ingRows(p)}<p>${FDESC[p.id]}</p>${flMeta(p)}
+        ${optBtn(p, 'fl-btn')}${R.optPanel(p.id)}</div>
     </div></article>`;
-  const flipCard = (p) => FL_REC ? flipCardRec(p) : `
+  const flipCard = (p, i = 0) => FL_REC ? flipCardRec(p, i) : `
     <article class="pc pc-fl" data-id="${p.id}" data-flip-id="${p.id}"><div class="fl-inner">
       <div class="fl-face fl-front">${corner(p)}
-        <div class="fl-media" data-qv="${p.id}" role="button" tabindex="0" aria-label="Quick view ${p.name}"><span class="s-blob" style="--g:${GRAD[p.id]}"></span><img class="pc-a fl-cut" src="${cut(p)}" alt="${p.name}" loading="lazy" draggable="false"><button type="button" class="fl-info" data-fl aria-label="Show what is inside">i</button></div>
-        <div class="fl-pad"><h3 class="fl-name">${p.name}</h3><div class="fl-price"><span class="fl-now">${LE(p.price)}</span><s class="fl-was">${LE(p.old)}</s></div>
+        <div class="fl-media" data-qv="${p.id}" role="button" tabindex="0" aria-label="Quick view ${p.name}">${blobArt(p, i)}<button type="button" class="fl-info" data-fl aria-label="Show what is inside">i</button></div>
+        <div class="fl-pad"><h3 class="fl-name">${p.name}</h3><div class="fl-price"><span class="fl-now" ${vNow(p)}>${LE(vx(p).price)}</span><s class="fl-was" ${vOld(p)}>${LE(vx(p).old)}</s></div>
           <button type="button" class="fl-btn fl-add" data-addp="${p.id}">${BAG}<span>Add To Cart</span></button></div></div>
-      <div class="fl-face fl-back"><h4>What's inside</h4>${ings(p)}<p>${FDESC[p.id]}</p>
-        <div class="fl-price"><span class="fl-now">${LE(p.price)}</span><s class="fl-was">${LE(p.old)}</s></div>
-        <button type="button" class="fl-btn" data-addp="${p.id}">${BAG}<span>Add To Cart</span></button></div>
+      <div class="fl-face fl-back">${heartBtn(p)}<h4>What's inside</h4>${ingRows(p)}<p>${FDESC[p.id]}</p>${flMeta(p)}
+        ${optBtn(p, 'fl-btn')}${R.optPanel(p.id)}</div>
     </div></article>`;
 
   /* ---------- bundle card: cards.html Ready-made Style 2 body + Bundles Style 1 fan animation ---------- */
   const BITEMS = { duo: ['cream', 'mask'], wash: ['shampoo', 'lotion', 'conditioner'], set: ['cream', 'mask', 'lotion', 'shampoo', 'conditioner'] };
-  const bunCard = (p) => { const it = BITEMS[p.id]; return `
-    <article class="hd-card bn-card" data-id="${p.id}">${corner(p)}
-      <div class="bn-media" style="--g:${GRAD[p.id]}" data-qv="${p.id}" role="button" tabindex="0" aria-label="Quick view ${p.name}"><span class="bn-count">${it.length} items</span>
-        <div class="bn-fan">${it.slice(0, 3).map((i) => `<img src="${cut(P[i])}" alt="" loading="lazy" draggable="false">`).join('')}</div></div>
-      <div class="bn-pad"><h3 class="bn-name">${p.name}</h3><span class="bn-sz">${p.size}</span>${ings(p)}
-        <div class="bn-price"><span class="bn-now">${LE(p.price)}</span><s class="bn-was">${LE(p.old)}</s></div>
-        <details class="bn-inside"><summary>What's inside (${it.length})</summary><ul>${it.map((i) => `<li><img src="${PH}${i}-sq.webp" alt="" loading="lazy"><span>${P[i].name.replace('Caffiplus ', '')}</span><em>${LE(P[i].price)}</em></li>`).join('')}</ul></details>
-        <button type="button" class="bn-btn" data-addp="${p.id}">${BAG}<span>Add bundle</span></button></div>
-    </article>`; };
+  /* "What's inside" list (from the old fan bundle card), now on the Pair & save card */
+  const insideList = (it) => `<details class="bn-inside"><summary>What's inside (${it.length})</summary><ul>${it.map((i) => `<li><img src="${PH}${i}-sq.webp" alt="" loading="lazy"><span>${P[i].name.replace('Caffiplus ', '')}</span><em>${LE(P[i].price)}</em></li>`).join('')}</ul></details>`;
 
   /* ---------- equation card: cards.html Bundles style 3 ("A + B = price") ---------- */
   const eqCard = (p) => { const it = BITEMS[p.id]; return `
@@ -236,19 +251,11 @@
       <div class="eq-row" style="--g:${GRAD[p.id]}" data-qv="${p.id}" role="button" tabindex="0" aria-label="Quick view ${p.name}">${it.slice(0, 3).map((i, n) => `${n ? '<i>+</i>' : ''}<img src="${cut(P[i])}" alt="${P[i].name}" loading="lazy">`).join('')}${it.length > 3 ? `<i>+${it.length - 3}</i>` : ''}</div>
       <div class="eq-res"><div class="eq-circle"><div><small>ONLY</small><b>${LE(p.price)}</b></div></div>
         <div class="eq-txt"><h3>${p.name}</h3>${ings(p)}<div><s>${LE(p.old)}</s> <span class="eq-save">&#9825; You save ${LE(p.old - p.price)}</span></div></div></div>
+      ${insideList(it)}
       <button type="button" class="bn-btn" data-addp="${p.id}">${BAG}<span>Add bundle</span></button>
     </article>`; };
 
   /* ---------- Best sellers row card: cards.html Best sellers style 1, "Flair classic" ---------- */
-  const classicCard = (p) => `
-    <article class="pc pc-cl" data-id="${p.id}" data-flip-id="${p.id}">${corner(p)}
-      <div class="cl-media" data-qv="${p.id}" role="button" tabindex="0" aria-label="Quick view ${p.name}"><img class="cl-img" src="${PH}${p.id}-sq.webp" alt="${p.name}" loading="lazy" draggable="false"></div>
-      <div class="cl-pad"><h3 class="cl-name">${p.name}</h3>${ings(p)}
-        <div class="cl-price"><span class="cl-now">${LE(p.price)}</span><s class="cl-was">${LE(p.old)}</s></div>
-        <span class="cl-save">&#9825; You save ${LE(p.old - p.price)}</span>
-        <button type="button" class="cl-btn" data-addp="${p.id}">${BAG}<span>Add To Cart</span></button></div>
-    </article>`;
-
   /* ---------- podium ---------- */
   const top3 = [...PRODUCTS].sort((a, b) => b.sold - a.sold).slice(0, 3);
   const maxSold = top3[0].sold;
@@ -256,18 +263,18 @@
     <article class="s-step r${i + 1}" data-id="${p.id}">
       <span class="s-rank"><small>№</small>${i + 1}</span>
       ${i ? '' : `<span class="s-loved">${HEART.replace('<svg', '<svg width="13"')} Most loved</span>`}
-      <div class="s-step-media" data-qv="${p.id}" role="button" tabindex="0" aria-label="Quick view ${p.name}"><span class="s-blob" style="--g:${GRAD[p.id]}"></span><img src="${cut(p)}" alt="${p.name}" loading="lazy"></div>
+      <div class="s-step-media" data-qv="${p.id}" role="button" tabindex="0" aria-label="Quick view ${p.name}"><span class="s-blob"${sbl(p)} style="--g:${GRAD[p.id]};${sbc(p)}"></span><img src="${cut(p)}" alt="${p.name}" loading="lazy"></div>
       <h3>${p.name}</h3>
-      <div class="pc-top"><span class="pc-rate">${STAR}${p.rating.toFixed(1)} <em>(${p.reviews} reviews)</em></span><span>${p.size}</span></div>
-      <div class="s-wk"><div class="s-wk-top"><span>Sold this month</span><b data-pcount="${p.sold}">${p.sold.toLocaleString('en-US')}</b></div><div class="s-wk-bar"><i style="--w:${(p.sold / maxSold).toFixed(3)}"></i></div></div>
-      <div class="s-step-foot"><div class="pc-price"><b>${LE(p.price)}</b><span><s>${LE(p.old)}</s><em>-${off(p)}%</em></span></div>${cta(p.id)}</div>
+      <div class="pc-top"><span class="pc-rate">${STAR}${p.rating.toFixed(1)} <em>(${p.reviews} reviews)</em></span>${R.VAR[p.id] ? '' : `<span>${p.size}</span>`}</div>
+      ${R.varPick(p.id)}<div class="s-wk"><div class="s-wk-top"><span>Sold this month</span><b data-pcount="${p.sold}">${p.sold.toLocaleString('en-US')}</b></div><div class="s-wk-bar"><i style="--w:${(p.sold / maxSold).toFixed(3)}"></i></div></div>
+      <div class="s-step-foot"><div class="pc-price"><b ${vNow(p)}>${LE(vx(p).price)}</b><span><s ${vOld(p)}>${LE(vx(p).old)}</s><em data-voff="${p.id}">-${vOff(p)}%</em></span></div>${cta(p.id)}</div>
     </article>`).join('');
 
   /* ---------- row 1: Best sellers (Flair cards). The goal cards (shop.js) filter it. ---------- */
   const SINGLES = PRODUCTS.filter((p) => !p.bundle);
   const LIST = { best: () => [...SINGLES].sort((a, b) => b.sold - a.sold).map((p) => p.id) };
   const rail = $('#s-rail'), fchip = $('#s-filter');
-  rail.innerHTML = SINGLES.map(classicCard).join('');
+  rail.innerHTML = SINGLES.map(flipCard).join(''); // v82: Look inside flip card is the main desktop card
   let cardEl = Object.fromEntries($$('.pc', rail).map((c) => [c.dataset.id, c])), watchCards = () => {};
   /* row 2: Look inside (cards.html New in style 2, flip cards) */
   const rail2 = $('#s-rail2');
@@ -276,6 +283,8 @@
     const flo = new IntersectionObserver((es) => es.forEach((x) => { if (!x.isIntersecting) x.target.classList.remove('flipped'); }), { threshold: 0.3 });
     $$('.pc-fl', rail2).forEach((c) => flo.observe(c));
   }
+  document.addEventListener('mouseleave', (e) => { const h = e.target.closest && e.target.closest('.op-on'); if (h && e.target === h) h.classList.remove('op-on'); }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $$('.op-on').forEach((c) => c.classList.remove('op-on')); });
   let goalIds = null;
   function updateSavedTab() {}
   const moveInd = () => {};
@@ -351,7 +360,7 @@
   }
 
   /* ---------- clicks (quick view [data-qv] and [data-add] stay with shop.js) ---------- */
-  const hostImg = (el) => { const h = el.closest('.pc, .s-step, .s-deal, .hd-card, .qv-prow'); return h && $('.pc-a, .cl-img, .bn-fan img, .eq-row img, .s-step-media img, .s-deal-art img, .hd-media img, .qv-prow img', h); };
+  const hostImg = (el) => { const h = el.closest('.pc, .s-step, .s-deal, .hd-card, .qv-prow'); return h && $('.pc-a, .cl-img, .eq-row img, .s-step-media img, .s-deal-art img, .hd-media img, .qv-prow img', h); };
 
   document.addEventListener('click', (e) => {
     const t = e.target; let b;
@@ -361,8 +370,10 @@
       return;
     }
     if ((b = t.closest('[data-flipimg]'))) { e.stopPropagation(); b.closest('.pc').classList.toggle('flip'); return; }
+    if ((b = t.closest('[data-opn]'))) { e.stopPropagation(); const h = b.closest('.pc, .hd-card'); $$('.op-on').forEach((c) => c !== h && c.classList.remove('op-on')); h.classList.add('op-on'); return; }
+    if ((b = t.closest('[data-opx]'))) { e.stopPropagation(); b.closest('.op-on').classList.remove('op-on'); return; }
     if ((b = t.closest('[data-wish]'))) return toggleWish(b.dataset.wish, b);
-    if ((b = t.closest('[data-addp]'))) return addProduct(b.dataset.addp, hostImg(b));
+    if ((b = t.closest('[data-addp]'))) { addProduct(b.dataset.addp, hostImg(b)); const h = b.closest('.op-on'); if (h) setTimeout(() => h.classList.remove('op-on'), 450); return; }
     if ((b = t.closest('[data-step]'))) return stepQty(b.closest('[data-cta]').dataset.cta, +b.dataset.step, +b.dataset.step > 0 ? hostImg(b) : null);
   }, true);
 
@@ -381,27 +392,22 @@
     </div>`;
   /* more flash items (cards.html Hot deals style 2) and the Hot deals row (style 5, low stock) */
   const SQ = (id) => `assets/img/shop/studio/${id}-sq.webp`;
-  const hdPrice = (p) => `<div class="hd-price"><span class="hd-now">${LE(p.price)}</span><s class="hd-was">${LE(p.old)}</s></div>`;
-  const hdBtn = (id) => `<button type="button" class="hd-btn" data-addp="${id}">${BAG}<span>Add To Cart</span></button>`;
+  const hdPrice = (p) => `<div class="hd-price"><span class="hd-now" ${vNow(p)}>${LE(vx(p).price)}</span><s class="hd-was" ${vOld(p)}>${LE(vx(p).old)}</s></div>`;
+  const hdBtn = (id) => `${optBtn(P[id], 'hd-btn')}${R.optPanel(id)}`;
   const D = '<span class="s-cd-d"><span>0</span></span>';
   const mini = `<div class="hd-cd" aria-label="Ends at midnight">${[0, 1, 2].map((i) => `${i ? '<i>:</i>' : ''}${D}${D}`).join('')}</div>`;
-  const d2 = (id) => { const p = P[id], cl = p.cap - p.stock; return `<article class="hd-card hd-d2">${corner(p)}
-    <div class="hd-media" data-qv="${id}"><img src="${SQ(id)}" alt="${p.name}" loading="lazy">${mini}</div>
+  const d2 = (id, i = 0) => { const p = P[id], cl = p.cap - p.stock; return `<article class="hd-card hd-d2">${corner(p)}
+    <div class="bm-media" data-qv="${id}" role="button" tabindex="0" aria-label="Quick view ${p.name}">${blobArt(p, i + 5)}${mini}</div>
     <div class="hd-pad"><h3 class="hd-name">${p.name}</h3>${ings(p)}${hdPrice(p)}<div class="hd-claim"><div><span>${cl} claimed</span><span>${p.stock} left</span></div><span class="hd-bar"><i style="width:${cl / p.cap * 100}%"></i></span></div>${hdBtn(id)}</div></article>`; };
-  const d4 = (id) => { const p = P[id]; return `<article class="hd-card hd-d4">${corner(p)}
-    <div class="hd-media" data-qv="${id}"><img src="${SQ(id)}" alt="${p.name}" loading="lazy"></div>
+  const d4 = (id, i = 0) => { const p = P[id]; return `<article class="hd-card hd-d4">${corner(p)}
+    <div class="bm-media" data-qv="${id}" role="button" tabindex="0" aria-label="Quick view ${p.name}">${blobArt(p, i + 1)}</div>
     <div class="hd-pad"><span class="hd-urg"><i></i>Only ${p.stock} left</span><span class="hd-bar"><i style="width:${Math.max(10, p.stock / p.cap * 100)}%"></i></span><h3 class="hd-name">${p.name}</h3>${ings(p)}${hdPrice(p)}${hdBtn(id)}</div></article>`; };
-  const FLASH = ['cream', 'lotion', 'shampoo'], HOT = ['cream', 'cream-xl', 'mask', 'lotion'];
+  const FLASH = ['cream', 'lotion', 'shampoo'], HOT = ['cream', 'cream-xl', 'mask', 'lotion', 'shampoo', 'conditioner'];
   $('#s-deal-more').innerHTML = FLASH.map(d2).join('');
   $('#s-hot').innerHTML = HOT.map(d4).join('');
-  /* Bundles row (Ready-made style 2 card + fan stack image) and Pair & save row (equation) */
+  /* v83: one bundle section, Pair & save equation card + What's inside list */
   const SETS = ['duo', 'wash', 'set'];
-  $('#s-sets').innerHTML = SETS.map((id) => bunCard(P[id])).join('');
   $('#s-eq').innerHTML = SETS.map((id) => eqCard(P[id])).join('');
-  if (!matchMedia('(hover: hover)').matches) {
-    const fanIO = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-fan', e.isIntersecting && e.intersectionRatio > 0.6)), { threshold: [0, 0.6, 1] });
-    $$('.bn-card').forEach((c) => fanIO.observe(c));
-  }
 
   const cd = $('#s-cd');
   cd.innerHTML = ['Hours', 'Mins', 'Secs'].map((l, i) => `${i ? '<span class="s-cd-sep">:</span>' : ''}<div><span class="s-cd-box"><span class="s-cd-d"><span>0</span></span><span class="s-cd-d"><span>0</span></span></span><small>${l}</small></div>`).join('');
@@ -437,7 +443,7 @@
   ScrollTrigger.create({ trigger: '#deal', start: 'top 70%', once: true, onEnter: () => gsap.from('.s-claim-bar i', { scaleX: 0, duration: 1.4, ease: 'power3.out' }) });
   gsap.fromTo('.s-deal-art img', { yPercent: 8, rotation: -4 }, { yPercent: -8, rotation: 3, ease: 'none', scrollTrigger: { trigger: '#deal', start: 'top bottom', end: 'bottom top', scrub: true } });
   rv('#s-deal-more .hd-card', '#s-deal-more');
-  rv('#s-hot .hd-card', '#s-hot'); rv('#s-sets .hd-card', '#s-sets'); rv('#s-eq .hd-card', '#s-eq');
+  rv('#s-hot .hd-card', '#s-hot'); rv('#s-eq .hd-card', '#s-eq');
   ['#s-deal-more', '#s-hot'].forEach((g) => ScrollTrigger.create({ trigger: g, start: 'top 80%', once: true, onEnter: () => gsap.from(`${g} .hd-bar i`, { scaleX: 0, transformOrigin: 'left', duration: 1.4, stagger: 0.12, ease: 'power3.out' }) }));
   /* testimonials: cards.html Most loved style 3 (customer quote), endless loop */
   const QUOTES = [

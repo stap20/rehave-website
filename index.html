@@ -3,394 +3,220 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rehave | Caffiplus Hair Cream</title>
+  <title>Rehave | Hair care shop</title>
+  <meta name="description" content="Shop Rehave Caffiplus hair care: hair cream, masks, scalp lotion, shampoo, conditioner and ritual bundles.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com/3.4.16"></script>
   <script>
     tailwind.config = { theme: { extend: { screens: { tab: '810px', desk: '1200px' } } } };
-    document.documentElement.classList.add('js');
   </script>
-  <link rel="stylesheet" href="assets/zestia.css?v=29">
+  <link rel="stylesheet" href="assets/zestia.css?v=31">
+  <link rel="stylesheet" href="assets/store.css?v=31">
 </head>
-<body>
+<body class="store">
 
-<!-- ============ NAV ============ -->
-<header id="nav" class="fixed inset-x-0 top-0 z-50">
-  <div class="nav-row flex h-[74px] items-center justify-between px-5 tab:px-10">
-    <a href="#" class="block"><img src="assets/img/z/rehave-logo.webp" alt="Rehave" class="h-[40px] w-auto"></a>
-    <nav class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-4 tab:flex">
-      <a href="#" class="px-[9px] py-1 text-[16px] font-medium tracking-[-0.2px]"><span class="roll"><span>Home</span><span>Home</span></span></a>
-      <a href="#" class="px-[9px] py-1 text-[16px] font-medium tracking-[-0.2px]"><span class="roll"><span>About</span><span>About</span></span></a>
-      <a href="#" class="px-[9px] py-1 text-[16px] font-medium tracking-[-0.2px]"><span class="roll"><span>Shop</span><span>Shop</span></span></a>
-      <a href="#" class="px-[9px] py-1 text-[16px] font-medium tracking-[-0.2px]"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
-    </nav>
-    <button id="cart-btn" type="button" aria-label="Open cart" class="relative grid h-[34px] w-[34px] place-items-center">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.6"><rect x="3.5" y="6" width="17" height="14" rx="1.5"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>
-      <span id="cart-count" class="cart-bubble">0</span>
-    </button>
-  </div>
-</header>
-
-<!-- ============ FIXED HERO LAYER (Framer "Fix Content") ============ -->
-<div id="fix" aria-hidden="true">
-  <div id="splash" class="absolute left-1/2 top-0 h-full -translate-x-1/2" style="width:min(131.7vh,150vw)">
-    <img id="splash-in" src="assets/img/z/hero-splash-avocado.webp" alt="" class="h-full w-full object-contain">
-  </div>
-  <div id="product" class="absolute left-1/2 top-[-1.87vh]" style="width:min(59.5vh,88vw);height:102.2vh;margin-left:calc(min(59.5vh,88vw)/-2)">
-    <div id="product-app" class="absolute inset-0">
-      <div id="product-in" class="absolute inset-0">
-        <img src="assets/img/z/hero-product-jar.webp" alt="Caffiplus Hair Cream" class="h-full w-full object-contain">
-      </div>
-    </div>
+<!-- ============ ANNOUNCEMENT ============ -->
+<div class="s-ann" aria-label="Offers">
+  <div class="s-ann-track">
+    <span>Free delivery over LE 500</span><i></i><span>15% off your first order with <b>WELCOME15</b></span><i></i><span>Free silk scrunchie over LE 750</span><i></i><span>Sulfate &amp; silicone free formulas</span><i></i>
+    <span aria-hidden="true">Free delivery over LE 500</span><i></i><span aria-hidden="true">15% off your first order with <b>WELCOME15</b></span><i></i><span aria-hidden="true">Free silk scrunchie over LE 750</span><i></i><span aria-hidden="true">Sulfate &amp; silicone free formulas</span><i></i>
   </div>
 </div>
 
-<main id="main" class="relative" style="background:linear-gradient(#f1e6f8 0%,#fff 12%,#fff 100%)">
+<!-- ============ HEADER ============ -->
+<header id="nav" class="s-head">
+  <div class="wrap s-head-row">
+    <a href="#" class="s-logo" aria-label="Rehave home"><img src="assets/img/z/rehave-logo.webp" alt="Rehave"></a>
+    <form class="s-search" role="search" autocomplete="off" onsubmit="return false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 3.5 3.5"/></svg>
+      <input id="s-q" type="search" placeholder="Search cream, mask, scalp care…" aria-label="Search products">
+      <div id="s-suggest" class="s-suggest" role="listbox" hidden></div>
+    </form>
+    <div class="s-icons">
+      <button id="wish-btn" type="button" class="s-ic" aria-label="Saved products">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>
+        <span id="wish-count" class="cart-bubble">0</span>
+      </button>
+      <button id="cart-btn" type="button" class="s-ic" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11a1.5 1.5 0 0 1-1.5 1.3H7.7A1.5 1.5 0 0 1 6.2 19z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>
+        <span id="cart-count" class="cart-bubble">0</span>
+      </button>
+    </div>
+  </div>
+  <nav class="wrap s-cats" aria-label="Categories">
+    <a href="#bestsellers" class="s-pill is-on">Shop all</a>
+    <button type="button" class="s-pill" data-concern="soft">Curls &amp; frizz</button>
+    <button type="button" class="s-pill" data-concern="repair">Dry ends</button>
+    <button type="button" class="s-pill" data-concern="scalp">Scalp &amp; growth</button>
+    <button type="button" class="s-pill" data-concern="wash">Wash day</button>
+    <button type="button" class="s-pill" data-concern="ritual">Bundles</button>
+    <a href="#deal" class="s-pill s-pill-hot">Today's deal</a>
+  </nav>
+</header>
 
-  <!-- ============ HERO ============ -->
-  <header id="hero" class="relative h-[100vh] min-h-[560px]">
-    <div id="shader-wrap" class="absolute inset-0">
-      <canvas id="shader" class="block h-full w-full"></canvas>
-    </div>
-    <h1 id="hero-title" class="h-hero absolute inset-x-0 bottom-10 text-center">Rehave care</h1>
-  </header>
+<main id="main">
 
-  <!-- ============ SECTION 1: cloud layers over the product ============ -->
-  <section id="clouds" class="pointer-events-none relative h-[597px]" data-speed="105">
-    <img class="cloud" src="assets/img/z/cloud.png" alt="" data-speed="105" data-from="-100" data-delay=".2" style="z-index:2;left:-1.84%;top:-41px;width:31.4%">
-    <img class="cloud" src="assets/img/z/cloud.png" alt="" data-speed="105" data-from="-100" data-delay=".2" style="z-index:2;left:-1.84%;top:205px;width:31.4%">
-    <img class="cloud" src="assets/img/z/cloud.png" alt="" data-speed="120" data-from="430" data-delay=".2" style="left:20.47%;top:-81px;width:37.64%">
-    <img class="cloud" src="assets/img/z/cloud.png" alt="" data-speed="120" data-from="430" data-delay=".2" style="left:30.18%;top:135px;width:37.64%">
-    <img class="cloud" src="assets/img/z/cloud.png" alt="" data-speed="105" data-from="200" data-delay="0" style="z-index:2;left:71.13%;top:12px;width:29.87%">
-    <img class="cloud" src="assets/img/z/cloud.png" alt="" data-speed="105" data-from="200" data-delay="0" style="z-index:2;left:33.07%;top:233px;width:29.87%">
-  </section>
-
-  <!-- ============ SECTION 2: three moments, stacked sticky cards (Framer: 1000x450, gap 80, sticky 220/230/340) ============ -->
-  <section id="moments" class="relative flex flex-col gap-[80px] px-4 py-[120px] tab:px-[35px]">
-    <div data-appear class="mx-auto max-w-[700px] text-center">
-      <h2 class="h-sec">Three moments.<br>One daily ritual</h2>
-    </div>
-    <div class="stack mx-auto w-full tab:w-[1000px]" style="top:220px" data-rot="-3" data-fit>
-      <article class="card relative flex flex-col gap-[10px] p-[10px] tab:h-[450px] tab:w-[1000px] tab:flex-row">
-        <div class="relative h-[300px] shrink-0 overflow-hidden rounded-[26px] tab:h-[430px] tab:w-[412px]"><img src="assets/img/z/moment-1.webp" alt="Woman applying the cream" class="h-full w-full object-cover"></div>
-        <div class="glass-badge absolute left-[24px] top-[24px] z-[1] flex items-center px-[12px] py-[6px]"><p class="tag">01 / The texture</p></div>
-        <div class="flex flex-col justify-center gap-[56px] p-[20px] tab:w-[558px]">
-          <div class="flex flex-col gap-[24px]">
-            <h3 class="h-card">Melts in. Softness stays.</h3>
-            <p class="p-lead">A light, whipped texture that glides over hands and face—leaving skin comforted, never heavy.</p>
-          </div>
-          <div class="flex flex-wrap gap-[10px] py-[12px]"><span class="rounded-[8px] bg-white px-[12px] py-[6px] text-[18px] leading-[25.2px] text-[#121212]">Silky touch</span><span class="rounded-[8px] bg-white px-[12px] py-[6px] text-[18px] leading-[25.2px] text-[#121212]">Fresh finish</span><span class="rounded-[8px] bg-white px-[12px] py-[6px] text-[18px] leading-[25.2px] text-[#121212]">Everyday ease</span></div>
-        </div>
-      </article>
-    </div>
-    <div class="stack mx-auto w-full tab:w-[1000px]" style="top:230px" data-rot="3" data-fit>
-      <article class="card relative flex flex-col gap-[10px] p-[10px] tab:h-[450px] tab:w-[1000px] tab:flex-row">
-        <div class="relative h-[300px] shrink-0 overflow-hidden rounded-[26px] tab:h-[430px] tab:w-[412px]"><img src="assets/img/z/moment-2.webp" alt="Woman with cream on her cheeks" class="h-full w-full object-cover"></div>
-        <div class="glass-badge absolute left-[24px] top-[24px] z-[1] flex items-center px-[12px] py-[6px]"><p class="tag">02 / Your ritual</p></div>
-        <div class="flex flex-col justify-center gap-[56px] p-[20px] tab:w-[558px]">
-          <div class="flex flex-col gap-[24px]">
-            <h3 class="h-card">Melts in. Softness stays.</h3>
-            <p class="p-lead">Warm a small amount between your fingertips, and work it gently from mid-lengths to ends on damp hair.</p>
-          </div>
-          <div class="flex items-center justify-between py-[12px]"><div class="relative flex h-[34px] items-center gap-[8px]"><span class="grid h-[34px] w-[34px] place-items-center rounded-full bg-white text-[18px] leading-[28.8px] tracking-[-0.36px] text-[#545454]">1</span><span class="text-[18px] uppercase leading-[28.8px] tracking-[-0.36px] text-[#121212]">Scoop</span></div><span class="h-px w-[105px] rounded-[12px] bg-[#121212] opacity-[.11]"></span><div class="relative flex h-[34px] items-center gap-[8px]"><span class="grid h-[34px] w-[34px] place-items-center rounded-full bg-white text-[18px] leading-[28.8px] tracking-[-0.36px] text-[#545454]">2</span><span class="text-[18px] uppercase leading-[28.8px] tracking-[-0.36px] text-[#121212]">Warm</span></div><span class="h-px w-[105px] rounded-[12px] bg-[#121212] opacity-[.11]"></span><div class="relative flex h-[34px] items-center gap-[8px]"><span class="grid h-[34px] w-[34px] place-items-center rounded-full bg-white text-[18px] leading-[28.8px] tracking-[-0.36px] text-[#545454]">3</span><span class="text-[18px] uppercase leading-[28.8px] tracking-[-0.36px] text-[#121212]">Press</span></div></div>
-        </div>
-      </article>
-    </div>
-    <div class="stack mx-auto w-full tab:w-[1000px]" style="top:340px" data-rot="-3" data-fit>
-      <article class="card relative flex flex-col gap-[10px] p-[10px] tab:h-[450px] tab:w-[1000px] tab:flex-row">
-        <div class="relative h-[300px] shrink-0 overflow-hidden rounded-[26px] tab:h-[430px] tab:w-[412px]"><img src="assets/img/z/moment-3.webp" alt="Woman in a towel smelling the cream" class="h-full w-full object-cover"></div>
-        <div class="glass-badge absolute left-[24px] top-[24px] z-[1] flex items-center px-[12px] py-[6px]"><p class="tag">03 / Felt &amp; loved</p></div>
-        <div class="flex flex-col justify-center gap-[56px] p-[20px] tab:w-[558px]">
-          <div class="flex flex-col gap-[24px]">
-            <h3 class="h-card">Fresh comfort, felt from the first touch.</h3>
-            <p class="p-lead">A daily dose of moisture, inspired by the rituals our community keeps coming back to.</p>
-          </div>
-          <div class="flex gap-[32px] py-[12px]"><div class="flex flex-col gap-[8px]"><div class="text-[32px] font-bold leading-[38.4px] text-[#121212]"><span data-count="97">97</span><span>+</span></div><p class="text-[14px] uppercase leading-[22.4px] tracking-[-0.28px] text-[#545454]">Felt softer after use</p></div><div class="flex flex-col gap-[8px]"><div class="text-[32px] font-bold leading-[38.4px] text-[#121212]"><span data-count="100">100</span><span>+</span></div><p class="text-[14px] uppercase leading-[22.4px] tracking-[-0.28px] text-[#545454]">Would make it a daily ritual</p></div></div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============ SECTION 3: bento ============ -->
-  <section id="bento" class="over pb-[120px] pt-[120px]">
-    <div data-appear class="mx-auto max-w-[700px] px-5 text-center tab:px-0">
-      <h2 class="h-sec">Every day care. A fresh twist</h2>
-      <p class="p-lead mx-auto mt-[10px]">Avocado oil, shea butter and vitamin E. A moment for yourself. Discover the softer side of your daily ritual.</p>
+  <!-- ============ HERO (shoppable) ============ -->
+  <section class="wrap s-hero">
+    <div class="s-hero-copy">
+      <p class="s-kicker"><span class="s-dot"></span>Caffiplus hair care</p>
+      <h1 class="s-h1"><span class="s-line">Soft hair,</span> <span class="s-line"><em class="serif">every</em> single</span> <span class="s-line">day.</span></h1>
+      <p class="s-lead">Whipped creams, masks and scalp care with avocado oil, shea butter and caffeine. Made for curls, frizz and tired ends.</p>
+      <div class="s-cta-row">
+        <a href="#bestsellers" class="s-btn">Shop best sellers <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="#ritual" class="s-btn s-btn-ghost">Build a ritual</a>
+      </div>
+      <div class="s-trust">
+        <span class="s-avs"><img src="assets/img/z/review-1.webp" alt=""><img src="assets/img/z/review-2.webp" alt=""><img src="assets/img/z/review-3.webp" alt=""></span>
+        <span><b>4.9</b> <span class="s-trust-star" aria-hidden="true">★</span> from <b>412</b> reviews</span>
+      </div>
     </div>
 
-    <div class="relative mx-auto mt-[80px] flex max-w-[1000px] flex-col gap-4 px-4 tab:block tab:h-[958px] tab:px-0" data-fit>
-      <!-- A -->
-      <div data-appear class="card relative h-[541px] overflow-hidden tab:absolute tab:left-0 tab:top-0 tab:w-[323px]">
-        <img src="assets/img/z/card-a.webp" alt="" class="absolute inset-0 h-full w-full object-cover">
-        <div class="absolute inset-0" style="background:linear-gradient(rgba(247,247,247,0) 35%,#f7f7f7 72%)"></div>
-        <div class="absolute inset-x-[26px] bottom-[26px]">
-          <h3 class="h-card max-w-[230px]">A little cream. A lot of softness.</h3>
-          <p class="p-body mt-[18px]">Caffiplus hair cream. Soft, light hold from the very first touch.</p>
-        </div>
+    <div class="s-hero-art">
+      <div class="s-arch">
+        <svg class="s-petals" viewBox="0 0 400 400" aria-hidden="true">
+          <g fill="#fff" opacity=".55">
+            <ellipse cx="200" cy="110" rx="46" ry="92"/><ellipse cx="200" cy="110" rx="46" ry="92" transform="rotate(60 200 200)"/><ellipse cx="200" cy="110" rx="46" ry="92" transform="rotate(120 200 200)"/>
+            <ellipse cx="200" cy="110" rx="46" ry="92" transform="rotate(180 200 200)"/><ellipse cx="200" cy="110" rx="46" ry="92" transform="rotate(240 200 200)"/><ellipse cx="200" cy="110" rx="46" ry="92" transform="rotate(300 200 200)"/>
+          </g>
+        </svg>
+        <img id="s-hero-jar" class="s-hero-jar" src="assets/img/z/rehave-jar.webp" alt="Caffiplus Hair Cream, open jar">
+        <button type="button" class="s-hs" style="left:52%;top:36%" data-hs="0" aria-label="About the texture"><span>+</span></button>
+        <button type="button" class="s-hs" style="left:30%;top:80%" data-hs="1" aria-label="About the ingredients"><span>+</span></button>
+        <button type="button" class="s-hs" style="left:80%;top:60%" data-hs="2" aria-label="Price and size"><span>+</span></button>
+        <div id="s-pop" class="s-pop" hidden></div>
       </div>
-      <!-- B -->
-      <div data-appear class="card relative h-[212px] tab:absolute tab:left-[339px] tab:top-0 tab:w-[661px]">
-        <div class="absolute left-[26px] right-[26px] top-[26px] tab:right-auto tab:w-[350px]">
-          <h3 class="h-card">Fresh feeling. Everyday softness</h3>
-          <p class="p-body mt-[18px]">Bring a little brightness to your skincare ritual with refreshing care for your hands and face.</p>
-        </div>
-        <img data-appear src="assets/img/z/avocado-dewy.webp" alt="" class="absolute right-[-99px] top-[-12px] hidden h-[389px] w-[344px] object-contain tab:block">
-      </div>
-      <!-- C -->
-      <div data-appear class="card relative h-[312px] tab:absolute tab:left-[339px] tab:top-[229px] tab:w-[323px]">
-        <div class="absolute inset-x-[26px] top-[80px]">
-          <h3 class="h-card">One cream. Double the care.</h3>
-          <p class="p-body mt-[18px]">From your fingertips to your cheeks. Make softness part of every day.</p>
-        </div>
-      </div>
-      <!-- D -->
-      <div data-appear class="card relative h-[312px] overflow-hidden tab:absolute tab:left-[677px] tab:top-[229px] tab:w-[323px]">
-        <img src="assets/img/z/card-d.webp" alt="" class="absolute inset-0 h-full w-full object-cover">
-      </div>
-      <!-- E -->
-      <div data-appear class="card relative flex h-[320px] tab:absolute tab:left-0 tab:top-[628px] tab:w-[600px]">
-        <div class="ml-[26px] mt-[75px] w-[265px]">
-          <h3 class="h-card">Softness, in your hands.</h3>
-          <p class="p-body mt-[18px]">A little scoop of comfort. A simple step in your daily care.</p>
-          <a href="#" class="sbtn mt-[18px]"><span class="ov"></span><span class="lbl"><span>Buy Rehave</span><span>Buy Rehave</span></span></a>
-        </div>
-        <div class="relative ml-[17px] mt-[25px] hidden h-[268px] w-[265px] tab:block">
-          <p class="absolute left-[68px] top-[-11px] z-10 w-[128px] text-[16px] leading-[23.2px] tracking-[0.08px] text-[#666]" style="transform:rotate(-10deg)">Your daily dose of care</p>
-          <img data-appear src="assets/img/z/rehave-jar.webp" alt="Caffiplus Hair Cream" class="absolute left-[4px] top-0 h-[245px] w-[256px] object-contain" style="object-position:50% 100%;rotate:-3deg">
-        </div>
-      </div>
-      <!-- F -->
-      <div data-appear class="card relative h-[401px] tab:absolute tab:left-[616px] tab:top-[557px] tab:w-[384px]">
-        <img src="assets/img/z/card-f.webp" alt="" class="absolute left-[26px] right-[26px] top-[80px] h-[160px] w-[calc(100%-52px)] object-cover">
-        <div class="absolute inset-x-[26px] top-[240px]">
-          <h3 class="h-card">Pause. Breathe. Moisturize.</h3>
-          <p class="p-body mt-[18px]">Make a little time for you.</p>
-        </div>
-      </div>
+      <div class="s-price-tag"><span>Caffiplus Hair Cream</span><b>LE 320</b><s>LE 420</s></div>
     </div>
   </section>
 
-  <!-- ============ SHOP 1: stories ============ -->
-  <section id="stories" class="over pb-[40px] pt-[120px]">
-    <div data-appear class="mx-auto max-w-[640px] px-5 text-center tab:px-0">
-      <p class="tag">Shop by ritual</p>
-      <h2 class="h-sec mt-[10px]">Find your softness</h2>
-      <p class="p-lead mx-auto mt-[10px]">Tap a story to explore each ritual, from wash day to the last scoop of cream.</p>
-    </div>
-    <div data-appear class="mx-auto mt-[48px] max-w-[1000px]">
-      <div id="story-row" class="no-bar flex gap-4 overflow-x-auto px-4 pb-2 pt-1 tab:justify-center tab:gap-[30px] tab:px-0"></div>
+  <!-- quick add + free gift meter -->
+  <section class="wrap s-quick-wrap">
+    <div id="s-quick" class="s-quick"></div>
+    <div class="s-giftc">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="2"/><path d="M3.5 13h17M12 9v11M12 9S10.5 4 8 5s1 4 4 4zm0 0s1.5-5 4-4-1 4-4 4z"/></svg>
+      <div class="min-w-0 flex-1"><p id="gift-msg" class="s-giftc-t">Spend LE 750 to unlock a free silk scrunchie</p><div class="gift-bar mt-2"><span id="gift-fill"></span></div></div>
     </div>
   </section>
 
-  <!-- ============ SHOP 1b: shop by hair goal (accordion) ============ -->
-  <section id="goals" class="over pb-[40px] pt-[80px]">
-    <div data-appear class="mx-auto max-w-[640px] px-5 text-center tab:px-0">
-      <p class="tag">Shop by hair goal</p>
-      <h2 class="h-sec mt-[10px]">What does your hair need?</h2>
-      <p class="p-lead mx-auto mt-[10px]">Pick a goal and we will show you the products made for it.</p>
-    </div>
-    <div class="mx-auto mt-[48px] max-w-[1720px] tab:px-10">
-      <div id="goal-row" class="goal-row no-bar"></div>
+  <!-- ============ SHOP BY CONCERN ============ -->
+  <section id="concerns" class="s-sec s-sec-tight">
+    <div class="wrap">
+      <div class="s-sh"><h2 class="s-h2">Shop by <em class="serif">concern</em></h2><p class="s-sub">Tap one. We will show you what works.</p></div>
+      <div id="s-bubbles" class="s-bubbles"></div>
     </div>
   </section>
 
-  <!-- ============ SHOP 2: hot deals ============ -->
-  <section id="deals" class="over overflow-hidden pb-[120px] pt-[80px]">
-    <div class="mx-auto max-w-[1720px] px-4 tab:px-10">
-      <div class="flex flex-col items-start justify-between gap-6 tab:flex-row tab:items-end">
-        <div data-appear>
-          <p class="tag flex items-center gap-2"><span class="live-dot"></span>Today only</p>
-          <h2 class="h-sec mt-[10px]">Hot deals</h2>
-          <p class="p-lead mt-[10px] max-w-[460px]">Our favourite rituals, softly priced until midnight.</p>
-        </div>
-        <div data-appear class="card flex items-center gap-4 px-5 py-4">
-          <p class="tag leading-tight">Ends<br>in</p>
-          <div id="countdown" class="flex items-center gap-2" aria-live="off"></div>
+  <!-- ============ BEST SELLERS: podium + rail ============ -->
+  <section id="bestsellers" class="s-sec">
+    <div class="wrap">
+      <div class="s-sh">
+        <div><p class="s-eyebrow">The leaderboard</p><h2 class="s-h2">Most loved, <em class="serif">this month</em></h2></div>
+        <p class="s-sub">Ranked by what you are actually putting in your bag.</p>
+      </div>
+      <div id="s-podium" class="s-podium"></div>
+
+      <div class="s-rail-head">
+        <div id="s-tabs" class="s-tabs" role="tablist" aria-label="Product lists"><span class="s-tab-ind"></span></div>
+        <div class="s-arrows">
+          <button type="button" class="s-arrow" data-rail="-1" aria-label="Scroll left"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+          <button type="button" class="s-arrow" data-rail="1" aria-label="Scroll right"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
         </div>
       </div>
-      <div data-appear class="relative mt-[56px]">
-        <div id="deal-rail" class="rail no-bar -mx-4 overflow-x-auto px-4 pb-6 pt-2 tab:mx-0 tab:px-0">
-          <div id="deal-track" class="flex w-max gap-[14px] tab:gap-5"></div>
-        </div>
-        <div class="mt-2 flex items-center justify-between">
-          <div class="rail-progress"><span id="deal-bar"></span></div>
-          <div class="flex gap-2">
-            <button type="button" class="rail-btn" data-rail="-1" aria-label="Previous deals"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 5-7 7 7 7"/></svg></button>
-            <button type="button" class="rail-btn" data-rail="1" aria-label="Next deals"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg></button>
-          </div>
-        </div>
-      </div>
-      <div data-appear class="mt-[48px] flex justify-center"><a href="#bundles" class="sbtn"><span class="ov"></span><span class="lbl"><span>Shop more</span><span>Shop more</span></span></a></div>
+      <div id="s-filter" class="s-filter" hidden>Showing <b></b><button type="button" aria-label="Clear filter">Clear ✕</button></div>
+      <div id="s-rail" class="s-rail"></div>
+      <p id="s-empty" class="s-empty" hidden>Nothing saved yet. Tap the heart on any product to keep it here.</p>
+      <div class="s-prog"><span id="s-prog"></span></div>
     </div>
   </section>
 
-  <!-- ============ SHOP 3: best sellers / top products ============ -->
-  <section id="bestsellers" class="over pb-[120px] pt-[120px]">
-    <div data-appear class="mx-auto max-w-[640px] px-5 text-center tab:px-0">
-      <p class="tag">Most loved</p>
-      <h2 class="h-sec mt-[10px]">Best sellers</h2>
-      <p class="p-lead mx-auto mt-[10px]">The jars our community keeps coming back for, ranked by you.</p>
-    </div>
-    <div class="mx-auto mt-[40px] max-w-[1720px] px-4 tab:px-10">
-      <div data-appear class="flex justify-center">
-        <div id="tabs" class="tabs" role="tablist">
-          <span class="tab-ind" aria-hidden="true"></span>
-          <button type="button" role="tab" data-tab="best" aria-selected="true">Best sellers</button>
-          <button type="button" role="tab" data-tab="top" aria-selected="false">Top rated</button>
-          <button type="button" role="tab" data-tab="new" aria-selected="false">New in</button>
-        </div>
-      </div>
-      <div id="goal-filter" class="mt-6 flex justify-center" hidden><button type="button" class="goal-chip" aria-label="Clear filter">Showing: <b></b><span aria-hidden="true">&#10005;</span></button></div>
-      <div id="best-grid" class="mt-[48px] grid grid-cols-2 gap-3 tab:grid-cols-3 tab:gap-5 desk:grid-cols-6"></div>
-      <div data-appear class="mt-[48px] flex justify-center"><a href="#bundles" class="sbtn"><span class="ov"></span><span class="lbl"><span>Shop more</span><span>Shop more</span></span></a></div>
+  <!-- ============ FLASH DEAL ============ -->
+  <section id="deal" class="s-sec">
+    <div class="wrap">
+      <div id="s-deal" class="s-deal"></div>
     </div>
   </section>
 
-  <!-- ============ SHOP 4: bundles ============ -->
-  <section id="bundles" class="over pb-[120px] pt-[120px]">
-    <div data-appear class="mx-auto max-w-[640px] px-5 text-center tab:px-0">
-      <p class="tag">Bundle &amp; save</p>
-      <h2 class="h-sec mt-[10px]">Build your ritual</h2>
-      <p class="p-lead mx-auto mt-[10px]">Pick two and save 10%. Pick three and save 20%. Your routine, your rules.</p>
-    </div>
-    <div class="mx-auto mt-[80px] max-w-[1000px] px-4 tab:px-0" data-fit>
-      <div data-appear class="card grid overflow-hidden p-[10px] tab:grid-cols-[1.25fr_1fr] tab:gap-[10px]">
-        <div class="flex flex-col gap-4">
-          <div id="tray" class="tray"><p id="tray-hint" class="tag absolute inset-x-0 top-1/2 -translate-y-1/2 text-center">Pick your first product</p></div>
-          <div id="chips" class="flex flex-wrap gap-2 px-2 pb-3"></div>
-        </div>
-        <div class="flex flex-col justify-between gap-6 p-5 tab:p-[26px]">
-          <div>
-            <div class="flex items-center justify-between"><h3 class="h-card !text-[28px] !leading-[34px]">Your bundle</h3><span id="b-step" class="tag">0 / 3</span></div>
-            <div class="mt-5 flex gap-2"><span class="b-pip" data-pip="1"></span><span class="b-pip" data-pip="2"></span><span class="b-pip" data-pip="3"></span></div>
-            <ul id="b-lines" class="mt-6 flex flex-col gap-3 text-[18px] text-[#545454]"></ul>
-          </div>
-          <div>
-            <div class="flex justify-between text-[18px] text-[#666]"><span>Subtotal</span><span id="b-sub">LE 0</span></div>
-            <div class="mt-2 flex justify-between text-[18px] text-[#7d5a9b]"><span id="b-off-l">Bundle saving</span><span id="b-off">- LE 0</span></div>
-            <div class="mt-4 flex items-end justify-between border-t border-black/10 pt-4"><span class="tag">Total</span><span id="b-total" class="text-[40px] font-bold leading-none tracking-[-1.5px]">LE 0</span></div>
-            <button id="b-add" type="button" class="sbtn mt-5 w-full disabled:opacity-40" disabled><span class="ov"></span><span class="lbl"><span>Add bundle to cart</span><span>Add bundle to cart</span></span></button>
-          </div>
-        </div>
-      </div>
-      <div data-appear class="mt-[48px] flex items-end justify-between gap-4"><h3 class="h-card">Ready-made bundles</h3><p class="tag hidden tab:block">Curated by our team</p></div>
-      <div id="bundle-grid" class="mt-6 grid grid-cols-2 gap-3 tab:grid-cols-3 tab:gap-5"></div>
-    </div>
-  </section>
-
-  <!-- ============ SECTION 5: video ticker ============ -->
-  <section id="videos" class="over overflow-hidden pb-[120px] pt-[120px]">
-    <div data-appear class="mx-auto max-w-[800px] px-5 text-center tab:px-0">
-      <p class="tag">Shop the moment</p>
-      <h2 class="h-sec mt-[10px]">See it. Love it. Shop it.</h2>
-      <p class="p-lead mt-[10px]">Real rituals from our community. Tap a video to watch, or add what you see straight to your bag.</p>
-    </div>
-    <div data-appear class="vfade mt-[80px] overflow-hidden">
-      <div class="ticker" id="ticker">
-        <div class="vid" data-vid="assets/video/z/v3.webm" data-p="cream"><video class="h-[485px] w-[335px] rounded-[26px] object-cover" src="assets/video/z/v3.webm" muted loop playsinline autoplay preload="metadata"></video><span class="vplay" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#121212"><path d="M8 5v14l11-7z"/></svg></span><span class="vtag" data-p="cream"></span></div>
-        <div class="vid" data-vid="assets/video/z/v4.webm" data-p="mask"><video class="h-[485px] w-[335px] rounded-[26px] object-cover" src="assets/video/z/v4.webm" muted loop playsinline autoplay preload="metadata"></video><span class="vplay" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#121212"><path d="M8 5v14l11-7z"/></svg></span><span class="vtag" data-p="mask"></span></div>
-        <div class="vid" data-vid="assets/video/z/v1.webm" data-p="set"><video class="h-[485px] w-[335px] rounded-[26px] object-cover" src="assets/video/z/v1.webm" muted loop playsinline autoplay preload="metadata"></video><span class="vplay" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#121212"><path d="M8 5v14l11-7z"/></svg></span><span class="vtag" data-p="set"></span></div>
-        <div class="vid" data-vid="assets/video/z/v2.webm" data-p="shampoo"><video class="h-[485px] w-[335px] rounded-[26px] object-cover" src="assets/video/z/v2.webm" muted loop playsinline autoplay preload="metadata"></video><span class="vplay" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#121212"><path d="M8 5v14l11-7z"/></svg></span><span class="vtag" data-p="shampoo"></span></div>
+  <!-- ============ BUILD YOUR RITUAL ============ -->
+  <section id="ritual" class="s-sec">
+    <div class="wrap">
+      <div class="s-sh"><div><p class="s-eyebrow">Bundle &amp; save</p><h2 class="s-h2">Build <em class="serif">your</em> ritual</h2></div><p class="s-sub">Pick 2 and save 10%. Pick 3 and save 20%.</p></div>
+      <div class="s-build">
+        <div id="s-picks" class="s-picks"></div>
+        <aside class="s-sum">
+          <div id="s-slots" class="s-slots"></div>
+          <ul id="s-lines" class="s-lines"></ul>
+          <div class="s-sum-row"><span>Subtotal</span><span id="s-bsub">LE 0</span></div>
+          <div class="s-sum-row s-save"><span id="s-boff-l">Pick 2 to save 10%</span><span id="s-boff">- LE 0</span></div>
+          <div class="s-sum-row s-tot"><span>Total</span><span id="s-btot">LE 0</span></div>
+          <button id="s-badd" type="button" class="s-btn w-full" disabled>Add ritual to bag</button>
+        </aside>
       </div>
     </div>
   </section>
 
-  <!-- ============ SHOP 6: extra offers ============ -->
-  <section id="offers" class="over pb-[120px] pt-[40px]">
-    <div data-appear class="mx-auto max-w-[640px] px-5 text-center tab:px-0">
-      <p class="tag">Extra love</p>
-      <h2 class="h-sec mt-[10px]">Little extras, on us</h2>
-      <p class="p-lead mx-auto mt-[10px]">Gifts, codes and a small surprise, because softness should feel generous.</p>
+  <!-- ============ SHOP THE LOOK ============ -->
+  <section id="looks" class="s-sec">
+    <div class="wrap">
+      <div class="s-sh"><div><p class="s-eyebrow">Real routines</p><h2 class="s-h2">Shop the <em class="serif">look</em></h2></div><p class="s-sub">Tap a video to watch. Tap the tag to add.</p></div>
     </div>
-    <div class="mx-auto mt-[80px] max-w-[1000px] px-4 tab:px-0" data-fit>
-      <div data-appear class="card flex flex-col gap-4 p-6 tab:flex-row tab:items-center tab:gap-8 tab:p-[26px]">
-        <div class="gift-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.5"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 4 8 4.5 7.5 8 12 8zm0 0s1.5-4 4-3.5.5 3.5-4 3.5z"/></svg></div>
-        <div class="flex-1">
-          <p id="gift-msg" class="text-[20px] font-medium leading-tight tracking-[-0.6px]">Spend LE 750 to unlock a free silk scrunchie</p>
-          <div class="gift-bar mt-3"><span id="gift-fill"></span></div>
-        </div>
-        <button type="button" class="sbtn js-open-cart shrink-0"><span class="ov"></span><span class="lbl"><span>View cart</span><span>View cart</span></span></button>
-      </div>
-      <div class="mt-5 grid gap-4 tab:grid-cols-3 tab:gap-5">
-        <div data-appear class="card offer relative flex min-h-[300px] flex-col justify-between overflow-hidden p-[26px]" style="background:#d9bfea">
-          <div><p class="tag !text-[#121212]">First order</p><h3 class="h-card mt-3">15% off your first ritual</h3></div>
-          <button id="copy-code" type="button" class="code-pill" data-code="WELCOME15"><span id="code-txt">WELCOME15</span><span class="code-ic">Copy</span></button>
-        </div>
-        <div data-appear class="card offer relative flex min-h-[300px] flex-col justify-between overflow-hidden p-[26px]">
-          <svg class="truck" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.2"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7"/><circle cx="6.5" cy="17" r="1.8" fill="#f7f7f7"/><circle cx="17" cy="17" r="1.8" fill="#f7f7f7"/></svg>
-          <div><h3 class="h-card">Free delivery</h3><p class="p-body mt-3">On every order over LE 500, anywhere in Egypt. Two to four days to your door.</p></div>
-        </div>
-        <div data-appear class="card offer relative min-h-[300px] overflow-hidden">
-          <div class="absolute inset-0 flex flex-col justify-between p-[26px]" style="background:linear-gradient(160deg,#f1e6f8,#fff)">
-            <div><p class="tag">Mystery offer</p><h3 class="h-card mt-3">Extra 20% off the full set</h3></div>
-            <button type="button" class="code-pill" data-code="SCRATCH20"><span>SCRATCH20</span><span class="code-ic">Copy</span></button>
-          </div>
-          <canvas id="scratch" class="absolute inset-0 h-full w-full cursor-grab touch-none" aria-label="Scratch to reveal a mystery offer"></canvas>
-        </div>
-      </div>
+    <div id="s-looks" class="s-looks">
+      <div class="s-look" data-vid="assets/video/z/v3.webm" data-p="cream"><video src="assets/video/z/v3.webm" muted loop playsinline autoplay preload="metadata"></video></div>
+      <div class="s-look" data-vid="assets/video/z/v4.webm" data-p="mask"><video src="assets/video/z/v4.webm" muted loop playsinline autoplay preload="metadata"></video></div>
+      <div class="s-look" data-vid="assets/video/z/v1.webm" data-p="set"><video src="assets/video/z/v1.webm" muted loop playsinline autoplay preload="metadata"></video></div>
+      <div class="s-look" data-vid="assets/video/z/v2.webm" data-p="shampoo"><video src="assets/video/z/v2.webm" muted loop playsinline autoplay preload="metadata"></video></div>
     </div>
   </section>
 
-  <!-- ============ SECTION 6: testimonials ============ -->
-  <section id="reviews" class="over overflow-hidden pb-[120px] pt-[120px]">
-    <div data-appear class="relative mx-auto max-w-[800px] px-5 text-center tab:px-0">
-      <h2 class="h-sec">Little rituals. Real feelings.</h2>
-      <p class="p-lead mt-[10px]">Fresh notes from people who make a little room for softness, lightness, and everyday care.</p>
-    </div>
-    <div data-appear class="relative mx-auto mt-[80px] max-w-[1000px] px-4 tab:px-0" data-fit>
-      <div class="card">
-        <div id="slides" class="relative"></div>
+  <!-- ============ REVIEWS ============ -->
+  <section id="reviews" class="s-sec">
+    <div class="wrap"><div class="s-sh"><div><p class="s-eyebrow">Reviews</p><h2 class="s-h2">In <em class="serif">their</em> words</h2></div><p class="s-sub"><b>4.9</b> average on our hair cream.</p></div></div>
+    <div class="s-rev-wrap"><div id="s-revs" class="s-rev-track"></div></div>
+  </section>
+
+  <!-- ============ PERKS + NEWSLETTER ============ -->
+  <section class="s-sec">
+    <div class="wrap">
+      <div class="s-perks">
+        <div><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><b>Free delivery</b><span>On orders over LE 500</span></div>
+        <div><svg viewBox="0 0 24 24"><path d="M4 12.5 12 4h8v8l-8.5 8z"/><circle cx="15.5" cy="8.5" r="1.4"/></svg><b>15% off</b><span>Your first order, code WELCOME15</span></div>
+        <div><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11" rx="2"/><path d="M3.5 13h17M12 9v11"/></svg><b>Free gift</b><span>Silk scrunchie over LE 750</span></div>
+        <div><svg viewBox="0 0 24 24"><path d="M12 3c4 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2-6 6-10z"/></svg><b>Clean formulas</b><span>Sulfate &amp; silicone free care</span></div>
+      </div>
+      <div class="s-news">
+        <div><h2 class="s-h2 !text-white">Get <em class="serif">15% off</em> your first order</h2><p class="mt-3 text-white/75">Hair tips, early drops and members-only offers. No spam.</p></div>
+        <form id="s-news" class="s-news-form"><input type="email" required placeholder="Your email" aria-label="Email"><button type="submit" class="s-btn s-btn-light">Join</button></form>
+        <p id="s-news-ok" class="s-news-ok" hidden>You're in. Use <b>WELCOME15</b> at checkout.</p>
       </div>
     </div>
   </section>
 </main>
 
-<!-- ============ FOOTER (Framer "Footer / Desktop") ============ -->
-<footer id="footer" class="relative z-[2] overflow-hidden bg-[#f1e6f8] tab:h-[614px]">
-  <div id="foot-shader-wrap" class="pointer-events-none absolute inset-0"><canvas id="foot-shader" class="block h-full w-full"></canvas></div>
-  <div id="foot-img" class="pointer-events-none absolute inset-x-0 top-[178px] h-[911px]">
-    <div id="foot-img-in" class="h-full w-full"><img src="assets/img/z/avocado-dewy.webp" alt="" class="h-full w-full object-contain"></div>
-  </div>
-  <div id="foot-main" class="relative mx-auto max-w-[1000px] px-5 pb-[7px] pt-[98px] tab:px-0">
-    <div class="flex flex-col gap-10 tab:h-[206px] tab:flex-row tab:gap-0">
-      <div class="w-full tab:w-[353px]">
-        <h5><img src="assets/img/z/rehave-logo.webp" alt="Rehave" class="h-[44px] w-auto"></h5>
-        <p class="p-body mt-[23px]">Discover expert advice, skincare routines, and healthy beauty tips for naturally radiant skin.</p>
-        <div class="mt-[25px] flex gap-2 text-[#121212]">
-          <a href="#" class="soc" aria-label="Instagram"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
-          <a href="#" class="soc" aria-label="X"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 4h4.2l10.8 16h-4.2zM19 4l-6.1 6.9M5 20l6.1-6.9"/></svg></a>
-          <a href="#" class="soc" aria-label="TikTok"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M15.75 9.56A7.7 7.7 0 0 0 21 11.25V7.5a5.25 5.25 0 0 1-5.25-5.25H12v12.375a2.63 2.63 0 1 1-3.75-2.37V8.25A6.38 6.38 0 1 0 15.75 14.625z"/></svg></a>
-          <a href="#" class="soc" aria-label="YouTube"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></a>
-        </div>
-      </div>
-      <div class="hidden w-[157px] tab:block"></div>
-      <nav class="flex flex-wrap gap-x-[69px] gap-y-8 tab:w-[490px] tab:flex-nowrap">
-        <div>
-          <h4 class="text-[24px] font-bold leading-[25.2px] tracking-[-0.24px] text-black">Navigation</h4>
-          <ul class="foot-links"><li><a href="#">Home</a></li><li><a href="#">About</a></li><li><a href="#">Shop</a></li><li><a href="#">Contact</a></li></ul>
-        </div>
-        <div>
-          <h4 class="text-[24px] font-bold leading-[25.2px] tracking-[-0.24px] text-black">Company</h4>
-          <ul class="foot-links"><li><a href="#">Contact</a></li><li><a href="#">Terms of service</a></li><li><a href="#">404</a></li></ul>
-        </div>
-        <div>
-          <h4 class="text-[24px] font-bold leading-[25.2px] tracking-[-0.24px] text-black">Get in Touch</h4>
-          <ul class="foot-links"><li><a href="mailto:sales@darkmode.nl">sales@darkmode.nl</a></li><li><a href="tel:+31612345678">+31612345678</a></li></ul>
-        </div>
-      </nav>
+<!-- ============ FOOTER ============ -->
+<footer class="s-foot">
+  <div class="wrap">
+    <div class="s-foot-grid">
+      <div><img src="assets/img/z/rehave-logo.webp" alt="Rehave" class="h-[38px] w-auto"><p class="mt-4 max-w-[300px] text-[15px] text-[#6b5a7b]">Caffiplus hair care for soft, strong, happy hair.</p></div>
+      <div><h4>Shop</h4><a href="#bestsellers">Best sellers</a><a href="#ritual">Bundles</a><a href="#deal">Today's deal</a></div>
+      <div><h4>Help</h4><a href="#">Delivery</a><a href="#">Returns</a><a href="#">Contact</a></div>
+      <div><h4>Follow</h4><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">YouTube</a></div>
     </div>
-    <div class="mt-10 tab:mt-[90px]">
-      <svg class="block w-full" viewBox="0 0 1000 172" aria-label="Rehave care®" role="img"><text id="foot-word" x="500" y="158" text-anchor="middle" textLength="1000" lengthAdjust="spacingAndGlyphs">REHAVE CARE®</text></svg>
-      <div class="mt-[10px] flex h-[31px] items-center justify-between gap-4">
-        <p class="tag">© Rehave 2026. All rights reserved.</p>
-        <div class="flex items-center gap-0"><svg width="5" height="5" viewBox="0 0 5 5"><circle cx="2.5" cy="2.5" r="1.5" fill="#545454"/></svg><a href="#" class="tag !text-[#545454] hover:!text-black">Terms of service</a></div>
-      </div>
-    </div>
+    <p class="s-foot-word serif">Rehave</p>
+    <div class="s-foot-base"><span>© Rehave 2026. All rights reserved.</span><a href="#">Terms of service</a></div>
   </div>
 </footer>
 
-<!-- ============ SHOP OVERLAYS: cart drawer, story viewer, video lightbox, toast ============ -->
+<!-- ============ MOBILE TAB BAR ============ -->
+<nav class="s-tabbar" aria-label="Quick navigation">
+  <a href="#" data-act="top"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+  <a href="#bestsellers"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Shop</a>
+  <button type="button" data-act="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 3.5 3.5"/></svg>Search</button>
+  <button type="button" data-act="wish"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>Saved</button>
+  <button type="button" class="js-open-cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11a1.5 1.5 0 0 1-1.5 1.3H7.7A1.5 1.5 0 0 1 6.2 19z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>Bag</button>
+</nav>
+
+<!-- ============ OVERLAYS: cart drawer, video, quick view, toast ============ -->
 <div id="scrim" class="scrim"></div>
 <aside id="drawer" class="drawer" aria-label="Your bag" aria-hidden="true">
   <div class="flex items-center justify-between border-b border-black/10 px-6 py-5">
@@ -401,62 +227,41 @@
   <ul id="d-lines" class="flex-1 overflow-y-auto px-6 py-4"></ul>
   <div class="border-t border-black/10 px-6 py-5">
     <div class="flex items-end justify-between"><span class="tag">Subtotal</span><span id="d-sub" class="text-[30px] font-bold leading-none tracking-[-1px]">LE 0</span></div>
-    <a href="#" class="sbtn mt-4 w-full"><span class="ov"></span><span class="lbl"><span>Checkout</span><span>Checkout</span></span></a>
+    <a href="#" class="s-btn mt-4 w-full">Checkout</a>
   </div>
 </aside>
-
-<div id="story-view" class="viewer" aria-hidden="true" role="dialog" aria-label="Stories">
-  <div class="story-frame">
-    <div id="sv-bars" class="sv-bars"></div>
-    <div class="absolute left-4 right-4 top-7 z-[3] flex items-center gap-3 text-white">
-      <img id="sv-av" src="" alt="" class="h-9 w-9 rounded-full border border-white/70 bg-white object-contain p-[2px]">
-      <span id="sv-name" class="text-[16px] font-medium"></span>
-      <button type="button" class="js-close ml-auto" aria-label="Close stories"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    </div>
-    <img id="sv-img" src="" alt="" class="absolute inset-0 h-full w-full object-cover">
-    <div class="absolute inset-0" style="background:linear-gradient(transparent 45%,rgba(0,0,0,.65))"></div>
-    <button type="button" id="sv-prev" class="absolute inset-y-0 left-0 z-[2] w-1/3" aria-label="Previous"></button>
-    <button type="button" id="sv-next" class="absolute inset-y-0 right-0 z-[2] w-2/3" aria-label="Next"></button>
-    <div class="absolute inset-x-5 bottom-6 z-[3] text-white">
-      <h3 id="sv-title" class="h-card !text-white"></h3>
-      <p id="sv-text" class="mt-2 text-[18px] leading-[25px] text-white/80"></p>
-      <button type="button" id="sv-cta" class="mt-4 inline-flex h-[44px] items-center gap-2 rounded-full bg-white px-6 text-[15px] font-medium text-[#121212]">Shop now <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-    </div>
-  </div>
-</div>
 
 <div id="video-view" class="viewer" aria-hidden="true" role="dialog" aria-label="Video">
   <div class="story-frame">
     <video id="vv-video" class="absolute inset-0 h-full w-full object-cover" playsinline loop></video>
     <div class="absolute right-4 top-5 z-[3] flex gap-2">
-      <button type="button" id="vv-sound" class="icon-btn !bg-white/80" aria-label="Toggle sound"></button>
       <button type="button" class="js-close icon-btn !bg-white/80" aria-label="Close video"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
-    <div id="vv-bar" class="glass-badge absolute inset-x-4 bottom-4 z-[3] flex items-center gap-3 !rounded-[18px] p-2"></div>
+    <div id="vv-bar" class="s-tagbar absolute inset-x-4 bottom-4 z-[3]"></div>
   </div>
 </div>
 
 <div id="qv-view" class="viewer" aria-hidden="true" role="dialog" aria-label="Quick view">
   <div class="qv-frame">
-    <div class="pimg !aspect-auto min-h-[320px] !rounded-none tab:min-h-[520px]"><img id="qv-img" class="main" src="" alt=""></div>
+    <div class="s-qv-media"><img id="qv-img" src="" alt=""></div>
     <div class="flex flex-col gap-4 p-6 tab:p-10">
       <button type="button" class="js-close icon-btn ml-auto" aria-label="Close quick view"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <div id="qv-badges" class="flex flex-wrap gap-1"></div>
       <h3 id="qv-name" class="h-card"></h3>
-      <p id="qv-meta" class="flex items-center gap-2 text-[15px] text-[#666]"></p>
-      <div class="flex items-baseline gap-3"><span id="qv-price" class="text-[30px] font-bold tracking-[-1px] text-[#7d5a9b]"></span><span id="qv-old" class="price-old !text-[18px]"></span></div>
-      <p id="qv-desc" class="p-body"></p>
-      <button id="qv-add" type="button" class="sbtn mt-auto w-full" data-add=""><span class="ov"></span><span class="lbl"><span>Add to cart</span><span>Add to cart</span></span></button>
+      <p id="qv-meta" class="flex flex-wrap items-center gap-2 text-[15px] text-[#6b5a7b]"></p>
+      <div class="flex items-baseline gap-3"><span id="qv-price" class="text-[30px] font-bold tracking-[-1px] text-[#5b3f78]"></span><s id="qv-old" class="text-[18px] text-[#b9a6c9]"></s></div>
+      <p id="qv-desc" class="text-[17px] leading-[26px] text-[#4a3a59]"></p>
+      <div id="qv-ings" class="s-qv-ings"></div>
+      <div id="qv-cta" class="mt-auto"></div>
     </div>
   </div>
 </div>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js"></script>
-<script src="assets/zestia.js?v=29"></script>
-<script src="assets/shop.js?v=29"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Flip.min.js"></script>
+<script src="assets/store.js?v=31"></script>
 </body>
 </html>

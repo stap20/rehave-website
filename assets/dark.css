@@ -32,12 +32,11 @@ body.theme-dark .foot-links a:hover,
 body.theme-dark.mix .qv-card blockquote, body.theme-dark.mix .qv-who b,
 body.theme-dark.mix .bn-inside li, body.theme-dark.mix .eq-txt h3 { color: var(--t-text); }
 body.theme-dark .text-\[\#6b5a7b\], body.theme-dark.mix .hd-claim, body.theme-dark.mix .qv-who,
-body.theme-dark.mix .pc-fl .fl-back p, body.theme-dark.mix .bn-card .bn-sz,
-body.theme-dark.mix .bn-inside em, body.theme-dark.mix .rs-switch { color: var(--t-muted); }
+body.theme-dark.mix .pc-fl .fl-back p, body.theme-dark.mix .bn-inside em, body.theme-dark.mix .rs-switch { color: var(--t-muted); }
 body.theme-dark .text-\[\#9670b4\], body.theme-dark .text-\[\#7d5a9b\] { color: #c7a5e3; }
 body.theme-dark #foot-word { fill: var(--t-text); }
 body.theme-dark .ff-now, body.theme-dark.mix .qv-now, body.theme-dark.mix .pc-fl .fl-now,
-body.theme-dark.mix .bn-card .bn-now, body.theme-dark.mix .pc-cl .cl-now { color: #ff6b6b; }
+body.theme-dark.mix .pc-cl .cl-now { color: #ff6b6b; }
 body.theme-dark .border-black { border-color: var(--t-text); }
 
 /* ---------- surfaces (#fff → plum card) ---------- */
@@ -50,7 +49,7 @@ body.theme-dark .s-perks > div, body.theme-dark .s-arrow, body.theme-dark .s-fil
 body.theme-dark .s-qi, body.theme-dark .s-hs, body.theme-dark .s-price-tag, body.theme-dark .s-btn-light,
 body.theme-dark.mix .tkt-main, body.theme-dark.mix .hd-card, body.theme-dark.mix .qv-prow,
 body.theme-dark.mix .pc-fl .fl-face, body.theme-dark.mix .pc-fl .fl-info, body.theme-dark.mix .pc.pc-cl,
-body.theme-dark.mix .bn-card .bn-count, body.theme-dark.mix .c-heart, body.theme-dark.mix .rs-switch button {
+body.theme-dark.mix .c-heart, body.theme-dark.mix .rs-switch button {
   background: var(--t-card); color: var(--t-text); border-color: var(--t-line);
 }
 body.theme-dark.mix .tkt-stub { background: linear-gradient(160deg, #34204a, #2a1838); }
@@ -92,14 +91,14 @@ body.theme-dark .qv:hover, body.theme-dark .cta:hover, body.theme-dark .cta.ok {
 /* ---------- product photos: white studio shots sit on a light lilac tile ---------- */
 body.theme-dark .pimg, body.theme-dark .ff-media, body.theme-dark .pc-media, body.theme-dark .s-qv-media,
 body.theme-dark.mix .hd-media, body.theme-dark.mix .pc-fl .fl-media, body.theme-dark.mix .tkt-media,
-body.theme-dark.mix .bn-card .bn-media, body.theme-dark.mix .hd-d4 .hd-media {
+body.theme-dark.mix .hd-d4 .hd-media {
   background: radial-gradient(circle at 50% 45%, #f6eefb 0%, #e6d6f2 70%, #d9c4ea 100%);
 }
 body.theme-dark.mix .qv-prow img, body.theme-dark .toast img, body.theme-dark .vtag img,
 body.theme-dark #vv-bar img, body.theme-dark .story .ring img { background: var(--t-tile); }
 body.theme-dark .pimg img, body.theme-dark .ff-media img, body.theme-dark .pc-media img,
 body.theme-dark.mix .hd-media > img, body.theme-dark.mix .pc-fl .fl-media img, body.theme-dark.mix .tkt-media img,
-body.theme-dark.mix .bn-fan img, body.theme-dark.mix .qv-prow img, body.theme-dark .s-qv-media img { mix-blend-mode: multiply; }
+body.theme-dark.mix .qv-prow img, body.theme-dark .s-qv-media img { mix-blend-mode: multiply; }
 
 /* stories ring */
 body.theme-dark .story .ring > span { background: var(--t-bg); }
@@ -118,7 +117,7 @@ body.theme-dark img[src*="rehave-logo"] { filter: invert(1) hue-rotate(180deg) b
 
 /* product names: plum on white → milk on plum */
 body.theme-dark.mix .hd-name, body.theme-dark.mix .qv-name, body.theme-dark.mix .pc-fl .fl-name,
-body.theme-dark.mix .bn-card .bn-name, body.theme-dark.mix .pc-cl .cl-name { color: var(--t-text); }
+body.theme-dark.mix .pc-cl .cl-name { color: var(--t-text); }
 body.theme-dark.mix .pc-fl .fl-back h4, body.theme-dark.mix .eq-save, body.theme-dark.mix .pc-cl .cl-save { color: #c7a5e3; }
 /* small thumbs carry their own tile, so no multiply (it would darken the tile too) */
 body.theme-dark.mix .qv-prow img { mix-blend-mode: normal; background: var(--t-tile); }
@@ -140,3 +139,33 @@ body.theme-dark .s-loved svg { fill: #7d5a9b; }
 /* sets: "What's inside" toggle */
 body.theme-dark.mix .bn-inside summary { color: #e3cff2; }
 body.theme-dark.mix .bn-inside summary::after { background: var(--t-raise); color: var(--t-text); }
+/* Look inside back rows (v75) */
+body.theme-dark.mix .pc-fl .fl-ings b { color: var(--t-text); }
+body.theme-dark.mix .pc-fl .fl-ings span, body.theme-dark.mix .pc-fl .fl-meta, body.theme-dark.mix .pc-fl .fl-meta .pc-rate, body.theme-dark.mix .pc-fl .fl-meta .pc-rate em { color: var(--t-muted); }
+body.theme-dark.mix .pc-fl .fl-back p { border-top-color: var(--t-line); }
+/* blob cards (v79): no photo tile behind the blob, cutout not multiplied */
+body.theme-dark.mix .pc-fl .fl-media.fl-media { background: transparent; }
+body.theme-dark.mix .pc-fl .fl-media img.fl-cut { mix-blend-mode: normal; }
+/* variant picker (v81) */
+body.theme-dark.mix .vp-row { color: var(--t-muted); }
+body.theme-dark.mix .vp-cur { color: var(--t-text); }
+body.theme-dark.mix .vp-opts { background: var(--t-raise); }
+body.theme-dark.mix .vp-opts button { color: var(--t-muted); }
+body.theme-dark.mix .vp-opts button[aria-pressed="true"] { background: var(--t-cta); color: var(--t-on-cta); }
+body.theme-dark.mix .vp-sc .vp-opts { background: none; }
+body.theme-dark.mix .vp-sc .vp-opts button[aria-pressed="true"] { background: var(--sw); box-shadow: 0 0 0 2px var(--t-card), 0 0 0 4px var(--t-cta); }
+body.theme-dark[data-vp="dd"] .vp[data-vp] .vp-dd { background-color: var(--t-raise); border-color: var(--t-line); color: var(--t-text); }
+body.theme-dark[data-vp="tx"] .vp-opts button[aria-pressed="true"] { color: var(--t-text); border-bottom-color: var(--t-cta); }
+body.theme-dark.mix .vp-up { color: var(--t-cta); }
+/* options panel (v82) */
+body.theme-dark.mix .op { background: var(--t-card); border-top-color: var(--t-line); box-shadow: 0 -14px 30px -12px rgba(0,0,0,.6); }
+body.theme-dark.mix .op-h b { color: var(--t-text); }
+body.theme-dark.mix .op-x { background: var(--t-card); border-color: var(--t-line); color: #c7a5e3; }
+
+/* What's inside list (v83, Pair & save card) */
+body.theme-dark.mix .bn-inside { border-top-color: var(--t-line); }
+body.theme-dark.mix .bn-inside summary, body.theme-dark.mix .bn-inside li { color: var(--t-text); }
+body.theme-dark.mix .bn-inside em { color: var(--t-muted); }
+
+/* v85 scent blob: keep the tint, slightly softer sheen on dark */
+body.theme-dark .s-blob[data-sblob] { background-color: var(--sc); background-image: linear-gradient(160deg, rgba(255,255,255,.35), rgba(255,255,255,0) 72%); }

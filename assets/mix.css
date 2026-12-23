@@ -100,7 +100,6 @@ body.mix { background: var(--bg); color: var(--ink); }
 .mix .hd-grid { --line: #e6daf1; --soft: #f6effb; --red: #e2403d; --was: #a996b8; --grad: linear-gradient(90deg, #b48ad6, #7d5a9b); display: grid; gap: 20px; }
 .mix #s-deal-more { margin-top: 20px; }
 .mix .hd-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.mix .hd-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .mix .hd-card { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: #fff; border: 1.5px solid var(--line); border-radius: 26px; transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s, box-shadow .35s; }
 .mix .hd-card:hover { transform: translateY(-5px); border-color: #b48ad6; box-shadow: 0 20px 40px rgba(125,90,155,.18); }
 .mix .hd-media { position: relative; aspect-ratio: 1; margin: 10px 10px 0; overflow: hidden; border-radius: 20px; background: var(--soft); cursor: pointer; }
@@ -131,7 +130,6 @@ body.mix { background: var(--bg); color: var(--ink); }
 .mix .hd-cd { position: absolute; top: 10px; left: 10px; z-index: 3; display: flex; align-items: center; gap: 1.5px; padding: 4px 5px; border-radius: 9px; background: rgba(46,31,61,.82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .mix .hd-cd .s-cd-d { width: 12px; height: 17px; border-radius: 4px; font-size: 10.5px; }
 .mix .hd-cd i { padding: 0 1px; color: rgba(255,255,255,.7); font: 700 10px/1 "DM Sans", sans-serif; font-style: normal; }
-@media (max-width: 899px) { .mix .hd-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 809px) {
   .mix .hd-grid { display: flex; gap: 14px; margin-inline: -16px; padding: 2px 16px 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none; }
   .mix .hd-grid::-webkit-scrollbar { display: none; }
@@ -194,33 +192,6 @@ body.mix { background: var(--bg); color: var(--ink); }
 @media (max-width: 809px) { .mix .pc-fl .fl-back { padding: 14px; gap: 8px; } }
 
 /* ================= Section 6: Bundles row (Ready-made style 2 card + Bundles style 1 fan) ================= */
-.mix #s-sets { align-items: start; }
-.mix .bn-card .bn-media { position: relative; aspect-ratio: 1.25; margin: 10px 10px 0; overflow: hidden; border-radius: 20px; background: var(--g); cursor: pointer; }
-.mix .bn-card .bn-count { position: absolute; top: 12px; left: 12px; z-index: 3; padding: 5px 11px; border-radius: 999px; background: #fff; color: #5b3f78; font-size: 12px; font-weight: 700; }
-.mix .bn-fan img { position: absolute; bottom: 10%; left: 50%; height: 60%; width: 34%; object-fit: contain; filter: drop-shadow(0 12px 14px rgba(91,63,120,.3)); transition: transform .6s cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-drag: none; }
-.mix .bn-fan img:nth-child(1) { transform: translateX(-125%) rotate(-12deg); }
-.mix .bn-fan img:nth-child(2) { z-index: 2; height: 68%; transform: translateX(-50%); }
-.mix .bn-fan img:nth-child(3) { transform: translateX(25%) rotate(12deg); }
-.mix .bn-fan img:first-child:nth-last-child(2) { transform: translateX(-95%) rotate(-8deg); }
-.mix .bn-fan img:nth-child(2):last-child { transform: translateX(-5%) rotate(8deg); }
-@media (hover: hover) {
-  .mix .bn-card:hover .bn-fan img:nth-child(1) { transform: translateX(-145%) rotate(-18deg); }
-  .mix .bn-card:hover .bn-fan img:nth-child(2) { transform: translateX(-50%) translateY(-6px); }
-  .mix .bn-card:hover .bn-fan img:nth-child(3) { transform: translateX(45%) rotate(18deg); }
-  .mix .bn-card:hover .bn-fan img:first-child:nth-last-child(2) { transform: translateX(-112%) rotate(-15deg); }
-  .mix .bn-card:hover .bn-fan img:nth-child(2):last-child { transform: translateX(12%) rotate(15deg) translateY(-6px); }
-}
-.mix .bn-card.is-fan .bn-fan img:nth-child(1) { transform: translateX(-145%) rotate(-18deg); }
-.mix .bn-card.is-fan .bn-fan img:nth-child(2) { transform: translateX(-50%) translateY(-6px); }
-.mix .bn-card.is-fan .bn-fan img:nth-child(3) { transform: translateX(45%) rotate(18deg); }
-.mix .bn-card.is-fan .bn-fan img:first-child:nth-last-child(2) { transform: translateX(-112%) rotate(-15deg); }
-.mix .bn-card.is-fan .bn-fan img:nth-child(2):last-child { transform: translateX(12%) rotate(15deg) translateY(-6px); }
-.mix .bn-card .bn-pad { display: flex; flex: 1; flex-direction: column; gap: 7px; padding: 14px 16px 16px; }
-.mix .bn-card .bn-name { margin: 0; color: #7d5a9b; font-size: 16px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
-.mix .bn-card .bn-sz { color: #6b5a7b; font-size: 13px; }
-.mix .bn-card .bn-price { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
-.mix .bn-card .bn-now { color: #e2403d; font-size: 19px; font-weight: 900; line-height: 1.5; }
-.mix .bn-card .bn-was { color: #a996b8; font-size: 14px; }
 .mix .bn-inside { min-width: 0; padding-top: 8px; border-top: 1px dashed #d4bfe6; }
 .mix .bn-inside summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; color: #5b3f78; font-size: 14px; font-weight: 700; }
 .mix .bn-inside summary::-webkit-details-marker { display: none; }
@@ -285,7 +256,6 @@ body.mix { background: var(--bg); color: var(--ink); }
 .mix .c-heart[aria-pressed="true"] svg { fill: var(--plum); }
 .mix .c-tags { position: absolute; top: 12px; right: 12px; z-index: 5; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; pointer-events: none; }
 .mix .c-off { padding: 5px 11px; border: 2px solid #fff; border-radius: 999px; background: var(--grad); color: #fff; font: 700 13px/1 "DM Sans", sans-serif; }
-.mix .bn-card .bn-count { top: auto; bottom: 12px; }
 .mix .eq-card .eq-row { padding-top: 52px; }
 .mix .pc-fl .fl-front { position: relative; }
 @media (max-width: 809px) {
@@ -347,8 +317,113 @@ body.mix { background: var(--bg); color: var(--ink); }
   .mix .pc-fl .fl-add { display: flex; }
   .mix .pc-fl.flipped .fl-inner { transform: none; }
 }
-/* flip card front: Most-loved morphing blob behind a bigger product cutout */
-.mix .pc-fl .fl-media { background: #fff; }
-.mix .pc-fl .fl-media .s-blob { width: 74%; height: auto; top: 54%; }
-.mix .pc-fl .fl-media .fl-cut { position: absolute; left: 50%; bottom: 3%; width: auto; height: 88%; max-width: 62%; object-fit: contain; mix-blend-mode: normal; transform: translateX(-50%); filter: drop-shadow(0 18px 20px rgba(60,30,90,.22)); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
-@media (hover: hover) { .mix .pc-fl:hover .fl-media .fl-cut { transform: translateX(-50%) translateY(-6px) rotate(-3deg); } }
+/* Look inside card front: card, blob and product 3 per row, Most loved No.2 style but bigger (blob 84%, product 80% of a 290px box, always inside the blob); 10 blob shapes (BLOBS in mix.js) */
+@media (min-width: 900px) { .mix #s-rail2 { gap: 20px; } .mix #s-rail2 .pc-fl { flex-basis: calc((100% - 40px) / 3); } }
+.mix .pc-fl .fl-face { border-radius: 34px; }
+.mix .pc-fl .fl-media { aspect-ratio: auto; height: 290px; margin: 16px 16px 0; overflow: visible; background: transparent; }
+.mix .pc-fl .fl-media .fl-blob, .mix .bm-media .fl-blob { width: 84%; height: auto; top: 50%; border-radius: var(--r1); animation: fl-morph 12s ease-in-out infinite alternate; }
+@keyframes fl-morph { 0% { border-radius: var(--r1); } 50% { border-radius: var(--r2); } 100% { border-radius: var(--r3); } }
+.mix .pc-fl .fl-media .fl-cut, .mix .bm-media .fl-cut { position: absolute; left: 50%; bottom: 9%; width: auto; height: 80%; max-width: 60%; object-fit: contain; mix-blend-mode: normal; transform: translateX(-50%); filter: drop-shadow(0 20px 22px rgba(60,30,90,.22)); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+@media (hover: hover) { .mix .pc-fl:hover .fl-media .fl-cut, .mix .pc-cl:hover .bm-media .fl-cut, .mix .hd-card:hover .bm-media .fl-cut { transform: translateX(-50%) translateY(-8px) rotate(-3deg); } }
+.mix .pc-fl .fl-front .fl-pad { padding-top: 24px; }
+/* Look inside card back (v75): ingredient rows with a benefit line, description, size + rating, Add To Cart pinned at the bottom */
+.mix .pc-fl .fl-back { padding: 26px 24px 24px; gap: 18px; }
+.mix .pc-fl .fl-ings { display: grid; gap: 16px; margin: 2px 0 0; padding: 0; list-style: none; }
+.mix .pc-fl .fl-ings li { display: grid; grid-template-columns: 38px 1fr; column-gap: 14px; align-items: center; }
+.mix .pc-fl .fl-ings i { grid-row: span 2; width: 38px; height: 38px; border-radius: 50%; background: var(--g); box-shadow: inset 0 0 0 1px rgba(255,255,255,.6), 0 3px 8px rgba(91,63,120,.16); }
+.mix .pc-fl .fl-ings b { color: #5b3f78; font-size: 15.5px; font-weight: 700; line-height: 1.25; }
+.mix .pc-fl .fl-ings span { color: #8a789a; font-size: 13.5px; line-height: 1.3; }
+.mix .pc-fl .fl-back p { padding-top: 16px; border-top: 1px solid #eee3f6; font-size: 14px; line-height: 1.5; }
+.mix .pc-fl .fl-meta { display: flex; justify-content: space-between; align-items: center; color: #8a789a; font-size: 14px; font-weight: 600; }
+.mix .pc-fl .fl-meta .fl-sr { display: inline-flex; align-items: center; gap: 6px; }
+/* heart on the back too (same top-left spot), so it can be pressed while the card is flipped on hover */
+.mix .pc-fl .fl-back h4 { display: flex; align-items: center; min-height: 38px; margin-top: -14px; padding-right: 46px; }
+/* v78: on hover (desktop) the heart lives only on the back, top-right; phones (no flip) keep the front heart */
+.mix .pc-fl .fl-back .c-heart { left: auto; right: 12px; }
+@media (hover: hover) { .mix .pc-fl .fl-front .c-heart { display: none; } }
+/* v79: blob product art on Best sellers, Flash deals and Hot deals (square box; product sized like Look inside: ~76% of the blob, centred in it) */
+.mix .bm-media { position: relative; aspect-ratio: 1; margin: 12px 12px 0; cursor: pointer; }
+.mix .bm-media .fl-cut { bottom: 18%; height: 64%; max-width: 54%; }
+
+/* v81 variant picker: labelled rows so it never reads as the ingredient tags.
+   body[data-vp]: (default) sw = size bar + scent swatches · dd = two dropdowns · tx = underlined text */
+.mix .vp { display: grid; gap: 9px; margin: 4px 0 2px; }
+/* .vp-lab is display:contents, so its "Size"/"Scent" text and the picked-name <b> become grid items of the row */
+.mix .vp-row { --lab: 44px; display: grid; grid-template-columns: var(--lab) auto 1fr; align-items: center; column-gap: 10px; min-width: 0; color: #8a789a; font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.mix .vp-lab { display: contents; }
+.mix .vp-row .vp-opts { order: 1; }
+.mix .vp-cur { display: none; order: 2; color: #5b3f78; font-size: 12.5px; font-weight: 600; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.mix .vp-dd { display: none; }
+.mix .vp-opts { display: inline-flex; min-width: 0; }
+.mix .vp-opts button { font-family: inherit; cursor: pointer; white-space: nowrap; }
+.mix .vp-opts button:focus-visible, .mix .vp-dd:focus-visible { outline: 2px solid #b48ad6; outline-offset: 2px; }
+
+/* sw (default): size = joined bar, scent = colour swatches + the picked name */
+.mix .vp-opts { padding: 3px; border-radius: 10px; background: #f3ecf8; gap: 2px; }
+.mix .vp-opts button { height: 26px; padding: 0 10px; border: 0; border-radius: 7px; background: none; color: #6b5a7b; font-size: 12.5px; font-weight: 600; letter-spacing: 0; text-transform: none; transition: background .2s, color .2s, box-shadow .2s; }
+.mix .vp-opts button:hover { color: #5b3f78; }
+.mix .vp-opts button[aria-pressed="true"] { background: #fff; color: #5b3f78; box-shadow: 0 1px 4px rgba(91, 63, 120, .2); }
+.mix .vp-sc .vp-opts { padding: 0; background: none; gap: 8px; }
+.mix .vp-sc .vp-opts button { width: 22px; height: 22px; padding: 0; border-radius: 50%; background: var(--sw); box-shadow: inset 0 0 0 1px rgba(60, 30, 90, .18); }
+.mix .vp-sc .vp-opts button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mix .vp-sc .vp-opts button[aria-pressed="true"] { background: var(--sw); box-shadow: inset 0 0 0 1px rgba(60, 30, 90, .18), 0 0 0 2px #fff, 0 0 0 4px #7d5a9b; }
+.mix .vp-sc .vp-cur { display: inline; padding-left: 4px; }
+.mix .hd-d4 .vp-opts button, .mix .pc-cl .vp-opts button { padding: 0 8px; font-size: 12px; }
+.mix .hd-d4 .vp-sc .vp-opts button, .mix .pc-cl .vp-sc .vp-opts button { padding: 0; }
+.mix #qv-var .vp-row { --lab: 56px; }
+.mix #qv-var .vp-opts button { height: 32px; padding: 0 14px; font-size: 14px; }
+.mix #qv-var .vp-sc .vp-opts button { width: 26px; height: 26px; padding: 0; }
+.mix #qv-var .vp-cur { font-size: 14px; }
+.mix #qv-var { margin: 4px 0; }
+
+/* dd: two compact dropdowns side by side (cards and quick view; cart lines keep the swatch look) */
+body[data-vp="dd"] .vp[data-vp] { grid-template-columns: 1fr 1fr; gap: 8px; }
+body[data-vp="dd"] .vp[data-vp] .vp-row { display: block; position: relative; }
+body[data-vp="dd"] .vp[data-vp] .vp-opts, body[data-vp="dd"] .vp[data-vp] .vp-cur { display: none; }
+body[data-vp="dd"] .vp[data-vp] .vp-lab { display: block; position: absolute; top: 6px; left: 12px; font-size: 9.5px; pointer-events: none; }
+body[data-vp="dd"] .vp[data-vp] .vp-dd { display: block; width: 100%; height: 42px; padding: 14px 26px 0 11px; border: 1px solid #e3d5ee; border-radius: 10px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%237d5a9b' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 11px center; color: #5b3f78; font: 600 13px/1 inherit; font-family: inherit; appearance: none; cursor: pointer; }
+body[data-vp="dd"] .vp[data-vp] .vp-dd:hover { border-color: #b48ad6; }
+
+/* tx: plain underlined words, no boxes at all */
+body[data-vp="tx"] .vp-opts, body[data-vp="tx"] .vp-sc .vp-opts { padding: 0; background: none; gap: 12px; flex-wrap: wrap; }
+body[data-vp="tx"] .vp-opts button, body[data-vp="tx"] .vp-sc .vp-opts button { width: auto; height: auto; padding: 2px 0; border-radius: 0; background: none; box-shadow: none; border-bottom: 2px solid transparent; color: #8a789a; }
+body[data-vp="tx"] .vp-opts button[aria-pressed="true"], body[data-vp="tx"] .vp-sc .vp-opts button[aria-pressed="true"] { background: none; box-shadow: none; border-bottom-color: #7d5a9b; color: #5b3f78; font-weight: 700; }
+body[data-vp="tx"] .vp-sc .vp-opts button span { position: static; width: auto; height: auto; clip: auto; }
+body[data-vp="tx"] .vp-sc .vp-cur { display: none; }
+
+/* cart lines */
+.mix .vp-line { margin-top: 6px; gap: 6px; }
+.mix .vp-line .vp-opts button { height: 22px; padding: 0 8px; font-size: 12px; }
+.mix .vp-line .vp-sc .vp-opts button { width: 18px; height: 18px; padding: 0; }
+.mix .vp-line .vp-cur { font-size: 12px; }
+.mix .vp-up { margin-top: 6px; padding: 0; border: 0; background: none; color: #7d5a9b; font-family: inherit; font-size: 12.5px; font-weight: 700; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* size bar fills the row (buttons share it evenly); narrow Best sellers cards get a tighter label column */
+.mix .vp-row:not(.vp-sc) { grid-template-columns: var(--lab) 1fr; }
+.mix .vp-row:not(.vp-sc) .vp-opts button { flex: 1; }
+.mix .pc-cl .vp-row { --lab: 36px; column-gap: 8px; }
+.mix .pc-cl .vp-row:not(.vp-sc) .vp-opts button { padding: 0 4px; font-size: 11.5px; }
+body[data-vp="tx"] .vp-row:not(.vp-sc) .vp-opts button { flex: 0 0 auto; }
+.mix .pc-cl .vp-row { --lab: 40px; column-gap: 6px; }
+body[data-vp="dd"] .pc-cl .vp[data-vp] .vp-dd { padding-right: 22px; background-position: right 8px center; font-size: 12px; }
+/* v82 options panel (idea 6): Add To Cart on the card slides this up with size, scent and a confirm button */
+.mix .op { position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; display: grid; gap: 10px; padding: 14px 16px 16px; border-top: 1.5px solid #e6daf1; border-radius: 22px 22px 0 0; background: #fff; box-shadow: 0 -14px 30px -12px rgba(91,63,120,.35); transform: translateY(104%); visibility: hidden; transition: transform .38s cubic-bezier(.2,.8,.2,1), visibility 0s .38s; }
+.mix .op-on .op { transform: none; visibility: visible; transition: transform .38s cubic-bezier(.2,.8,.2,1); }
+.mix .op-h { display: flex; align-items: center; justify-content: space-between; }
+.mix .op-h b { color: #5b3f78; font-size: 13.5px; font-weight: 700; }
+.mix .op-x { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid #eee3f6; border-radius: 50%; background: #fff; color: #7d5a9b; font-size: 12px; cursor: pointer; }
+.mix .op-x:hover { background: #faf6fd; }
+.mix .op .vp { gap: 9px; }
+.mix .op-go { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: linear-gradient(90deg, #b48ad6, #7d5a9b); color: #fff; font: 700 14px "DM Sans", sans-serif; cursor: pointer; box-shadow: 0 6px 14px rgba(125,90,155,.25); white-space: nowrap; }
+.mix .op-go:hover { filter: brightness(1.08); }
+.mix .op-go svg { width: 17px; height: 17px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.mix .op-go b { font-weight: 900; }
+.mix .pc-fl .fl-back .op { border-radius: 22px 22px 0 0; }
+/* Best sellers now uses the flip card: same 3-per-row size as Look inside so the product stays inside its blob */
+@media (min-width: 900px) { .mix #s-rail { gap: 20px; } .mix #s-rail .pc-fl { flex-basis: calc((100% - 40px) / 3); } }
+
+/* v83 What's inside on the Pair & save card */
+.mix .eq-card .bn-inside { margin-top: auto; }
+.mix #s-eq { align-items: start; }
+
+/* v85 blob colour follows the selected scent: colour under a white sheen, so it can fade (gradients can't) */
+.s-blob[data-sblob] { background-color: var(--sc); background-image: linear-gradient(160deg, rgba(255,255,255,.55), rgba(255,255,255,0) 72%); transition: background-color .45s ease; }

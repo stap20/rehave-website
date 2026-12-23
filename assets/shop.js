@@ -94,7 +94,90 @@
     store.set('rehave-cart', cart); renderCart(true);
     if (srcImg) fly(srcImg); toast(line);
   }
-  const addProduct = (id, srcImg) => { const p = P[id]; addLine({ k: id, n: p.name, s: p.size, img: pic(p), p: p.price }, srcImg); };
+  /* ---------- variants: size + scent. Placeholder values: edit sizes [label, price, old price] and scents here ---------- */
+  const SC = ['Lavender', 'Vanilla', 'Unscented'], SC2 = ['Lavender', 'Coconut', 'Unscented'];
+  const VAR = {
+    cream: { sizes: [['150 g', 220, 290], ['250 g', 320, 420], ['500 g', 540, 690]], scents: SC },
+    'cream-xl': { sizes: [['500 g', 540, 690], ['1 kg', 990, 1250]], scents: SC },
+    mask: { sizes: [['250 g', 230, 290], ['500 g', 390, 480], ['1 kg', 690, 850]], scents: SC },
+    lotion: { sizes: [['75 ml', 160, 200], ['150 ml', 280, 350], ['300 ml', 490, 610]], scents: ['Unscented', 'Fresh mint'] },
+    shampoo: { sizes: [['200 ml', 140, 180], ['400 ml', 240, 300], ['800 ml', 420, 520]], scents: SC2 },
+    conditioner: { sizes: [['200 ml', 140, 170], ['400 ml', 240, 290], ['800 ml', 420, 510]], scents: SC2 },
+  };
+  const sel = store.get('rehave-sel', {});
+  const vSel = (id) => { const v = VAR[id], s = sel[id] || {}; return { s: s.s ?? Math.max(0, v.sizes.findIndex((x) => x[0] === P[id].size)), c: s.c ?? 0 }; };
+  const vInfo = (id, s, c) => {
+    const v = VAR[id], o = s == null ? vSel(id) : { s, c }, z = v.sizes[o.s];
+    return { s: o.s, c: o.c, size: z[0], price: z[1], old: z[2], scent: v.scents[o.c], k: `${id}|${o.s}|${o.c}` };
+  };
+  const vKey = (id) => (VAR[id] ? vInfo(id).k : id);
+  const lineOf = (id, s, c) => {
+    const p = P[id]; if (!VAR[id]) return { k: id, n: p.name, s: p.size, img: pic(p), p: p.price };
+    const x = vInfo(id, s, c); return { k: x.k, n: p.name, s: `${x.size} · ${x.scent}`, img: pic(p), p: x.price, v: { id, s: x.s, c: x.c } };
+  };
+  // worded pills: one row of sizes, one row of scents. Every picker of the same product stays in sync.
+  // labelled rows ("Size", "Scent: Lavender") so they never read as the ingredient tags. Card pickers also carry
+  // a <select> per row: body[data-vp] picks the look (seg = joined bar, sw = scent swatches, dd = dropdowns).
+  // v85: the product blob takes a soft tint of the selected scent (swatch colours are too pale/white for a blob)
+  const SB = { Lavender: '#d6bdeb', Vanilla: '#f5d9b8', Unscented: '#dfdce6', Coconut: '#e9dccb', 'Fresh mint': '#bfe6d4' };
+  const blobC = (id) => (VAR[id] ? SB[vInfo(id).scent] || '#e4d6f1' : '');
+  const SW = { Lavender: '#b48ad6', Vanilla: '#f3e2bd', Unscented: '#ffffff', Coconut: '#e8d6c0', 'Fresh mint': '#9ed8bf' };
+  const pills = (v, x, a, dd) => `<div class="vp-row" role="group" aria-label="Size"><span class="vp-lab">Size</span><div class="vp-opts">${v.sizes.map((z, i) => `<button type="button" data-${a}s="${i}" aria-pressed="${i === x.s}">${z[0]}</button>`).join('')}</div>${dd ? `<select class="vp-dd" data-vds aria-label="Size">${v.sizes.map((z, i) => `<option value="${i}"${i === x.s ? ' selected' : ''}>${z[0]}</option>`).join('')}</select>` : ''}</div>
+    <div class="vp-row vp-sc" role="group" aria-label="Scent"><span class="vp-lab">Scent<b class="vp-cur">${v.scents[x.c]}</b></span><div class="vp-opts">${v.scents.map((n, i) => `<button type="button" data-${a}c="${i}" aria-pressed="${i === x.c}" style="--sw:${SW[n] || '#ddd'}" title="${n}"><span>${n}</span></button>`).join('')}</div>${dd ? `<select class="vp-dd" data-vdc aria-label="Scent">${v.scents.map((n, i) => `<option value="${i}"${i === x.c ? ' selected' : ''}>${n}</option>`).join('')}</select>` : ''}</div>`;
+  const varPick = (id) => (VAR[id] ? `<div class="vp" data-vp="${id}">${pills(VAR[id], vSel(id), 'v', 1)}</div>` : '');
+  // v82 options panel: the card's Add To Cart slides this up (size, scent, confirm). Same picker rows, same sync.
+  const BAG2 = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11a1.5 1.5 0 0 1-1.5 1.3H7.7A1.5 1.5 0 0 1 6.2 19z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>';
+  const optPanel = (id) => (VAR[id] ? `<div class="op" role="dialog" aria-label="Choose size and scent"><div class="op-h"><b>Choose your options</b><button type="button" class="op-x" data-opx aria-label="Close options">&#10005;</button></div>`
+    + `<div class="vp" data-vp="${id}">${pills(VAR[id], vSel(id), 'v', 0)}</div>`
+    + `<button type="button" class="op-go" data-addp="${id}">${BAG2}<span>Add To Cart · <b data-vnow="${id}">${LE(vInfo(id).price)}</b></span></button></div>` : '');
+  const offOf = (x) => Math.round((1 - x.price / x.old) * 100);
+  let qvId = null;
+  function syncVar(id) {
+    const x = vInfo(id);
+    $$(`[data-vp="${id}"]`).forEach((w) => {
+      $$('[data-vs]', w).forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.vs === x.s)));
+      $$('[data-vc]', w).forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.vc === x.c)));
+      $$('.vp-cur', w).forEach((e) => { e.textContent = x.scent; });
+      $$('[data-vds]', w).forEach((e) => { e.value = x.s; }); $$('[data-vdc]', w).forEach((e) => { e.value = x.c; });
+    });
+    $$(`[data-sblob="${id}"]`).forEach((e) => e.style.setProperty('--sc', blobC(id)));
+    $$(`[data-vnow="${id}"]`).forEach((e) => { e.textContent = LE(x.price); });
+    $$(`[data-vold="${id}"]`).forEach((e) => { e.textContent = LE(x.old); });
+    $$(`[data-voff="${id}"]`).forEach((e) => { e.textContent = `-${offOf(x)}%`; });
+    $$(`[data-vsave="${id}"]`).forEach((e) => { e.innerHTML = `&#9825; You save ${LE(x.old - x.price)}`; });
+    if (qvId === id) qvFill(id);
+    document.dispatchEvent(new CustomEvent('rehave:cart')); // steppers re-read the qty of the newly picked variant
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-vs], [data-vc]'), w = b && b.closest('[data-vp]'); if (!w) return;
+    e.stopPropagation();
+    const id = w.dataset.vp, o = vSel(id);
+    sel[id] = { s: b.dataset.vs != null ? +b.dataset.vs : o.s, c: b.dataset.vc != null ? +b.dataset.vc : o.c };
+    store.set('rehave-sel', sel); syncVar(id);
+  }, true);
+  document.addEventListener('change', (e) => {
+    const d = e.target.closest('[data-vds], [data-vdc]'), w = d && d.closest('[data-vp]'); if (!w) return;
+    const id = w.dataset.vp, o = vSel(id);
+    sel[id] = { s: d.matches('[data-vds]') ? +d.value : o.s, c: d.matches('[data-vdc]') ? +d.value : o.c };
+    store.set('rehave-sel', sel); syncVar(id);
+  });
+  // cart line: pills to switch the variant, plus a nudge to the next size up when it is cheaper per 100 g/ml
+  const amt = (l) => { const m = l.match(/([\d.]+)\s*(kg|g|ml|l)\b/i), n = +m[1], u = m[2].toLowerCase(); return { n: u === 'kg' || u === 'l' ? n * 1000 : n, u: u.includes('g') ? 'g' : 'ml' }; };
+  const linePick = (l) => {
+    const v = VAR[l.v.id], x = { s: l.v.s, c: l.v.c }, up = v.sizes[x.s + 1];
+    let hint = '';
+    if (up) {
+      const a = amt(v.sizes[x.s][0]), b = amt(up[0]), save = Math.round((v.sizes[x.s][1] / a.n - up[1] / b.n) * 100);
+      if (save > 0) hint = `<button type="button" class="vp-up" data-ls="${x.s + 1}">Go ${up[0]} and save ${LE(save)} per 100 ${a.u}</button>`;
+    }
+    return `<div class="vp vp-line">${pills(v, x, 'l')}</div>${hint}`;
+  };
+  function switchLine(l, s, c) {
+    const nl = lineOf(l.v.id, s, c), ex = cart.find((x) => x !== l && x.k === nl.k);
+    if (ex) { ex.q += l.q; cart = cart.filter((x) => x !== l); } else Object.assign(l, { k: nl.k, s: nl.s, p: nl.p, v: nl.v });
+    store.set('rehave-cart', cart); renderCart();
+  }
+  const addProduct = (id, srcImg) => addLine(lineOf(id), srcImg);
 
   function renderCart(bump) {
     const c = count(), t = total(), bub = $('#cart-count');
@@ -104,7 +187,7 @@
     $('#d-lines').innerHTML = cart.length ? cart.map((l) => `
       <li class="flex items-center gap-4 border-b border-black/5 py-4" data-k="${l.k}">
         <img src="${l.img}" alt="" class="h-[76px] w-[76px] shrink-0 rounded-[14px] object-contain p-1" style="background:radial-gradient(circle at 50% 30%,#fff,#f1e6f8)">
-        <div class="min-w-0 flex-1"><p class="pname">${l.n}</p><p class="mt-1 truncate text-[15px] text-[#666]">${l.s}</p>
+        <div class="min-w-0 flex-1"><p class="pname">${l.n}</p>${l.v && VAR[l.v.id] ? linePick(l) : `<p class="mt-1 truncate text-[15px] text-[#666]">${l.s}</p>`}
           <div class="mt-2 flex items-center justify-between"><span class="qty"><button type="button" data-q="-1" aria-label="Decrease">−</button><span>${l.q}</span><button type="button" data-q="1" aria-label="Increase">+</button></span>
           <span class="text-[20px] font-bold">${LE(l.p * l.q)}</span></div></div>
       </li>`).join('') : `<li class="flex flex-col items-center gap-3 py-16 text-center"><img src="${Z}rehave-jar.webp" alt="" class="h-[120px] opacity-60"><p class="pname">Your bag is empty</p><p class="text-[17px] text-[#666]">A little softness is one tap away.</p></li>`;
@@ -115,8 +198,10 @@
     document.dispatchEvent(new CustomEvent('rehave:cart'));
   }
   // other scripts on the page (mix.js) write the same 'rehave-cart' key, then call sync()
-  window.Rehave = { P, sync(bump) { cart = store.get('rehave-cart', []); renderCart(bump); }, openCart: () => openCart() };
+  window.Rehave = { P, VAR, vInfo, vKey, lineOf, varPick, optPanel, blobC, sync(bump) { cart = store.get('rehave-cart', []); renderCart(bump); }, openCart: () => openCart() };
   $('#d-lines').addEventListener('click', (e) => {
+    const v = e.target.closest('[data-ls], [data-lc]');
+    if (v) { const l = cart.find((x) => x.k === v.closest('[data-k]').dataset.k); if (l && l.v) switchLine(l, v.dataset.ls != null ? +v.dataset.ls : l.v.s, v.dataset.lc != null ? +v.dataset.lc : l.v.c); return; }
     const b = e.target.closest('[data-q]'); if (!b) return;
     const l = cart.find((x) => x.k === b.closest('[data-k]').dataset.k);
     l.q += +b.dataset.q; if (l.q <= 0) cart = cart.filter((x) => x !== l);
@@ -135,7 +220,7 @@
   // feedback
   let tT;
   function toast(l) {
-    const t = $('#toast'); t.innerHTML = `<img src="${l.img}" alt="">Added to your bag <span class="text-[#d9bfea]">${LE(l.p)}</span>`;
+    const t = $('#toast'); t.innerHTML = `<img src="${l.img}" alt="">Added to your bag <span class="text-[#d9bfea]">${l.v ? l.s + ' · ' : ''}${LE(l.p)}</span>`;
     t.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => t.classList.remove('on'), 2200);
   }
   function fly(src) {
@@ -402,11 +487,19 @@
     $('#qv-img').src = pic(p); $('#qv-img').alt = p.name;
     $('#qv-badges').innerHTML = `<span class="badge off">-${off(p)}%</span>` + p.badges.map((x) => `<span class="badge lav">${x}</span>`).join('');
     $('#qv-name').textContent = p.name;
-    $('#qv-meta').innerHTML = `${p.size} · ${stars(p.rating)} <span>(${p.reviews} reviews)</span>`;
-    $('#qv-price').textContent = LE2(p.price); $('#qv-old').textContent = LE2(p.old);
+    qvId = VAR[id] ? id : null;
+    let qvv = $('#qv-var');
+    if (!qvv) { qvv = document.createElement('div'); qvv.id = 'qv-var'; $('#qv-price').parentNode.after(qvv); }
+    qvv.innerHTML = varPick(id); qvv.hidden = !VAR[id];
+    qvFill(id);
     $('#qv-desc').textContent = desc(p);
     $('#qv-add').dataset.add = id;
     qv.classList.add('on'); qv.setAttribute('aria-hidden', 'false');
+  }
+  function qvFill(id) {
+    const p = P[id], x = VAR[id] ? vInfo(id) : { size: p.size, price: p.price, old: p.old };
+    $('#qv-meta').innerHTML = `${VAR[id] ? '' : x.size + ' · '}${stars(p.rating)} <span>(${p.reviews} reviews)</span>`;
+    $('#qv-price').textContent = LE2(x.price); $('#qv-old').textContent = LE2(x.old);
   }
   const closeQV = () => { qv.classList.remove('on'); qv.setAttribute('aria-hidden', 'true'); };
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-qv]'); b && quickView(b.dataset.qv); });
