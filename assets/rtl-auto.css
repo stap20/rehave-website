@@ -341,6 +341,25 @@
   [dir="rtl"] .mix .op-on .op { left: 0; right: 0; padding-left: 18px; padding-right: 18px; }
   [dir="rtl"] .mix .op-on .op::before { left: auto; right: 50%; margin-left: 0; margin-right: -21px; }
 }
+[dir="rtl"] .mix .pc.pc-fl { padding-left: 0; padding-right: 0; }
+[dir="rtl"] .mix .pc-fl .fl-back { padding-left: 18px; padding-right: 18px; }
+[dir="rtl"] .mix .pc-fl .fl-media { margin-left: 10px; margin-right: 10px; }
+[dir="rtl"] .mix .pc-fl .fl-info { left: 10px; right: auto; }
+[dir="rtl"] .mix .pc-fl .fl-pad { padding-left: 16px; padding-right: 16px; }
+[dir="rtl"] .mix .pc-fl .fl-name { margin-left: 0; margin-right: 0; }
+[dir="rtl"] .mix .pc-fl .fl-back h4 { margin-left: 0; margin-right: 0; }
+[dir="rtl"] .mix .pc-fl .fl-back p { margin-left: 0; margin-right: 0; }
+[dir="rtl"] .mix .pc-fl .fl-btn { padding-left: 16px; padding-right: 16px; }
+@media (max-width: 809px) {
+  [dir="rtl"] .mix .pc-fl .fl-back { padding-left: 14px; padding-right: 14px; }
+}
+[dir="rtl"] .mix .pc-fl .fl-back .c-ings { margin-left: 0; margin-right: 0; }
+[dir="rtl"] .mix .pc-fl .fl-media { margin-left: 16px; margin-right: 16px; }
+[dir="rtl"] .mix .pc-fl .fl-media .fl-cut { left: 50%; right: auto; }
+[dir="rtl"] .mix .pc-fl .fl-back { padding-left: 24px; padding-right: 24px; }
+[dir="rtl"] .mix .pc-fl .fl-ings { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+[dir="rtl"] .mix .pc-fl .fl-back h4 { padding-left: 46px; padding-right: 0; }
+[dir="rtl"] .mix .pc-fl .fl-back .c-heart { left: 12px; right: auto; }
 
 /* ---- hero-loop.css ---- */
 [dir="rtl"] .hl-splash { left: 50%; right: auto; }

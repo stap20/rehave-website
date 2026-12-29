@@ -275,11 +275,11 @@
     $('#s-empty').hidden = ids.length > 0;
     if (state) {
       Flip.from(state, { duration: 0.7, ease: 'power3.inOut', absolute: true, scale: false, nested: true,
-        onEnter: (els) => gsap.fromTo(els, { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, stagger: 0.05, delay: 0.15, ease: 'back.out(1.5)', clearProps: 'transform,opacity' }),
+        onEnter: (els) => gsap.fromTo(els, { opacity: 0, y: 40, scale: 0.92, transition: 'none' }, { opacity: 1, y: 0, scale: 1, duration: 0.6, stagger: 0.05, delay: 0.15, ease: 'back.out(1.5)', clearProps: 'transform,opacity,transition' }),
         onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.88, duration: 0.35, ease: 'power2.in' }),
         onComplete: () => { rail.style.minHeight = ''; railProg(); } });
     } else if (animate) {
-      gsap.from($$('.pc', rail).filter((c) => c.style.display !== 'none'), { y: 40, opacity: 0, duration: 0.6, stagger: 0.06, ease: 'back.out(1.4)', clearProps: 'transform,opacity' });
+      gsap.from($$('.pc', rail).filter((c) => c.style.display !== 'none'), { y: 40, opacity: 0, duration: 0.6, stagger: 0.06, ease: 'back.out(1.4)', transition: 'none', clearProps: 'transform,opacity,transition' });
     }
     railProg();
   }
@@ -527,7 +527,7 @@
   gsap.to('#s-hero-jar', { y: -12, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.6 });
   gsap.to('#s-hero-jar', { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.s-hero', start: 'top top', end: 'bottom top', scrub: true } });
 
-  const rv = (sel, trig, vars = {}) => gsap.from(sel, { y: 50, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity', ...vars, scrollTrigger: { trigger: trig, start: 'top 85%', once: true } });
+  const rv = (sel, trig, vars = {}) => gsap.from(sel, { y: 50, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', transition: 'none', clearProps: 'transform,opacity,transition', ...vars, scrollTrigger: { trigger: trig, start: 'top 85%', once: true } });
   $$('.s-sh').forEach((h) => rv(h.children, h));
   rv('.s-bub', '#s-bubbles', { y: 30, scale: 0.8, ease: 'back.out(1.7)' });
   rv('.s-step', '#s-podium', { y: 80, stagger: 0.12 });

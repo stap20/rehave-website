@@ -655,7 +655,7 @@
     ScrollTrigger.batch('.pcard.rv', { start: 'top 92%', once: true,
       onEnter: (b) => gsap.to(b, { opacity: 1, y: 0, duration: 0.8, stagger: 0.08, ease: 'back.out(1.3)', overwrite: true, clearProps: 'transform' }) });
     $$('.story').forEach((s, i) => gsap.from(s, { scale: 0.6, opacity: 0, duration: 0.7, delay: i * 0.06, ease: 'back.out(1.8)', scrollTrigger: { trigger: '#story-row', start: 'top 90%', once: true } }));
-    gsap.from('.goal', { y: 70, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '#goal-row', start: 'top 88%', once: true } });
+    gsap.from('.goal', { y: 70, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', transition: 'none', clearProps: 'transform,opacity,transition', scrollTrigger: { trigger: '#goal-row', start: 'top 88%', once: true } });
     $$('.stock > span').forEach((s) => gsap.from(s, { scaleX: 0, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: s, start: 'top 95%', once: true } }));
   }
   ScrollTrigger.refresh();

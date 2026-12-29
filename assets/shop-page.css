@@ -32,7 +32,7 @@
 /* layout: fixed sidebar + results */
 .sp-layout { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 34px; align-items: start; }
 .sp-side { position: sticky; top: 92px; max-height: calc(100vh - 108px); display: flex; flex-direction: column; }
-.sp-db { overflow: auto; scrollbar-width: thin; scrollbar-color: #dccbea transparent; }
+.sp-db { overflow: auto; padding-inline-end: 14px; scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: #dccbea transparent; } /* v109: own lane for the scrollbar */
 .sp-dh, .sp-df, .sp-scrim, .sp-fbtn { display: none; }
 .sp-fg { padding: 15px 0; border-bottom: 1px solid var(--line); }
 .sp-fg:first-child { padding-top: 4px; }

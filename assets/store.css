@@ -163,8 +163,8 @@ body.store { background: var(--bg); color: var(--ink); }
 
 /* ---------- podium ---------- */
 .s-podium { display: grid; grid-template-columns: 1fr 1.18fr 1fr; align-items: end; gap: 18px; margin-bottom: 64px; }
-.s-step { position: relative; display: flex; flex-direction: column; padding: 16px 16px 18px; border-radius: 34px; background: #fff; border: 1px solid var(--line); transition: box-shadow .4s, transform .4s var(--ease); }
-.s-step:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+.s-step { position: relative; display: flex; flex-direction: column; padding: 16px 16px 18px; border-radius: 34px; background: #fff; border: 1px solid var(--line); transition: box-shadow .4s, translate .4s var(--ease); }
+.s-step:hover { box-shadow: var(--shadow); translate: 0 -4px; }
 .s-step.r1 { order: 2; background: linear-gradient(180deg, #fff 0%, #fbf5ff 100%); border-color: #dccbeb; }
 .s-step.r2 { order: 1; } .s-step.r3 { order: 3; }
 .s-rank { position: absolute; left: 20px; top: 14px; z-index: 2; font-family: var(--serif); font-style: italic; font-size: 54px; line-height: 1; color: var(--plum); }

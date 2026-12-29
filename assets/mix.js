@@ -55,10 +55,10 @@
     gsap.set(sw, { yPercent: 110, opacity: 0, rotation: 6 });
     gsap.set('#j-core', { scale: 0.4, opacity: 0 });
     gsap.set(ings, { xPercent: -50, yPercent: -50, x: 0, y: 0, scale: 0.2, opacity: 0 }); // explicit centring: GSAP could read the first pill's CSS translate as 0%
-    if (false) { // always animate, like zestia.js: the OS 'animation effects off' / 'remove animations' setting froze the hero
+    if (true) { // v109: no page-load intro (it read as a splash screen on every refresh): show the finished hero, then idle
       gsap.set('#j-k3', { opacity: 0.8 }); gsap.set(sw, { yPercent: 0, opacity: 1, rotation: 0 }); gsap.set('#j-core', { scale: 1, opacity: 1 });
       gsap.set('#j-splash', { scale: 0.92, opacity: 1, rotation: 10 }); ings.forEach((el) => gsap.set(el, { ...pos(el), scale: IS, opacity: 1 }));
-      gsap.set(['#j-stat', '.j-hint'], { opacity: 1 }); cnt.textContent = N;
+      gsap.set(['#j-stat', '.j-hint'], { opacity: 1 }); cnt.textContent = N; idle();
     } else {
       const intro = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' }, onComplete: idle })
         .fromTo('#j-k3', { opacity: 0, y: 12 }, { opacity: 0.8, y: 0, duration: 0.6 })
@@ -233,6 +233,20 @@
         <div class="pl-row"><div class="hd-price"><span class="hd-now" ${vNow(p)}>${LE(vx(p).price)}</span><s class="hd-was" ${vOld(p)}>${LE(vx(p).old)}</s></div><span class="pc-rate">${STAR}${p.rating.toFixed(1)} <em>(${p.reviews})</em></span></div>
         <a class="pl-more" href="${R.prodHref(p.id)}">View details &rarr;</a>
         ${optBtn(p, 'hd-btn')}${R.optPanel(p.id)}</div></article>`;
+  /* v109: Look inside flip card back on desktop (mouse + hover); touch screens get plainCard (hover flips don't work there) */
+  const ingRows = (p) => `<ul class="fl-ings" style="--g:${GRAD[p.id]}">${ING[p.id].map((x) => `<li><i></i><b>${x}</b>${BENEFIT[x] ? `<span>${BENEFIT[x]}</span>` : ''}</li>`).join('')}</ul>`;
+  const flMeta = (p) => `<div class="fl-meta"><div class="fl-price"><span class="fl-now" ${vNow(p)}>${LE(vx(p).price)}</span><s class="fl-was" ${vOld(p)}>${LE(vx(p).old)}</s></div><span class="fl-sr">${R.VAR[p.id] ? '' : p.size + ' · '}<span class="pc-rate">${STAR}${p.rating.toFixed(1)} <em>(${p.reviews})</em></span></span></div>`; // price on the back too: it has its own Add To Cart
+  const flipCard = (p, i = 0) => `
+    <article class="pc pc-fl" data-id="${p.id}" data-flip-id="${p.id}"><div class="fl-inner">
+      <div class="fl-face fl-front">${corner(p)}
+        <div class="fl-media" data-qv="${p.id}" role="button" tabindex="0" aria-label="Quick view ${p.name}">${blobArt(p, i)}<button type="button" class="fl-info" data-fl aria-label="Show what is inside">i</button></div>
+        <div class="fl-pad"><h3 class="fl-name">${p.name}</h3><div class="fl-price"><span class="fl-now" ${vNow(p)}>${LE(vx(p).price)}</span><s class="fl-was" ${vOld(p)}>${LE(vx(p).old)}</s></div>
+          <button type="button" class="fl-btn fl-add" data-addp="${p.id}">${BAG}<span>Add To Cart</span></button></div></div>
+      <div class="fl-face fl-back">${heartBtn(p)}<h4>What's inside</h4>${ingRows(p)}<p>${FDESC[p.id]}</p>${flMeta(p)}
+        ${optBtn(p, 'fl-btn')}${R.optPanel(p.id)}</div>
+    </div></article>`;
+  const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const mainCard = FINE ? flipCard : plainCard;
   /* ---------- bundle card: set body + fanned product animation ---------- */
   const BITEMS = { duo: ['cream', 'mask'], wash: ['shampoo', 'lotion', 'conditioner'], set: ['cream', 'mask', 'lotion', 'shampoo', 'conditioner'], candy: ['candy-shampoo', 'candy-cream', 'candy-mask'] };
   /* "What's inside" list (from the old fan bundle card), now on the Pair & save card */
@@ -253,6 +267,7 @@
 
   document.addEventListener('click', (e) => {
     const t = e.target; let b;
+    if ((b = t.closest('[data-fl]'))) { e.stopPropagation(); b.closest('.pc-fl').classList.toggle('flipped'); return; }
     if ((b = t.closest('[data-flipimg]'))) { e.stopPropagation(); b.closest('.pc').classList.toggle('flip'); return; }
     if (!t.closest('.op') && !t.closest('[data-opn]') && $('.op-on') && matchMedia('(max-width: 809px)').matches) { e.preventDefault(); e.stopPropagation(); $$('.op-on').forEach((c) => c.classList.remove('op-on')); return; } // phones: tap outside the options sheet closes it
     if ((b = t.closest('[data-opn]'))) { e.stopPropagation(); const h = b.closest('.pc, .hd-card'); $$('.op-on').forEach((c) => c !== h && c.classList.remove('op-on')); h.classList.add('op-on'); return; }
@@ -279,7 +294,7 @@
   };
   addEventListener('load', () => R.railDots()); // after every page script has drawn its rows
   /* shop pages (shop.html, shop/*.html) use the same cards; everything below is the home page only */
-  R.cards = { flip: plainCard, plain: plainCard, eq: eqCard, GRAD, ING, BENEFIT, BITEMS, FDESC, cut, blobArt, addProduct, toggleWish, insideList, ings, corner, optBtn, STAR, HEART, BAG, wish, qtyOf };
+  R.cards = { flip: mainCard, plain: plainCard, eq: eqCard, GRAD, ING, BENEFIT, BITEMS, FDESC, cut, blobArt, addProduct, toggleWish, insideList, ings, corner, optBtn, STAR, HEART, BAG, wish, qtyOf };
   if (!$('#s-rail')) return;
 
   /* ---------- podium ---------- */
@@ -300,11 +315,11 @@
   const SINGLES = PRODUCTS.filter((p) => !p.bundle);
   const LIST = { best: () => [...SINGLES].sort((a, b) => b.sold - a.sold).map((p) => p.id) };
   const rail = $('#s-rail'), fchip = $('#s-filter');
-  rail.innerHTML = SINGLES.map(plainCard).join(''); // v108: plain card on every screen
+  rail.innerHTML = SINGLES.map(mainCard).join(''); // v109: flip card on desktop, plain card on touch
   let cardEl = Object.fromEntries($$('.pc', rail).map((c) => [c.dataset.id, c])), watchCards = () => {};
   /* row 2: Look inside */
   const rail2 = $('#s-rail2');
-  if (rail2) rail2.innerHTML = [...SINGLES.filter((p) => p.isNew), ...SINGLES.filter((p) => !p.isNew)].map(plainCard).join('');
+  if (rail2) rail2.innerHTML = [...SINGLES.filter((p) => p.isNew), ...SINGLES.filter((p) => !p.isNew)].map(mainCard).join('');
   let goalIds = null;
   function updateSavedTab() {}
   const moveInd = () => {};
@@ -318,11 +333,11 @@
     $('#s-empty').hidden = ids.some((id) => cardEl[id]);
     if (state) {
       Flip.from(state, { duration: 0.7, ease: 'power3.inOut', absolute: true, scale: false, nested: true,
-        onEnter: (els) => gsap.fromTo(els, { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, stagger: 0.05, delay: 0.15, ease: 'back.out(1.5)', clearProps: 'transform,opacity' }),
+        onEnter: (els) => gsap.fromTo(els, { opacity: 0, y: 40, scale: 0.92, transition: 'none' }, { opacity: 1, y: 0, scale: 1, duration: 0.6, stagger: 0.05, delay: 0.15, ease: 'back.out(1.5)', clearProps: 'transform,opacity,transition' }),
         onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.88, duration: 0.35, ease: 'power2.in' }),
         onComplete: () => { rail.style.minHeight = ''; railProg(); } });
     } else if (animate) {
-      gsap.from($$('.pc', rail).filter((c) => c.style.display !== 'none'), { y: 40, opacity: 0, duration: 0.6, stagger: 0.06, ease: 'back.out(1.4)', clearProps: 'transform,opacity' });
+      gsap.from($$('.pc', rail).filter((c) => c.style.display !== 'none'), { y: 40, opacity: 0, duration: 0.6, stagger: 0.06, ease: 'back.out(1.4)', transition: 'none', clearProps: 'transform,opacity,transition' });
     }
     railProg();
   }
@@ -435,7 +450,8 @@
 
   /* ---------- initial render + motion ---------- */
   updateSavedTab(); syncCTAs(true); moveInd(); applyList('best', false);
-  const rv = (sel, trig, vars = {}) => gsap.from(sel, { y: 50, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity', ...vars, scrollTrigger: { trigger: trig, start: 'top 85%', once: true } });
+  const rv = (sel, trig, vars = {}) => gsap.from(sel, { y: 50, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', transition: 'none', clearProps: 'transform,opacity,transition', // v109: no CSS transition fighting the tween (cards drifted up after fading in)
+    ...vars, scrollTrigger: { trigger: trig, start: 'top 85%', once: true } });
   $$('.s-sh').forEach((h) => rv(h.children, h));
   rv('.s-step', '#s-podium', { y: 80, stagger: 0.12 });
   ScrollTrigger.create({ trigger: '#s-podium', start: 'top 75%', once: true, onEnter: () => {

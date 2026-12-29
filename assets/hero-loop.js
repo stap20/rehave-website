@@ -92,7 +92,7 @@
   /* ---------- the five hand-overs: (timeline, from, to) ---------- */
   const SWAP = { a: 0.55, b: 0.6, c: 1.25, d: 1.05, e: 0.7 }[MODE]; // when the copy / pills change inside each timeline
   const drop = $('.hl-drop'), wave = $('.hl-wave');
-  gsap.set(wave, { xPercent: -100 });
+  gsap.set(wave, { xPercent: -100, visibility: 'visible' }); // v111: CSS keeps it hidden until here (it flashed green over the hero on load)
   const T = {
     a(tl, f, n) { // ingredient burst
       const F = S[f], X = S[n];
@@ -248,9 +248,7 @@
 
   // preload every loop image so no hand-over waits on the network, start once the first scene is ready
   LOOP.forEach((p) => { [p.img, p.splash].forEach((src) => { const im = new Image(); im.src = src; }); });
-  let started = false;
-  const start = () => { if (started) return; started = true; requestAnimationFrame(() => intro.play()); };
-  Promise.all($$('img', S[0].el).map((im) => (im.decode ? im.decode() : Promise.resolve()).catch(() => {}))).then(start);
-  setTimeout(start, 1200);
+  // v109: no page-load intro (it read as a splash screen on every refresh): the hero opens finished, then the loop runs
+  intro.progress(1);
   window.RehaveHeroLoop = { go, get i() { return i; }, get busy() { return busy; }, LOOP, MODE };
 })();
