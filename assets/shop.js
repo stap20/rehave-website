@@ -4,39 +4,53 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = false; // always animate, same as zestia.js
-  const Z = 'assets/img/z/', S = 'assets/img/shop/';
+  const Z = 'assets/img/z/', S = 'assets/img/shop/', PI = 'assets/img/p/';
   const LE = (n) => 'LE ' + Math.round(n).toLocaleString('en-US');
   const LE2 = (n) => 'LE ' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   /* ---------- catalog ---------- */
   const PRODUCTS = [
-    { id: 'cream', name: 'Caffiplus Hair Cream', size: '250 g', price: 320, old: 420, img: Z + 'rehave-cream.webp', alt: Z + 'rehave-jar.webp', rating: 4.9, reviews: 412, sold: 2140, stock: 12, cap: 60, badges: ['Best seller'], single: true },
-    { id: 'mask', name: 'Caffiplus Hair Mask', size: '500 g', price: 390, old: 480, img: Z + 'rehave-mask.webp', rating: 4.8, reviews: 286, sold: 1630, stock: 18, cap: 60, badges: ['Keratin'], single: true },
-    { id: 'lotion', name: 'Anti Hair-Loss Lotion', size: '150 ml', price: 280, old: 350, img: S + 'lotion.webp', rating: 4.7, reviews: 131, sold: 980, stock: 7, cap: 40, badges: ['New'], isNew: true, single: true },
-    { id: 'shampoo', name: 'Grow & Glow Shampoo', size: '400 ml', price: 240, old: 300, img: S + 'shampoo.webp', rating: 4.8, reviews: 174, sold: 1210, stock: 22, cap: 60, badges: ['Sulfate free'], isNew: true, single: true },
-    { id: 'conditioner', name: 'Grow & Glow Conditioner', size: '400 ml', price: 240, old: 290, img: S + 'conditioner.webp', rating: 4.6, reviews: 98, sold: 760, stock: 25, cap: 60, badges: ['New'], isNew: true, single: true },
-    { id: 'cream-xl', name: 'Hair Cream XL', size: '500 g', price: 540, old: 690, img: Z + 'hero-product-cream.webp', alt: Z + 'rehave-jar.webp', rating: 4.9, reviews: 203, sold: 890, stock: 9, cap: 40, badges: ['Value size'], single: true },
-    { id: 'duo', name: 'Softness Duo', size: 'Cream + Mask', price: 610, old: 710, imgs: [Z + 'rehave-mask.webp', Z + 'rehave-cream.webp'], rating: 4.9, reviews: 77, sold: 640, stock: 14, cap: 40, badges: ['Free gift'], bundle: true },
-    { id: 'wash', name: 'Wash Day Trio', size: 'Shampoo + Lotion + Conditioner', price: 599, old: 760, imgs: [S + 'shampoo.webp', S + 'lotion.webp', S + 'conditioner.webp'], rating: 4.7, reviews: 52, sold: 410, stock: 11, cap: 40, badges: ['Save LE 161'], bundle: true },
-    { id: 'set', name: 'The Full Ritual', size: '5 pieces', price: 1190, old: 1470, img: Z + 'hero-set-rehave.webp', rating: 5.0, reviews: 64, sold: 520, stock: 6, cap: 30, badges: ['Best value', 'Free gift'], bundle: true },
+    { id: 'cream', name: 'Caffiplus Hair Cream', size: '250 g', price: 320, old: 420, img: PI + 'caf-cream.webp', alt: Z + 'rehave-jar.webp', rating: 4.9, reviews: 412, sold: 2140, stock: 12, cap: 60, badges: ['Best seller'], single: true },
+    { id: 'mask', name: 'Caffiplus Hair Mask', size: '500 g', price: 390, old: 480, img: PI + 'caf-mask.webp', rating: 4.8, reviews: 286, sold: 1630, stock: 18, cap: 60, badges: ['Keratin'], single: true },
+    { id: 'lotion', name: 'Anti Hair-Loss Lotion', size: '150 ml', price: 280, old: 350, img: PI + 'caf-lotion.webp', rating: 4.7, reviews: 131, sold: 980, stock: 7, cap: 40, badges: ['New'], isNew: true, single: true },
+    { id: 'shampoo', name: 'Grow & Glow Shampoo', size: '400 ml', price: 240, old: 300, img: PI + 'caf-shampoo.webp', rating: 4.8, reviews: 174, sold: 1210, stock: 22, cap: 60, badges: ['Sulfate free'], isNew: true, single: true },
+    { id: 'conditioner', name: 'Grow & Glow Conditioner', size: '400 ml', price: 240, old: 290, img: PI + 'caf-conditioner.webp', rating: 4.6, reviews: 98, sold: 760, stock: 25, cap: 60, badges: ['New'], isNew: true, single: true },
+    { id: 'duo', name: 'Softness Duo', size: 'Cream + Mask', price: 610, old: 710, imgs: [PI + 'caf-mask.webp', PI + 'caf-cream.webp'], rating: 4.9, reviews: 77, sold: 640, stock: 14, cap: 40, badges: ['Free gift'], bundle: true },
+    { id: 'wash', name: 'Wash Day Trio', size: 'Shampoo + Lotion + Conditioner', price: 599, old: 760, imgs: [PI + 'caf-shampoo.webp', PI + 'caf-lotion.webp', PI + 'caf-conditioner.webp'], rating: 4.7, reviews: 52, sold: 410, stock: 11, cap: 40, badges: ['Save LE 161'], bundle: true },
+    { id: 'set', name: 'The Full Ritual', size: '5 pieces', price: 1190, old: 1470, img: PI + 'set-caffiplus.webp', rating: 5.0, reviews: 64, sold: 520, stock: 6, cap: 30, badges: ['Best value', 'Free gift'], bundle: true },
+    { id: 'leavein', name: 'Caffiplus Leave-in Conditioner', size: '120 ml', price: 210, old: 270, img: PI + 'caf-leavein.webp', rating: 4.7, reviews: 88, sold: 540, stock: 16, cap: 40, badges: ['New'], isNew: true, single: true },
+    { id: 'dandruff', name: 'Anti-Dandruff Shampoo', size: '250 ml', price: 230, old: 290, img: PI + 'dandruff-shampoo.webp', rating: 4.8, reviews: 119, sold: 820, stock: 8, cap: 40, badges: ['Tea tree'], isNew: true, single: true },
+    { id: 'candy-shampoo', name: 'Candy Hair Shampoo', size: '250 ml', price: 190, old: 240, img: PI + 'candy-shampoo.webp', rating: 4.9, reviews: 156, sold: 930, stock: 20, cap: 60, badges: ['For kids & curls'], single: true },
+    { id: 'candy-conditioner', name: 'Candy Hair Conditioner', size: '250 ml', price: 190, old: 240, img: PI + 'candy-conditioner.webp', rating: 4.8, reviews: 102, sold: 640, stock: 18, cap: 60, badges: ['For kids & curls'], single: true },
+    { id: 'candy-cream', name: 'Candy Moisturizing Cream', size: '250 g', price: 220, old: 280, img: PI + 'candy-cream.webp', rating: 4.9, reviews: 141, sold: 870, stock: 10, cap: 40, badges: ['For kids & curls'], single: true },
+    { id: 'candy-mask', name: 'Candy Deep Treat Mask', size: '250 g', price: 250, old: 320, img: PI + 'candy-mask.webp', rating: 4.8, reviews: 93, sold: 590, stock: 13, cap: 40, badges: ['For kids & curls'], single: true },
+    { id: 'candy', name: 'Candy Curl Routine', size: 'Shampoo + Cream + Mask', price: 549, old: 660, img: PI + 'set-candy.webp', rating: 4.9, reviews: 46, sold: 380, stock: 12, cap: 40, badges: ['Save LE 111', 'Free gift'], bundle: true },
   ];
+  /* v91: product page = product.html?p=<slug>; slug comes from the name unless set */
+  PRODUCTS.forEach((p) => { p.slug = p.slug || p.name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); });
+  const L10N = window.REHAVE_I18N, url = L10N ? L10N.url : (h) => h; // Arabic pages: keep links inside ar/
+  const prodHref = (id) => url(`product.html?p=${P[id].slug}`);
   const P = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
   const off = (p) => Math.round((1 - p.price / p.old) * 100);
   const pic = (p) => p.img || p.imgs[1] || p.imgs[0];
 
   const STORIES = [
-    { label: 'Hair cream', av: Z + 'rehave-cream.webp', slides: [
+    { label: 'Hair cream', av: PI + 'sq/cream.webp', slides: [
       { src: Z + 'rehave-jar.webp', t: 'Melts in. Softness stays.', x: 'Avocado oil, shea butter and vitamin E in one whipped cream.', go: '#bestsellers', tab: 'best' },
       { prod: 'cream', t: 'Our number one jar', x: 'Over 2,000 jars this month. Now 24% off.', go: '#deals' } ] },
-    { label: 'Scalp care', av: S + 'lotion.webp', slides: [
+    { label: 'Scalp care', av: PI + 'sq/lotion.webp', slides: [
       { img: Z + 'review-3.webp', t: 'Start at the root', x: 'A light lotion with caffeine and saw palmetto for a stronger scalp.', go: '#bestsellers', tab: 'new' },
-      { prod: 'lotion', t: 'Anti hair-loss lotion', x: 'Zero alcohol, zero silicone, zero parabens.', go: '#deals' } ] },
-    { label: 'Wash day', av: S + 'shampoo.webp', slides: [
+      { prod: 'lotion', t: 'Anti hair-loss lotion', x: 'Zero alcohol, zero silicone, zero parabens.', go: '#deals' },
+      { prod: 'dandruff', t: 'Flake-free, fresh scalp', x: 'Tea tree oil fights dandruff, peppermint cools. Sulfate free.', go: '#deals' } ] },
+    { label: 'Curly care', av: PI + 'sq/candy-cream.webp', slides: [
+      { img: PI + 'poster-curly.webp', t: 'Happy, bouncy curls', x: 'Candy care is gentle and low in protein, made for curly and kids\' hair.', go: 'shop/curly-care.html' },
+      { prod: 'candy', t: 'Candy Curl Routine', x: 'Wash, moisturize, deep treat. 3 steps for LE 549.', go: 'shop/curly-care.html' } ] },
+    { label: 'Wash day', av: PI + 'sq/shampoo.webp', slides: [
       { img: Z + 'review-2.webp', t: 'Wash. Condition. Glow.', x: 'The Grow & Glow pair, sulfate and silicone free.', go: '#bundles' },
       { prod: 'wash', t: 'Wash Day Trio', x: 'Three steps for LE 599.', go: '#bundles' } ] },
-    { label: 'Masks', av: Z + 'rehave-mask.webp', slides: [
+    { label: 'Masks', av: PI + 'sq/mask.webp', slides: [
       { prod: 'mask', t: 'Ten minutes for you', x: 'Keratin, shea butter and argan oil. Leave it on, breathe out.', go: '#bestsellers', tab: 'top' } ] },
-    { label: 'Bundles', av: Z + 'hero-set-rehave.webp', slides: [
+    { label: 'Bundles', av: PI + 'sq/set.webp', slides: [
       { prod: 'set', t: 'The full ritual', x: 'Five pieces, one routine. Save LE 280 plus a free gift.', go: '#bundles' } ] },
     { label: 'Offers', av: Z + 'avocado-dewy.webp', slides: [
       { img: Z + 'review-1.webp', t: '15% off your first order', x: 'Use WELCOME15 at checkout. Free delivery over LE 500.', go: '#offers' } ] },
@@ -64,7 +78,12 @@
     lotion: 'A light scalp lotion with caffeine and saw palmetto. Zero alcohol, silicone and parabens.',
     shampoo: 'Sulfate and silicone free cleanse with keratin and vitamin B5 for fuller-looking hair.',
     conditioner: 'Detangles and seals in moisture with keratin and argan oil. Silicone and paraben free.',
-    'cream-xl': 'Our best-selling hair cream in a value size, for the whole family or the long-hair ritual.',
+    leavein: 'A light leave-in with keratin, sweet almond oil and wheat protein. Detangles, smooths and strengthens with no rinse.',
+    dandruff: 'A fresh, sulfate-free shampoo with tea tree oil to fight dandruff and peppermint oil for a cool, clean scalp.',
+    'candy-shampoo': 'A gentle, low-protein shampoo with argan oil and honey. Cleans curls softly, no tears, no frizz.',
+    'candy-conditioner': 'Argan oil and shea butter melt knots away so curly and kids\' hair combs through easily.',
+    'candy-cream': 'A daily moisturizing cream with shea butter and argan oil for soft, bouncy, defined curls.',
+    'candy-mask': 'A weekly deep treat with shea butter, argan oil and honey to nourish curls and bring back the bounce.',
   };
   const desc = (p) => DESC[p.id] || `${p.size}. A Rehave ritual set, curated so every step works together. ${p.badges.includes('Free gift') ? 'Comes with a free gift.' : ''}`;
 
@@ -98,11 +117,16 @@
   const SC = ['Lavender', 'Vanilla', 'Unscented'], SC2 = ['Lavender', 'Coconut', 'Unscented'];
   const VAR = {
     cream: { sizes: [['150 g', 220, 290], ['250 g', 320, 420], ['500 g', 540, 690]], scents: SC },
-    'cream-xl': { sizes: [['500 g', 540, 690], ['1 kg', 990, 1250]], scents: SC },
     mask: { sizes: [['250 g', 230, 290], ['500 g', 390, 480], ['1 kg', 690, 850]], scents: SC },
     lotion: { sizes: [['75 ml', 160, 200], ['150 ml', 280, 350], ['300 ml', 490, 610]], scents: ['Unscented', 'Fresh mint'] },
     shampoo: { sizes: [['200 ml', 140, 180], ['400 ml', 240, 300], ['800 ml', 420, 520]], scents: SC2 },
     conditioner: { sizes: [['200 ml', 140, 170], ['400 ml', 240, 290], ['800 ml', 420, 510]], scents: SC2 },
+    leavein: { sizes: [['120 ml', 210, 270], ['250 ml', 360, 450]], scents: SC },
+    dandruff: { sizes: [['250 ml', 230, 290], ['500 ml', 410, 510]], scents: ['Fresh mint', 'Unscented'] },
+    'candy-shampoo': { sizes: [['250 ml', 190, 240], ['500 ml', 340, 420]], scents: SC },
+    'candy-conditioner': { sizes: [['250 ml', 190, 240], ['500 ml', 340, 420]], scents: SC },
+    'candy-cream': { sizes: [['150 g', 150, 190], ['250 g', 220, 280]], scents: SC },
+    'candy-mask': { sizes: [['250 g', 250, 320], ['500 g', 440, 550]], scents: SC },
   };
   const sel = store.get('rehave-sel', {});
   const vSel = (id) => { const v = VAR[id], s = sel[id] || {}; return { s: s.s ?? Math.max(0, v.sizes.findIndex((x) => x[0] === P[id].size)), c: s.c ?? 0 }; };
@@ -182,23 +206,37 @@
   function renderCart(bump) {
     const c = count(), t = total(), bub = $('#cart-count');
     bub.textContent = c; bub.classList.toggle('on', c > 0);
+    $$('[data-cart-count]').forEach((x) => { x.textContent = c; x.classList.toggle('on', c > 0); if (bump) { x.classList.remove('bump'); void x.offsetWidth; x.classList.add('bump'); } }); // phone app bar
     if (bump) { bub.classList.remove('bump'); void bub.offsetWidth; bub.classList.add('bump'); }
     $('#d-count').textContent = `(${c})`; $('#d-sub').textContent = LE(t);
     $('#d-lines').innerHTML = cart.length ? cart.map((l) => `
       <li class="flex items-center gap-4 border-b border-black/5 py-4" data-k="${l.k}">
         <img src="${l.img}" alt="" class="h-[76px] w-[76px] shrink-0 rounded-[14px] object-contain p-1" style="background:radial-gradient(circle at 50% 30%,#fff,#f1e6f8)">
-        <div class="min-w-0 flex-1"><p class="pname">${l.n}</p>${l.v && VAR[l.v.id] ? linePick(l) : `<p class="mt-1 truncate text-[15px] text-[#666]">${l.s}</p>`}
+        <div class="min-w-0 flex-1"><p class="pname">${P[(l.v && l.v.id) || l.k] ? `<a href="${prodHref((l.v && l.v.id) || l.k)}">${l.n}</a>` : l.n}</p>${l.v && VAR[l.v.id] ? linePick(l) : `<p class="mt-1 truncate text-[15px] text-[#666]">${l.s}</p>`}
           <div class="mt-2 flex items-center justify-between"><span class="qty"><button type="button" data-q="-1" aria-label="Decrease">−</button><span>${l.q}</span><button type="button" data-q="1" aria-label="Increase">+</button></span>
           <span class="text-[20px] font-bold">${LE(l.p * l.q)}</span></div></div>
       </li>`).join('') : `<li class="flex flex-col items-center gap-3 py-16 text-center"><img src="${Z}rehave-jar.webp" alt="" class="h-[120px] opacity-60"><p class="pname">Your bag is empty</p><p class="text-[17px] text-[#666]">A little softness is one tap away.</p></li>`;
     const rem = Math.max(0, GIFT - t), pct = Math.min(100, (t / GIFT) * 100) + '%';
     const msg = rem ? `Spend ${LE(rem)} more to unlock a free silk scrunchie` : 'Free silk scrunchie unlocked. It is in your bag';
-    $('#gift-msg').textContent = msg; $('#d-gift').textContent = msg;
-    $('#gift-fill').style.width = pct; $('#d-gift-fill').style.width = pct;
+    const txt = (sel, v) => { const e = $(sel); if (e) e.textContent = v; }, wid = (sel) => { const e = $(sel); if (e) e.style.width = pct; }; // #gift-* is on the home page only
+    txt('#gift-msg', msg); txt('#d-gift', msg); wid('#gift-fill'); wid('#d-gift-fill');
     document.dispatchEvent(new CustomEvent('rehave:cart'));
   }
   // other scripts on the page (mix.js) write the same 'rehave-cart' key, then call sync()
-  window.Rehave = { P, VAR, vInfo, vKey, lineOf, varPick, optPanel, blobC, sync(bump) { cart = store.get('rehave-cart', []); renderCart(bump); }, openCart: () => openCart() };
+  /* categories: one source for the shop pages (shop-page.js), quick view and the home goal bar. slug = file in shop/ */
+  const CATS = [
+    { id: 'soft', slug: 'softness', t: 'Softness', full: 'Softness & definition', k: 'For curls & frizz', img: PI + 'caf-cream.webp', p: 'Soft, defined curls without the frizz, all day.', keys: ['Avocado oil', 'Shea butter', 'Vitamin E'] },
+    { id: 'repair', slug: 'deep-repair', t: 'Deep repair', full: 'Deep repair', k: 'For dry, tired ends', img: PI + 'caf-mask.webp', p: 'Strength and shine back in dry, tired ends.', keys: ['Keratin', 'Shea butter', 'Argan oil'] },
+    { id: 'scalp', slug: 'scalp-growth', t: 'Scalp & growth', full: 'Scalp & growth', k: 'For thinning & shedding', img: PI + 'caf-lotion.webp', p: 'Wake up the roots and calm hair fall, gently, with zero alcohol.', keys: ['Caffeine', 'Saw palmetto', '0% alcohol'] },
+    { id: 'wash', slug: 'wash-day', t: 'Wash day', full: 'Wash day', k: 'For a gentle clean', img: PI + 'caf-shampoo.webp', p: 'A gentle clean that keeps hair full and soft.', keys: ['Keratin', 'Vitamin B5', 'Sulfate free'] },
+    { id: 'curly', slug: 'curly-care', t: 'Curly care', full: 'Curly care', k: 'For curly & kids\' hair', img: PI + 'candy-cream.webp', p: 'Gentle, low-protein care for bouncy, happy curls.', keys: ['Argan oil', 'Shea butter', 'Honey'] },
+    { id: 'ritual', slug: 'sets', t: 'Sets', full: 'Rituals & sets', k: 'For the full routine', img: PI + 'set-caffiplus.webp', p: 'Everything together, for less, with a free gift.', keys: ['Save up to 21%', 'Free gift', 'Full routine'] },
+  ];
+  const CAT_OF = { cream: 'soft', leavein: 'soft', mask: 'repair', lotion: 'scalp', dandruff: 'scalp', shampoo: 'wash', conditioner: 'wash', 'candy-shampoo': 'curly', 'candy-conditioner': 'curly', 'candy-cream': 'curly', 'candy-mask': 'curly', duo: 'ritual', wash: 'ritual', set: 'ritual', candy: 'ritual' };
+  const catHref = (id) => { const c = CATS.find((x) => x.id === id); return url(c ? `shop/${c.slug}.html` : 'shop.html'); };
+  // language switch (header): same page in the other language, keeping ?p= and #hash; the choice is remembered
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('[data-lang-sw]'); if (!a) return; e.preventDefault(); store.set('rehave-lang', a.getAttribute('hreflang')); location.href = a.href.split(/[?#]/)[0] + location.search + location.hash; });
+  window.Rehave = { P, VAR, CATS, CAT_OF, catHref, prodHref, url, AR: !!L10N, store, LE, vInfo, vKey, lineOf, varPick, optPanel, blobC, SB, SW, sync(bump) { cart = store.get('rehave-cart', []); renderCart(bump); }, openCart: () => openCart() };
   $('#d-lines').addEventListener('click', (e) => {
     const v = e.target.closest('[data-ls], [data-lc]');
     if (v) { const l = cart.find((x) => x.k === v.closest('[data-k]').dataset.k); if (l && l.v) switchLine(l, v.dataset.ls != null ? +v.dataset.ls : l.v.s, v.dataset.lc != null ? +v.dataset.lc : l.v.c); return; }
@@ -215,6 +253,49 @@
   $('#cart-btn').addEventListener('click', openCart);
   $$('.js-open-cart').forEach((b) => b.addEventListener('click', openCart));
   scrim.addEventListener('click', closeCart);
+  $$('[data-open-cart]').forEach((b) => b.addEventListener('click', openCart));
+
+  /* ---------- v108 phone app bar + bottom sheets ---------- */
+  const appbar = $('#appbar');
+  if (appbar) { // active tab from the page path
+    const file = location.pathname.split('/').pop() || 'index.html';
+    const dir = location.pathname.split('/').slice(-2, -1)[0];
+    const tab = file === 'index.html' && dir !== 'account' && dir !== 'help' && dir !== 'shop' ? 'home' : file === 'consult.html' ? 'consult' : file === 'wishlist.html' ? 'wish' : (file === 'cart.html' || file === 'checkout.html') ? 'bag' : (dir === 'shop' || /^(shop|product|bundles)\.html$/.test(file)) ? 'shop' : '';
+    const on = tab && $(`[data-ab="${tab}"]`, appbar); if (on) { on.classList.add('on'); on.setAttribute('aria-current', 'page'); }
+  }
+  let shOpen = null, shFrom = null;
+  const openSheet = (id, from) => {
+    const sh = document.getElementById(id); if (!sh) return;
+    if (shOpen) closeSheet(true);
+    sh.classList.add('on'); sh.setAttribute('aria-hidden', 'false'); document.documentElement.classList.add('sheet-lock'); shOpen = sh; shFrom = from || null;
+    const f = $('input', sh); setTimeout(() => (f ? f.focus() : $('.sheet-x', sh).focus()), 260);
+  };
+  function closeSheet(quiet) {
+    if (!shOpen) return; const sh = shOpen; shOpen = null;
+    sh.classList.remove('on'); sh.setAttribute('aria-hidden', 'true'); sh.querySelector('.sheet-pn').style.transform = '';
+    document.documentElement.classList.remove('sheet-lock');
+    if (!quiet && shFrom) shFrom.focus({ preventScroll: true });
+  }
+  window.Rehave.openSheet = openSheet; window.Rehave.closeSheet = closeSheet;
+  document.addEventListener('click', (e) => {
+    const o = e.target.closest('[data-sheet]'); if (o) { e.preventDefault(); return shOpen && shOpen.id === o.dataset.sheet ? closeSheet() : openSheet(o.dataset.sheet, o); }
+    if (e.target.closest('[data-sheet-x]')) closeSheet();
+  });
+  // drag the handle area down to close
+  $$('.sheet').forEach((sh) => {
+    const pn = $('.sheet-pn', sh), hd = $('.sheet-hd', sh); let y0 = null, dy = 0;
+    hd.addEventListener('touchstart', (e) => { y0 = e.touches[0].clientY; dy = 0; pn.style.transition = 'none'; }, { passive: true });
+    hd.addEventListener('touchmove', (e) => { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); if (sh.classList.contains('sheet-top')) dy = 0; pn.style.transform = `translateY(${dy}px)`; }, { passive: true });
+    hd.addEventListener('touchend', () => { pn.style.transition = ''; if (dy > 90) closeSheet(); else pn.style.transform = ''; y0 = null; });
+  });
+  // phones: the header slides away while scrolling down and comes back on the way up
+  const navH = $('#nav'), mqPh = matchMedia('(max-width: 809px)'); let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY; if (!navH) return;
+    navH.classList.toggle('nav-hide', mqPh.matches && y > 140 && y > lastY + 4 && !shOpen);
+    if (y < lastY - 4 || y < 140) navH.classList.remove('nav-hide');
+    lastY = y;
+  }, { passive: true });
   $('.js-close', drawer).addEventListener('click', closeCart);
 
   // feedback
@@ -225,7 +306,8 @@
   }
   function fly(src) {
     if (reduce) return;
-    const a = src.getBoundingClientRect(), b = $('#cart-btn').getBoundingClientRect();
+    const ab = $('[data-ab="bag"]'), tg = ab && ab.offsetParent ? ab : $('#cart-btn'); // phones: fly to the app bar bag
+    const a = src.getBoundingClientRect(), b = tg.getBoundingClientRect();
     if (!a.width) return;
     const im = document.createElement('img'); im.src = src.currentSrc || src.src; im.className = 'fly';
     Object.assign(im.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' });
@@ -289,6 +371,7 @@
   $('#sv-cta').addEventListener('click', () => {
     const sl = STORIES[si].slides[ss]; closeStory();
     if (sl.tab) setTab(sl.tab);
+    if (!sl.go.startsWith('#')) { location.href = url(sl.go); return; }
     const el = $(sl.go); el && el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   });
   let sy0 = null;
@@ -317,7 +400,7 @@
   }
   tick(); setInterval(tick, 1000);
 
-  const DEALS = ['cream', 'mask', 'set', 'lotion', 'cream-xl', 'shampoo', 'conditioner', 'duo'];
+  const DEALS = ['cream', 'mask', 'set', 'lotion', 'dandruff', 'candy-cream', 'shampoo', 'conditioner', 'duo'];
   $('#deal-track').innerHTML = DEALS.map((id) => card(P[id], { deal: true, cls: 'rv' })).join('');
   const rail = $('#deal-rail'), bar = $('#deal-bar');
   const railProg = () => {
@@ -339,7 +422,7 @@
   const LISTS = {
     best: () => [...PRODUCTS].sort((a, b) => b.sold - a.sold).slice(0, 6),
     top: () => [...PRODUCTS].sort((a, b) => b.rating - a.rating || b.reviews - a.reviews).slice(0, 6),
-    new: () => [...PRODUCTS.filter((p) => p.isNew), P['duo'], P['wash'], P['cream-xl']].slice(0, 6),
+    new: () => [...PRODUCTS.filter((p) => p.isNew), P['candy'], P['duo']].slice(0, 6),
   };
   const grid = $('#best-grid'), tabs = $('#tabs'), ind = tabs && $('.tab-ind', tabs);
   const moveInd = () => { if (!tabs) return; const b = $('[aria-selected="true"]', tabs); ind.style.width = b.offsetWidth + 'px'; ind.style.transform = `translateX(${b.offsetLeft}px)`; };
@@ -363,11 +446,12 @@
 
   /* ---------- 3b. shop by hair goal (accordion -> filters best sellers) ---------- */
   const GOALS = [
-    { id: 'soft', k: 'For curls & frizz', t: 'Softness & definition', ids: ['cream', 'cream-xl'], img: Z + 'rehave-cream.webp', s: .3, g: 'linear-gradient(160deg,#f4ecfa 0%,#d9c1ec 100%)' },
-    { id: 'repair', k: 'For dry, tired ends', t: 'Deep repair', ids: ['mask'], img: Z + 'rehave-mask.webp', s: .42, g: 'linear-gradient(160deg,#f8eef4 0%,#e3c2d9 100%)' },
-    { id: 'scalp', k: 'For thinning & shedding', t: 'Scalp & growth', ids: ['lotion'], img: S + 'lotion.webp', s: .6, g: 'linear-gradient(160deg,#eef0fa 0%,#c6c8ee 100%)' },
-    { id: 'wash', k: 'For a gentle clean', t: 'Wash day', ids: ['shampoo', 'conditioner'], img: S + 'shampoo.webp', s: .6, g: 'linear-gradient(160deg,#f1ebfb 0%,#cbb8ef 100%)' },
-    { id: 'ritual', k: 'For the full routine', t: 'Rituals & bundles', ids: ['duo', 'wash', 'set'], img: Z + 'hero-set-rehave.webp', s: .4, g: 'linear-gradient(160deg,#9a78b8 0%,#5b3f78 100%)', dark: true },
+    { id: 'soft', k: 'For curls & frizz', t: 'Softness & definition', ids: ['cream', 'leavein'], img: PI + 'caf-cream.webp', s: .3, g: 'linear-gradient(160deg,#f4ecfa 0%,#d9c1ec 100%)' },
+    { id: 'repair', k: 'For dry, tired ends', t: 'Deep repair', ids: ['mask'], img: PI + 'caf-mask.webp', s: .42, g: 'linear-gradient(160deg,#f8eef4 0%,#e3c2d9 100%)' },
+    { id: 'scalp', k: 'For thinning & shedding', t: 'Scalp & growth', ids: ['lotion', 'dandruff'], img: PI + 'caf-lotion.webp', s: .6, g: 'linear-gradient(160deg,#eef0fa 0%,#c6c8ee 100%)' },
+    { id: 'wash', k: 'For a gentle clean', t: 'Wash day', ids: ['shampoo', 'conditioner'], img: PI + 'caf-shampoo.webp', s: .6, g: 'linear-gradient(160deg,#f1ebfb 0%,#cbb8ef 100%)' },
+    { id: 'curly', k: 'For curly & kids\' hair', t: 'Curly care', ids: ['candy-shampoo', 'candy-conditioner', 'candy-cream', 'candy-mask'], img: PI + 'candy-cream.webp', s: .32, g: 'linear-gradient(160deg,#fbeef6 0%,#e6c6e4 100%)' },
+    { id: 'ritual', k: 'For the full routine', t: 'Rituals & bundles', ids: ['duo', 'wash', 'set', 'candy'], img: PI + 'set-caffiplus.webp', s: .4, g: 'linear-gradient(160deg,#9a78b8 0%,#5b3f78 100%)', dark: true },
   ];
   const goalRow = $('#goal-row'), gf = $('#goal-filter');
   let goalOn = null;
@@ -409,7 +493,7 @@
   }
 
   /* ---------- 4. bundle builder ---------- */
-  const SINGLES = PRODUCTS.filter((p) => p.single && p.id !== 'cream-xl');
+  const SINGLES = PRODUCTS.filter((p) => p.single);
   const RATE = { 2: 0.1, 3: 0.2 };
   let pick = [];
   const chips = $('#chips'), tray = $('#tray'), slots = new Map();
@@ -487,12 +571,18 @@
     $('#qv-img').src = pic(p); $('#qv-img').alt = p.name;
     $('#qv-badges').innerHTML = `<span class="badge off">-${off(p)}%</span>` + p.badges.map((x) => `<span class="badge lav">${x}</span>`).join('');
     $('#qv-name').textContent = p.name;
+    let qvc = $('#qv-cat'), cid = CAT_OF[id], cc = CATS.find((x) => x.id === cid);
+    if (!qvc) { qvc = document.createElement('a'); qvc.id = 'qv-cat'; qvc.className = 'qv-cat'; $('#qv-name').after(qvc); }
+    qvc.hidden = !cc || document.getElementById('shop')?.dataset.cat === cid; // already on that page
+    if (cc) { qvc.href = catHref(cid); qvc.innerHTML = `More in ${cc.t} <span aria-hidden="true">&rarr;</span>`; }
     qvId = VAR[id] ? id : null;
     let qvv = $('#qv-var');
     if (!qvv) { qvv = document.createElement('div'); qvv.id = 'qv-var'; $('#qv-price').parentNode.after(qvv); }
     qvv.innerHTML = varPick(id); qvv.hidden = !VAR[id];
     qvFill(id);
     $('#qv-desc').textContent = desc(p);
+    let qvd = $('#qv-more'); if (!qvd) { qvd = document.createElement('a'); qvd.id = 'qv-more'; qvd.className = 'qv-more'; $('#qv-desc').after(qvd); }
+    qvd.href = prodHref(id); qvd.innerHTML = 'View full details <span aria-hidden="true">&rarr;</span>';
     $('#qv-add').dataset.add = id;
     qv.classList.add('on'); qv.setAttribute('aria-hidden', 'false');
   }
@@ -509,7 +599,7 @@
   $('#qv-add').addEventListener('click', () => setTimeout(closeQV, 350));
 
   addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { closeStory(); closeVideo(); closeCart(); closeQV(); }
+    if (e.key === 'Escape') { closeStory(); closeVideo(); closeCart(); closeQV(); closeSheet(); }
     if (sv.classList.contains('on')) { if (e.key === 'ArrowRight') nextSlide(); if (e.key === 'ArrowLeft') prevSlide(); }
   });
 
@@ -522,7 +612,8 @@
     setTimeout(() => { b.classList.remove('ok'); ic.textContent = 'Copy'; }, 1800);
   }));
 
-  const cv = $('#scratch'), cx = cv.getContext('2d');
+  const cv = $('#scratch'), cx = cv && cv.getContext('2d');
+  if (cv) { // home page only (shop pages have no scratch card)
   let scratched = false;
   function paintScratch() {
     if (scratched) return;
@@ -555,6 +646,7 @@
   paintScratch();
   document.fonts && document.fonts.ready.then(paintScratch);
   addEventListener('resize', paintScratch);
+  }
 
   /* ---------- reveals + refresh ---------- */
   renderCart();

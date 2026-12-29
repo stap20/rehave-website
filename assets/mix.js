@@ -27,6 +27,14 @@
     });
     return $$('.ch', el);
   };
+  /* pages in a subfolder use <base href="../">, which would send "#x" links to the site root: keep them on this page */
+  if (document.querySelector('base[href]')) document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented) return;
+    e.preventDefault();
+    const id = a.getAttribute('href').slice(1), t = id && document.getElementById(id);
+    if (t) { t.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', '#' + id); }
+  });
   const hero = $('#j-secret');
   if (hero) {
     if ('scrollRestoration' in history && !location.hash) { history.scrollRestoration = 'manual'; scrollTo(0, 0); }
@@ -72,22 +80,25 @@
 
   /* ================= SHOP: petal cards, podium, rail, flash deal (from store.js) ================= */
   const R = window.Rehave;
-  if (!R || !$('#s-rail')) return;
+  if (!R) return;
   const P = R.P, PRODUCTS = Object.values(P);
   const off = (p) => Math.round((1 - p.price / p.old) * 100);
   const cut = (p) => p.img || p.imgs[1] || p.imgs[0];
   const ALT = { cream: 'cream-open-b' };
   const ING = {
-    cream: ['Avocado oil', 'Shea butter', 'Vitamin E'], 'cream-xl': ['Avocado oil', 'Shea butter', 'Vitamin E'],
+    cream: ['Avocado oil', 'Shea butter', 'Vitamin E'], leavein: ['Keratin', 'Sweet almond oil', 'Wheat protein'],
+    dandruff: ['Tea tree oil', 'Peppermint oil', 'Sulfate free'],
+    'candy-shampoo': ['Argan oil', 'Honey', 'Sulfate free'], 'candy-conditioner': ['Argan oil', 'Shea butter'],
+    'candy-cream': ['Shea butter', 'Argan oil'], 'candy-mask': ['Shea butter', 'Argan oil', 'Honey'],
     mask: ['Keratin', 'Shea butter', 'Argan oil'], lotion: ['Caffeine', 'Saw palmetto', '0% alcohol'],
     shampoo: ['Keratin', 'Vitamin B5', 'Sulfate free'], conditioner: ['Keratin', 'Argan oil', 'Silicone free'],
-    duo: ['Cream', 'Mask', 'Free gift'], wash: ['Shampoo', 'Lotion', 'Conditioner'], set: ['5 pieces', 'Full routine'],
+    duo: ['Cream', 'Mask', 'Free gift'], wash: ['Shampoo', 'Lotion', 'Conditioner'], set: ['5 pieces', 'Full routine'], candy: ['Shampoo', 'Cream', 'Mask'],
   };
   /* one-line benefit per ingredient, shown as rows on the Look inside card back */
-  const BENEFIT = { 'Avocado oil': 'Deep moisture', 'Shea butter': 'Softens and seals', 'Vitamin E': 'Protects and adds shine', Keratin: 'Rebuilds strength', 'Argan oil': 'Smooth, frizz-free hair', Caffeine: 'Wakes up the roots', 'Saw palmetto': 'Helps reduce hair fall', '0% alcohol': 'Gentle on the scalp', 'Vitamin B5': 'Fuller-looking hair', 'Sulfate free': 'Mild daily cleanse', 'Silicone free': 'No build-up' };
+  const BENEFIT = { 'Avocado oil': 'Deep moisture', 'Shea butter': 'Softens and seals', 'Vitamin E': 'Protects and adds shine', Keratin: 'Rebuilds strength', 'Argan oil': 'Smooth, frizz-free hair', Caffeine: 'Wakes up the roots', 'Saw palmetto': 'Helps reduce hair fall', '0% alcohol': 'Gentle on the scalp', 'Vitamin B5': 'Fuller-looking hair', 'Sulfate free': 'Mild daily cleanse', 'Silicone free': 'No build-up', 'Tea tree oil': 'Fights dandruff', 'Peppermint oil': 'Fresh, cool scalp', Honey: 'Locks in moisture', 'Sweet almond oil': 'Smooth, light shine', 'Wheat protein': 'Strengthens strands' };
   const DESC = { mask: 'A weekly deep treatment with keratin, shea butter and argan oil to strengthen and smooth from root to tip.' };
-  const G = { soft: 'linear-gradient(160deg,#f4ecfa,#d9c1ec)', repair: 'linear-gradient(160deg,#f8eef4,#e3c2d9)', scalp: 'linear-gradient(160deg,#eef0fa,#c6c8ee)', wash: 'linear-gradient(160deg,#f1ebfb,#cbb8ef)', ritual: 'linear-gradient(160deg,#ecdff7,#b896d0)', fresh: 'linear-gradient(160deg,#fbeff5,#e7c9e0)' };
-  const GRAD = { cream: G.soft, 'cream-xl': G.soft, mask: G.repair, lotion: G.scalp, shampoo: G.wash, conditioner: G.fresh, duo: G.repair, wash: G.wash, set: G.ritual };
+  const G = { soft: 'linear-gradient(160deg,#f4ecfa,#d9c1ec)', repair: 'linear-gradient(160deg,#f8eef4,#e3c2d9)', scalp: 'linear-gradient(160deg,#eef0fa,#c6c8ee)', wash: 'linear-gradient(160deg,#f1ebfb,#cbb8ef)', ritual: 'linear-gradient(160deg,#ecdff7,#b896d0)', fresh: 'linear-gradient(160deg,#fbeff5,#e7c9e0)', curly: 'linear-gradient(160deg,#fdeef5,#f0c3dc)', mint: 'linear-gradient(160deg,#eef7f3,#bfe2d4)' };
+  const GRAD = { cream: G.soft, leavein: G.fresh, mask: G.repair, lotion: G.scalp, dandruff: G.mint, shampoo: G.wash, conditioner: G.fresh, 'candy-shampoo': G.curly, 'candy-conditioner': G.curly, 'candy-cream': G.curly, 'candy-mask': G.curly, duo: G.repair, wash: G.wash, set: G.ritual, candy: G.curly };
   const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
   const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
@@ -195,12 +206,8 @@
       </div>
     </article>`;
 
-  /* ---------- rail card option 2: cards.html New in style 2, "Flip to see inside" (compare with Flair) ---------- */
-  const FDESC = { cream: 'Whipped avocado oil, shea butter and vitamin E. Melts in for soft, frizz-free hair all day.', 'cream-xl': 'Our best seller in a value size.', mask: 'A weekly deep treatment that strengthens and smooths from root to tip.', lotion: 'A light scalp lotion. Zero alcohol, silicone and parabens.', shampoo: 'A sulfate and silicone free cleanse for fuller-looking hair.', conditioner: 'Detangles and seals in moisture. Silicone and paraben free.', duo: 'The cream and the mask together, with a free gift.', wash: 'Your full wash day: shampoo, lotion and conditioner.', set: 'All five pieces for the complete Rehave ritual.' };
-  /* test variant (mix-test.html, body data-flip="rec"): front = photo, name, price; a worded "See inside"
-     button flips to ingredients + description + Add To Cart (nothing repeated); photo opens quick view; ↺ flips back */
-  const FL_REC = document.body.dataset.flip === 'rec';
-  const ROT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>';
+  /* ---------- short product descriptions (product page, quick view) ---------- */
+  const FDESC = { cream: 'Whipped avocado oil, shea butter and vitamin E. Melts in for soft, frizz-free hair all day.', mask: 'A weekly deep treatment that strengthens and smooths from root to tip.', lotion: 'A light scalp lotion. Zero alcohol, silicone and parabens.', shampoo: 'A sulfate and silicone free cleanse for fuller-looking hair.', conditioner: 'Detangles and seals in moisture. Silicone and paraben free.', duo: 'The cream and the mask together, with a free gift.', wash: 'Your full wash day: shampoo, lotion and conditioner.', set: 'All five pieces for the complete Rehave ritual.', leavein: 'A no-rinse leave-in that detangles, smooths and strengthens.', dandruff: 'Tea tree oil fights dandruff, peppermint leaves the scalp fresh and cool.', 'candy-shampoo': 'A gentle, low-protein wash for curly and kids\' hair.', 'candy-conditioner': 'Melts knots away so curls comb through easily.', 'candy-cream': 'Daily moisture for soft, bouncy, defined curls.', 'candy-mask': 'A weekly deep treat that brings back the bounce.', candy: 'The 3-step Candy routine: wash, moisturize, deep treat.' };
   /* 10 blob shapes for the Look inside cards (Most-loved morph style). Fixed per card for now; random later: BLOBS[Math.random() * BLOBS.length | 0] */
   const BLOBS = [
     '--r1:58% 42% 55% 45%/48% 58% 42% 52%;--r2:42% 58% 45% 55%/58% 44% 56% 42%;--r3:52% 48% 38% 62%/46% 52% 48% 54%',
@@ -217,45 +224,64 @@
   /* product cutout in front of a morphing blob: shared by every product card (Look inside, Best sellers, Flash, Hot deals) */
   const sbl = (p) => (R.VAR[p.id] ? ` data-sblob="${p.id}"` : ''), sbc = (p) => (R.VAR[p.id] ? `--sc:${R.blobC(p.id)};` : ''); // v85 blob = scent tint
   const blobArt = (p, i = 0) => `<span class="s-blob fl-blob"${sbl(p)} style="--g:${GRAD[p.id]};${sbc(p)}${BLOBS[i % BLOBS.length]};animation-delay:-${(i * 1.7).toFixed(1)}s"></span><img class="pc-a fl-cut" src="${cut(p)}" alt="${p.name}" loading="lazy" draggable="false">`;
-  const ingRows = (p) => `<ul class="fl-ings" style="--g:${GRAD[p.id]}">${ING[p.id].map((x) => `<li><i></i><b>${x}</b>${BENEFIT[x] ? `<span>${BENEFIT[x]}</span>` : ''}</li>`).join('')}</ul>`;
-  const flMeta = (p) => `<div class="fl-meta"><div class="fl-price"><span class="fl-now" ${vNow(p)}>${LE(vx(p).price)}</span><s class="fl-was" ${vOld(p)}>${LE(vx(p).old)}</s></div><span class="fl-sr">${R.VAR[p.id] ? '' : p.size + ' · '}<span class="pc-rate">${STAR}${p.rating.toFixed(1)} <em>(${p.reviews})</em></span></span></div>`; // price on the back too: it has its own Add To Cart
   const optBtn = (p, cls) => `<button type="button" class="${cls}" ${R.VAR[p.id] ? `data-opn="${p.id}" aria-haspopup="dialog"` : `data-addp="${p.id}"`}>${BAG}<span>Add To Cart</span></button>`; // v82: opens the options panel
-  const flipCardRec = (p, i = 0) => `
-    <article class="pc pc-fl fl-rec" data-id="${p.id}" data-flip-id="${p.id}"><div class="fl-inner">
-      <div class="fl-face fl-front">${corner(p)}
-        <div class="fl-media" data-qv="${p.id}" role="button" tabindex="0" aria-label="Quick view ${p.name}">${blobArt(p, i)}</div>
-        <div class="fl-pad"><h3 class="fl-name">${p.name}</h3><div class="fl-price"><span class="fl-now" ${vNow(p)}>${LE(vx(p).price)}</span><s class="fl-was" ${vOld(p)}>${LE(vx(p).old)}</s></div>
-          <button type="button" class="fl-see" data-fl>${ROT}<span>See inside</span></button>
-          <button type="button" class="fl-btn fl-add" data-addp="${p.id}">${BAG}<span>Add To Cart</span></button></div></div>
-      <div class="fl-face fl-back">${heartBtn(p)}<button type="button" class="fl-undo" data-fl aria-label="Flip back">&#8634;</button><h4>What's inside</h4>${ingRows(p)}<p>${FDESC[p.id]}</p>${flMeta(p)}
-        ${optBtn(p, 'fl-btn')}${R.optPanel(p.id)}</div>
-    </div></article>`;
-  const flipCard = (p, i = 0) => FL_REC ? flipCardRec(p, i) : `
-    <article class="pc pc-fl" data-id="${p.id}" data-flip-id="${p.id}"><div class="fl-inner">
-      <div class="fl-face fl-front">${corner(p)}
-        <div class="fl-media" data-qv="${p.id}" role="button" tabindex="0" aria-label="Quick view ${p.name}">${blobArt(p, i)}<button type="button" class="fl-info" data-fl aria-label="Show what is inside">i</button></div>
-        <div class="fl-pad"><h3 class="fl-name">${p.name}</h3><div class="fl-price"><span class="fl-now" ${vNow(p)}>${LE(vx(p).price)}</span><s class="fl-was" ${vOld(p)}>${LE(vx(p).old)}</s></div>
-          <button type="button" class="fl-btn fl-add" data-addp="${p.id}">${BAG}<span>Add To Cart</span></button></div></div>
-      <div class="fl-face fl-back">${heartBtn(p)}<h4>What's inside</h4>${ingRows(p)}<p>${FDESC[p.id]}</p>${flMeta(p)}
-        ${optBtn(p, 'fl-btn')}${R.optPanel(p.id)}</div>
-    </div></article>`;
-
-  /* ---------- bundle card: cards.html Ready-made Style 2 body + Bundles Style 1 fan animation ---------- */
-  const BITEMS = { duo: ['cream', 'mask'], wash: ['shampoo', 'lotion', 'conditioner'], set: ['cream', 'mask', 'lotion', 'shampoo', 'conditioner'] };
+  /* v108 plain card: the hot-deals look with no stock bar. Replaces the flip card everywhere (hover flips don't work on phones) */
+  const plainCard = (p, i = 0) => `
+    <article class="pc pc-pl hd-card" data-id="${p.id}">${corner(p)}
+      <div class="bm-media" data-go="${p.id}" role="link" tabindex="0" aria-label="${p.name}, view details">${blobArt(p, i)}</div>
+      <div class="hd-pad"><h3 class="hd-name"><a href="${R.prodHref(p.id)}">${p.name}</a></h3>${ings(p)}
+        <div class="pl-row"><div class="hd-price"><span class="hd-now" ${vNow(p)}>${LE(vx(p).price)}</span><s class="hd-was" ${vOld(p)}>${LE(vx(p).old)}</s></div><span class="pc-rate">${STAR}${p.rating.toFixed(1)} <em>(${p.reviews})</em></span></div>
+        <a class="pl-more" href="${R.prodHref(p.id)}">View details &rarr;</a>
+        ${optBtn(p, 'hd-btn')}${R.optPanel(p.id)}</div></article>`;
+  /* ---------- bundle card: set body + fanned product animation ---------- */
+  const BITEMS = { duo: ['cream', 'mask'], wash: ['shampoo', 'lotion', 'conditioner'], set: ['cream', 'mask', 'lotion', 'shampoo', 'conditioner'], candy: ['candy-shampoo', 'candy-cream', 'candy-mask'] };
   /* "What's inside" list (from the old fan bundle card), now on the Pair & save card */
-  const insideList = (it) => `<details class="bn-inside"><summary>What's inside (${it.length})</summary><ul>${it.map((i) => `<li><img src="${PH}${i}-sq.webp" alt="" loading="lazy"><span>${P[i].name.replace('Caffiplus ', '')}</span><em>${LE(P[i].price)}</em></li>`).join('')}</ul></details>`;
+  const insideList = (it) => `<details class="bn-inside"><summary>What's inside (${it.length})</summary><ul>${it.map((i) => `<li><img src="assets/img/p/sq/${i}.webp" alt="" loading="lazy"><span>${P[i].name.replace('Caffiplus ', '')}</span><em>${LE(P[i].price)}</em></li>`).join('')}</ul></details>`;
 
-  /* ---------- equation card: cards.html Bundles style 3 ("A + B = price") ---------- */
+  /* ---------- equation card ("A + B = price") ---------- */
   const eqCard = (p) => { const it = BITEMS[p.id]; return `
     <article class="hd-card eq-card" data-id="${p.id}">${corner(p)}
-      <div class="eq-row" style="--g:${GRAD[p.id]}" data-qv="${p.id}" role="button" tabindex="0" aria-label="Quick view ${p.name}">${it.slice(0, 3).map((i, n) => `${n ? '<i>+</i>' : ''}<img src="${cut(P[i])}" alt="${P[i].name}" loading="lazy">`).join('')}${it.length > 3 ? `<i>+${it.length - 3}</i>` : ''}</div>
+      <div class="eq-row" style="--g:${GRAD[p.id]}" data-go="${p.id}" role="link" tabindex="0" aria-label="${p.name}, view details">${it.slice(0, 3).map((i, n) => `${n ? '<i>+</i>' : ''}<img src="${cut(P[i])}" alt="${P[i].name}" loading="lazy">`).join('')}${it.length > 3 ? `<i>+${it.length - 3}</i>` : ''}</div>
       <div class="eq-res"><div class="eq-circle"><div><small>ONLY</small><b>${LE(p.price)}</b></div></div>
-        <div class="eq-txt"><h3>${p.name}</h3>${ings(p)}<div><s>${LE(p.old)}</s> <span class="eq-save">&#9825; You save ${LE(p.old - p.price)}</span></div></div></div>
+        <div class="eq-txt"><h3><a href="${R.prodHref(p.id)}">${p.name}</a></h3>${ings(p)}<div><s>${LE(p.old)}</s> <span class="eq-save">&#9825; You save ${LE(p.old - p.price)}</span></div></div></div>
       ${insideList(it)}
       <button type="button" class="bn-btn" data-addp="${p.id}">${BAG}<span>Add bundle</span></button>
     </article>`; };
 
-  /* ---------- Best sellers row card: cards.html Best sellers style 1, "Flair classic" ---------- */
+  /* ---------- clicks (quick view [data-qv] and [data-add] stay with shop.js) ---------- */
+  const hostImg = (el) => { const h = el.closest('.pc, .s-step, .s-deal, .hd-card, .qv-prow'); return h && $('.pc-a, .cl-img, .eq-row img, .s-step-media img, .s-deal-art img, .hd-media img, .qv-prow img', h); };
+
+  document.addEventListener('click', (e) => {
+    const t = e.target; let b;
+    if ((b = t.closest('[data-flipimg]'))) { e.stopPropagation(); b.closest('.pc').classList.toggle('flip'); return; }
+    if (!t.closest('.op') && !t.closest('[data-opn]') && $('.op-on') && matchMedia('(max-width: 809px)').matches) { e.preventDefault(); e.stopPropagation(); $$('.op-on').forEach((c) => c.classList.remove('op-on')); return; } // phones: tap outside the options sheet closes it
+    if ((b = t.closest('[data-opn]'))) { e.stopPropagation(); const h = b.closest('.pc, .hd-card'); $$('.op-on').forEach((c) => c !== h && c.classList.remove('op-on')); h.classList.add('op-on'); return; }
+    if ((b = t.closest('[data-opx]'))) { e.stopPropagation(); b.closest('.op-on').classList.remove('op-on'); return; }
+    if ((b = t.closest('[data-wish]'))) return toggleWish(b.dataset.wish, b);
+    if ((b = t.closest('[data-addp]'))) { addProduct(b.dataset.addp, hostImg(b)); const h = b.closest('.op-on'); if (h) setTimeout(() => h.classList.remove('op-on'), 450); return; }
+    if ((b = t.closest('[data-step]'))) return stepQty(b.closest('[data-cta]').dataset.cta, +b.dataset.step, +b.dataset.step > 0 ? hostImg(b) : null);
+  }, true);
+  document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g && !e.target.closest('button, a, .op')) location.href = R.prodHref(g.dataset.go); });
+  document.addEventListener('keydown', (e) => { const g = (e.key === 'Enter') && e.target.closest && e.target.closest('[data-go]'); if (g && e.target === g) location.href = R.prodHref(g.dataset.go); });
+  document.addEventListener('mouseleave', (e) => { const h = e.target.closest && e.target.closest('.op-on'); if (h && e.target === h) h.classList.remove('op-on'); }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $$('.op-on').forEach((c) => c.classList.remove('op-on')); });
+
+  /* v108 phones: dots under sideways rows (deal rows, product page rails); the home Look inside rows keep their progress bar */
+  R.railDots = (root = document) => {
+    if (!matchMedia('(max-width: 809px)').matches) return;
+    $$('.hd-grid:not(.sp-grid):not(.sp-sets)', root).forEach((g) => {
+      if (g.dataset.dots || g.children.length < 2) return; g.dataset.dots = 1;
+      const d = document.createElement('div'); d.className = 'rail-dots'; d.setAttribute('aria-hidden', 'true');
+      d.innerHTML = [...g.children].map(() => '<i></i>').join(''); g.after(d);
+      const set = () => { const w = g.children[0].offsetWidth + 14, i = Math.min(g.children.length - 1, Math.round(Math.abs(g.scrollLeft) / w)); [...d.children].forEach((x, n) => x.classList.toggle('on', n === i)); };
+      g.addEventListener('scroll', set, { passive: true }); set();
+    });
+  };
+  addEventListener('load', () => R.railDots()); // after every page script has drawn its rows
+  /* shop pages (shop.html, shop/*.html) use the same cards; everything below is the home page only */
+  R.cards = { flip: plainCard, plain: plainCard, eq: eqCard, GRAD, ING, BENEFIT, BITEMS, FDESC, cut, blobArt, addProduct, toggleWish, insideList, ings, corner, optBtn, STAR, HEART, BAG, wish, qtyOf };
+  if (!$('#s-rail')) return;
+
   /* ---------- podium ---------- */
   const top3 = [...PRODUCTS].sort((a, b) => b.sold - a.sold).slice(0, 3);
   const maxSold = top3[0].sold;
@@ -263,8 +289,8 @@
     <article class="s-step r${i + 1}" data-id="${p.id}">
       <span class="s-rank"><small>№</small>${i + 1}</span>
       ${i ? '' : `<span class="s-loved">${HEART.replace('<svg', '<svg width="13"')} Most loved</span>`}
-      <div class="s-step-media" data-qv="${p.id}" role="button" tabindex="0" aria-label="Quick view ${p.name}"><span class="s-blob"${sbl(p)} style="--g:${GRAD[p.id]};${sbc(p)}"></span><img src="${cut(p)}" alt="${p.name}" loading="lazy"></div>
-      <h3>${p.name}</h3>
+      <div class="s-step-media" data-go="${p.id}" role="link" tabindex="0" aria-label="${p.name}, view details"><span class="s-blob"${sbl(p)} style="--g:${GRAD[p.id]};${sbc(p)}"></span><img src="${cut(p)}" alt="${p.name}" loading="lazy"></div>
+      <h3><a href="${R.prodHref(p.id)}">${p.name}</a></h3>
       <div class="pc-top"><span class="pc-rate">${STAR}${p.rating.toFixed(1)} <em>(${p.reviews} reviews)</em></span>${R.VAR[p.id] ? '' : `<span>${p.size}</span>`}</div>
       ${R.varPick(p.id)}<div class="s-wk"><div class="s-wk-top"><span>Sold this month</span><b data-pcount="${p.sold}">${p.sold.toLocaleString('en-US')}</b></div><div class="s-wk-bar"><i style="--w:${(p.sold / maxSold).toFixed(3)}"></i></div></div>
       <div class="s-step-foot"><div class="pc-price"><b ${vNow(p)}>${LE(vx(p).price)}</b><span><s ${vOld(p)}>${LE(vx(p).old)}</s><em data-voff="${p.id}">-${vOff(p)}%</em></span></div>${cta(p.id)}</div>
@@ -274,17 +300,11 @@
   const SINGLES = PRODUCTS.filter((p) => !p.bundle);
   const LIST = { best: () => [...SINGLES].sort((a, b) => b.sold - a.sold).map((p) => p.id) };
   const rail = $('#s-rail'), fchip = $('#s-filter');
-  rail.innerHTML = SINGLES.map(flipCard).join(''); // v82: Look inside flip card is the main desktop card
+  rail.innerHTML = SINGLES.map(plainCard).join(''); // v108: plain card on every screen
   let cardEl = Object.fromEntries($$('.pc', rail).map((c) => [c.dataset.id, c])), watchCards = () => {};
-  /* row 2: Look inside (cards.html New in style 2, flip cards) */
+  /* row 2: Look inside */
   const rail2 = $('#s-rail2');
-  if (rail2) rail2.innerHTML = [...SINGLES.filter((p) => p.isNew), ...SINGLES.filter((p) => !p.isNew)].map(flipCard).join('');
-  if (rail2 && FL_REC) { // a flipped card turns back when it leaves the screen
-    const flo = new IntersectionObserver((es) => es.forEach((x) => { if (!x.isIntersecting) x.target.classList.remove('flipped'); }), { threshold: 0.3 });
-    $$('.pc-fl', rail2).forEach((c) => flo.observe(c));
-  }
-  document.addEventListener('mouseleave', (e) => { const h = e.target.closest && e.target.closest('.op-on'); if (h && e.target === h) h.classList.remove('op-on'); }, true);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $$('.op-on').forEach((c) => c.classList.remove('op-on')); });
+  if (rail2) rail2.innerHTML = [...SINGLES.filter((p) => p.isNew), ...SINGLES.filter((p) => !p.isNew)].map(plainCard).join('');
   let goalIds = null;
   function updateSavedTab() {}
   const moveInd = () => {};
@@ -311,6 +331,7 @@
   document.addEventListener('rehave:goal', (e) => {
     const g = e.detail; goalIds = g.ids;
     $('b', fchip).textContent = g.t; fchip.hidden = false;
+    const go = $('.s-filter-go', fchip); if (go && R.catHref) go.href = R.catHref(g.id); // its own category page
     const y = $('#bestsellers .s-rail-head').getBoundingClientRect().top + scrollY - ($('#nav') ? $('#nav').offsetHeight : 0) - 20;
     scrollTo({ top: y, behavior: 'smooth' });
     setTimeout(() => applyList('goal', true), 450);
@@ -354,28 +375,11 @@
   } else {
     const seen = new Set();
     const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting && e.intersectionRatio > 0.6 ? seen.add(e.target) : seen.delete(e.target))), { threshold: [0, 0.6, 1] });
-    watchCards = () => { io.disconnect(); seen.clear(); $$('.pc:not(.pc-fl):not(.pc-cl)').forEach((c) => io.observe(c)); };
+    watchCards = () => { io.disconnect(); seen.clear(); $$('.pc:not(.pc-pl):not(.pc-cl)').forEach((c) => io.observe(c)); };
     watchCards();
     setInterval(() => seen.forEach((c) => c.classList.toggle('flip')), 3200);
   }
 
-  /* ---------- clicks (quick view [data-qv] and [data-add] stay with shop.js) ---------- */
-  const hostImg = (el) => { const h = el.closest('.pc, .s-step, .s-deal, .hd-card, .qv-prow'); return h && $('.pc-a, .cl-img, .eq-row img, .s-step-media img, .s-deal-art img, .hd-media img, .qv-prow img', h); };
-
-  document.addEventListener('click', (e) => {
-    const t = e.target; let b;
-    if ((b = t.closest('[data-fl]'))) {
-      e.stopPropagation(); const card = b.closest('.pc-fl'), on = card.classList.toggle('flipped');
-      if (on && FL_REC) $$('.pc-fl.flipped', card.parentNode).forEach((c) => c !== card && c.classList.remove('flipped')); // one open at a time
-      return;
-    }
-    if ((b = t.closest('[data-flipimg]'))) { e.stopPropagation(); b.closest('.pc').classList.toggle('flip'); return; }
-    if ((b = t.closest('[data-opn]'))) { e.stopPropagation(); const h = b.closest('.pc, .hd-card'); $$('.op-on').forEach((c) => c !== h && c.classList.remove('op-on')); h.classList.add('op-on'); return; }
-    if ((b = t.closest('[data-opx]'))) { e.stopPropagation(); b.closest('.op-on').classList.remove('op-on'); return; }
-    if ((b = t.closest('[data-wish]'))) return toggleWish(b.dataset.wish, b);
-    if ((b = t.closest('[data-addp]'))) { addProduct(b.dataset.addp, hostImg(b)); const h = b.closest('.op-on'); if (h) setTimeout(() => h.classList.remove('op-on'), 450); return; }
-    if ((b = t.closest('[data-step]'))) return stepQty(b.closest('[data-cta]').dataset.cta, +b.dataset.step, +b.dataset.step > 0 ? hostImg(b) : null);
-  }, true);
 
   /* ---------- flash deal ---------- */
   const DEAL = P.mask;
@@ -390,23 +394,23 @@
       <div class="s-claim"><div class="s-claim-top"><span>${DEAL.cap - DEAL.stock} claimed</span><span>${DEAL.stock} left at this price</span></div><div class="s-claim-bar"><i style="width:${((DEAL.cap - DEAL.stock) / DEAL.cap) * 100}%"></i></div></div>
       <div>${cta(DEAL.id)}</div>
     </div>`;
-  /* more flash items (cards.html Hot deals style 2) and the Hot deals row (style 5, low stock) */
-  const SQ = (id) => `assets/img/shop/studio/${id}-sq.webp`;
+  /* more flash items (small deal cards) and the Hot deals row (low stock) */
+  const SQ = (id) => `assets/img/p/sq/${id}.webp`;
   const hdPrice = (p) => `<div class="hd-price"><span class="hd-now" ${vNow(p)}>${LE(vx(p).price)}</span><s class="hd-was" ${vOld(p)}>${LE(vx(p).old)}</s></div>`;
   const hdBtn = (id) => `${optBtn(P[id], 'hd-btn')}${R.optPanel(id)}`;
   const D = '<span class="s-cd-d"><span>0</span></span>';
   const mini = `<div class="hd-cd" aria-label="Ends at midnight">${[0, 1, 2].map((i) => `${i ? '<i>:</i>' : ''}${D}${D}`).join('')}</div>`;
   const d2 = (id, i = 0) => { const p = P[id], cl = p.cap - p.stock; return `<article class="hd-card hd-d2">${corner(p)}
-    <div class="bm-media" data-qv="${id}" role="button" tabindex="0" aria-label="Quick view ${p.name}">${blobArt(p, i + 5)}${mini}</div>
-    <div class="hd-pad"><h3 class="hd-name">${p.name}</h3>${ings(p)}${hdPrice(p)}<div class="hd-claim"><div><span>${cl} claimed</span><span>${p.stock} left</span></div><span class="hd-bar"><i style="width:${cl / p.cap * 100}%"></i></span></div>${hdBtn(id)}</div></article>`; };
+    <div class="bm-media" data-go="${id}" role="link" tabindex="0" aria-label="${p.name}, view details">${blobArt(p, i + 5)}${mini}</div>
+    <div class="hd-pad"><h3 class="hd-name"><a href="${R.prodHref(id)}">${p.name}</a></h3>${ings(p)}${hdPrice(p)}<div class="hd-claim"><div><span>${cl} claimed</span><span>${p.stock} left</span></div><span class="hd-bar"><i style="width:${cl / p.cap * 100}%"></i></span></div>${hdBtn(id)}</div></article>`; };
   const d4 = (id, i = 0) => { const p = P[id]; return `<article class="hd-card hd-d4">${corner(p)}
-    <div class="bm-media" data-qv="${id}" role="button" tabindex="0" aria-label="Quick view ${p.name}">${blobArt(p, i + 1)}</div>
-    <div class="hd-pad"><span class="hd-urg"><i></i>Only ${p.stock} left</span><span class="hd-bar"><i style="width:${Math.max(10, p.stock / p.cap * 100)}%"></i></span><h3 class="hd-name">${p.name}</h3>${ings(p)}${hdPrice(p)}${hdBtn(id)}</div></article>`; };
-  const FLASH = ['cream', 'lotion', 'shampoo'], HOT = ['cream', 'cream-xl', 'mask', 'lotion', 'shampoo', 'conditioner'];
+    <div class="bm-media" data-go="${id}" role="link" tabindex="0" aria-label="${p.name}, view details">${blobArt(p, i + 1)}</div>
+    <div class="hd-pad"><span class="hd-urg"><i></i>Only ${p.stock} left</span><span class="hd-bar"><i style="width:${Math.max(10, p.stock / p.cap * 100)}%"></i></span><h3 class="hd-name"><a href="${R.prodHref(id)}">${p.name}</a></h3>${ings(p)}${hdPrice(p)}${hdBtn(id)}</div></article>`; };
+  const FLASH = ['cream', 'lotion', 'shampoo'], HOT = ['cream', 'leavein', 'mask', 'lotion', 'dandruff', 'candy-cream'];
   $('#s-deal-more').innerHTML = FLASH.map(d2).join('');
   $('#s-hot').innerHTML = HOT.map(d4).join('');
   /* v83: one bundle section, Pair & save equation card + What's inside list */
-  const SETS = ['duo', 'wash', 'set'];
+  const SETS = ['duo', 'set', 'candy']; // v90: 3 per row on home; all 4 on shop/sets.html
   $('#s-eq').innerHTML = SETS.map((id) => eqCard(P[id])).join('');
 
   const cd = $('#s-cd');
@@ -445,20 +449,21 @@
   rv('#s-deal-more .hd-card', '#s-deal-more');
   rv('#s-hot .hd-card', '#s-hot'); rv('#s-eq .hd-card', '#s-eq');
   ['#s-deal-more', '#s-hot'].forEach((g) => ScrollTrigger.create({ trigger: g, start: 'top 80%', once: true, onEnter: () => gsap.from(`${g} .hd-bar i`, { scaleX: 0, transformOrigin: 'left', duration: 1.4, stagger: 0.12, ease: 'power3.out' }) }));
-  /* testimonials: cards.html Most loved style 3 (customer quote), endless loop */
+  /* testimonials: customer quote cards, endless loop */
   const QUOTES = [
     ['cream', 'Melts in, smells like a spa, and my curls finally behave.', 'Nour, Cairo', 1],
     ['mask', 'Ten minutes and my hair feels brand new. My weekly treat.', 'Salma, Alexandria', 2],
     ['lotion', 'Less hair in the shower after a month. I am a believer.', 'Mariam, Giza', 3],
     ['shampoo', 'Gentle, no squeaky feeling, and my roots stay fresh for days.', 'Yara, Mansoura', 1],
     ['conditioner', 'Detangles in seconds. My brush glides now, no more tears.', 'Hana, Tanta', 2],
-    ['cream-xl', 'The big jar lasts forever and the softness is the same. Worth it.', 'Laila, Cairo', 3],
+    ['candy-cream', 'My daughter\'s curls finally stay soft and she loves the smell. No more tears at bedtime.', 'Laila, Cairo', 3],
   ];
   const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
   const qCard = ([id, q, who, av]) => { const p = P[id]; return `<article class="qv-card"><div class="qv-stars">${STAR.repeat(5)}</div><blockquote>"${q}"</blockquote>
     <div class="qv-who"><img src="assets/img/z/review-${av}.webp" alt="" loading="lazy"><div><b>${who}</b>Verified buyer</div></div>
     <div class="qv-prow"><img src="${SQ(id)}" alt="${p.name}" loading="lazy" data-qv="${id}"><div><h3 class="qv-name">${p.name}</h3><span class="qv-now">${LE(p.price)}</span> <s class="qv-was">${LE(p.old)}</s></div><button type="button" class="qv-rnd" data-addp="${id}" aria-label="Add ${p.name}">${PLUS}</button></div></article>`; };
   const qHtml = QUOTES.map(qCard).join('');
+  { const lk = document.querySelector('.lk-track'); if (lk) lk.innerHTML += lk.innerHTML.replace(/<a class="lk"/g, '<a class="lk" aria-hidden="true" tabindex="-1"'); } // v90 poster strip loop
   $('#q-track').innerHTML = qHtml + qHtml.replace(/<article class="qv-card">/g, '<article class="qv-card" aria-hidden="true">');
 
   /* coupon ticket: the small WELCOME15 code copies too */

@@ -125,7 +125,7 @@ void main(){
     const frame = (now) => { if (visible) { gl.uniform1f(uTime, reduce ? 0 : (now - t0) / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3); } if (!reduce) requestAnimationFrame(frame); };
     requestAnimationFrame(frame);
   }
-  // colour sets per page variant: mix.html (light), mix-dark.html (.theme-dark), mix-deep.html (.theme-deep)
+  // colour sets per page variant: index.html (light), lab/home-dark.html (.theme-dark), lab/home-deep.html (.theme-deep)
   const cl = document.body.classList;
   const SH = cl.contains('theme-dark') ? [[[28, 15, 39], [125, 90, 155], [52, 32, 74]], [[52, 32, 74], [28, 15, 39], [90, 62, 120]]]
     : cl.contains('theme-deep') ? [[[236, 224, 244], [118, 80, 152], [196, 162, 222]], [[196, 162, 222], [222, 205, 236], [238, 228, 245]]]
