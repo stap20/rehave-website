@@ -55,10 +55,10 @@
     gsap.set(sw, { yPercent: 110, opacity: 0, rotation: 6 });
     gsap.set('#j-core', { scale: 0.4, opacity: 0 });
     gsap.set(ings, { xPercent: -50, yPercent: -50, x: 0, y: 0, scale: 0.2, opacity: 0 }); // explicit centring: GSAP could read the first pill's CSS translate as 0%
-    if (true) { // v109: no page-load intro (it read as a splash screen on every refresh): show the finished hero, then idle
+    if (false) { // always animate, like zestia.js: the OS 'animation effects off' / 'remove animations' setting froze the hero
       gsap.set('#j-k3', { opacity: 0.8 }); gsap.set(sw, { yPercent: 0, opacity: 1, rotation: 0 }); gsap.set('#j-core', { scale: 1, opacity: 1 });
       gsap.set('#j-splash', { scale: 0.92, opacity: 1, rotation: 10 }); ings.forEach((el) => gsap.set(el, { ...pos(el), scale: IS, opacity: 1 }));
-      gsap.set(['#j-stat', '.j-hint'], { opacity: 1 }); cnt.textContent = N; idle();
+      gsap.set(['#j-stat', '.j-hint'], { opacity: 1 }); cnt.textContent = N;
     } else {
       const intro = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' }, onComplete: idle })
         .fromTo('#j-k3', { opacity: 0, y: 12 }, { opacity: 0.8, y: 0, duration: 0.6 })

@@ -248,7 +248,9 @@
 
   // preload every loop image so no hand-over waits on the network, start once the first scene is ready
   LOOP.forEach((p) => { [p.img, p.splash].forEach((src) => { const im = new Image(); im.src = src; }); });
-  // v109: no page-load intro (it read as a splash screen on every refresh): the hero opens finished, then the loop runs
-  intro.progress(1);
+  let started = false;
+  const start = () => { if (started) return; started = true; requestAnimationFrame(() => intro.play()); };
+  Promise.all($$('img', S[0].el).map((im) => (im.decode ? im.decode() : Promise.resolve()).catch(() => {}))).then(start);
+  setTimeout(start, 1200);
   window.RehaveHeroLoop = { go, get i() { return i; }, get busy() { return busy; }, LOOP, MODE };
 })();
