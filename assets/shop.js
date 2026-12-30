@@ -263,33 +263,43 @@
     const tab = file === 'index.html' && dir !== 'account' && dir !== 'help' && dir !== 'shop' ? 'home' : file === 'consult.html' ? 'consult' : file === 'wishlist.html' ? 'wish' : (file === 'cart.html' || file === 'checkout.html') ? 'bag' : (dir === 'shop' || /^(shop|product|bundles)\.html$/.test(file)) ? 'shop' : '';
     const on = tab && $(`[data-ab="${tab}"]`, appbar); if (on) { on.classList.add('on'); on.setAttribute('aria-current', 'page'); }
   }
+  const mqPh = matchMedia('(max-width: 809px)'); mqPh.addEventListener('change', () => closeSheet(true));
   let shOpen = null, shFrom = null;
   const openSheet = (id, from) => {
     const sh = document.getElementById(id); if (!sh) return;
     if (shOpen) closeSheet(true);
-    sh.classList.add('on'); sh.setAttribute('aria-hidden', 'false'); document.documentElement.classList.add('sheet-lock'); shOpen = sh; shFrom = from || null;
+    sh.classList.add('on'); sh.setAttribute('aria-hidden', 'false'); shOpen = sh; shFrom = from || null;
+    if (id !== 'sh-shop' || mqPh.matches) document.documentElement.classList.add('sheet-lock'); // the desktop Shop panel doesn't lock: hiding the scrollbar would shift the page
+    if (shFrom && shFrom.hasAttribute('aria-expanded')) shFrom.setAttribute('aria-expanded', 'true');
     const f = $('input', sh); setTimeout(() => (f ? f.focus() : $('.sheet-x', sh).focus()), 260);
   };
   function closeSheet(quiet) {
     if (!shOpen) return; const sh = shOpen; shOpen = null;
     sh.classList.remove('on'); sh.setAttribute('aria-hidden', 'true'); sh.querySelector('.sheet-pn').style.transform = '';
     document.documentElement.classList.remove('sheet-lock');
+    if (shFrom && shFrom.hasAttribute('aria-expanded')) shFrom.setAttribute('aria-expanded', 'false');
     if (!quiet && shFrom) shFrom.focus({ preventScroll: true });
   }
   window.Rehave.openSheet = openSheet; window.Rehave.closeSheet = closeSheet;
   document.addEventListener('click', (e) => {
     const o = e.target.closest('[data-sheet]'); if (o) { e.preventDefault(); return shOpen && shOpen.id === o.dataset.sheet ? closeSheet() : openSheet(o.dataset.sheet, o); }
-    if (e.target.closest('[data-sheet-x]')) closeSheet();
+    if (e.target.closest('[data-sheet-x]')) return closeSheet();
+    if (shOpen && shOpen.id === 'sh-shop' && !shOpen.contains(e.target)) closeSheet(true); // header or app bar click
+  });
+  document.addEventListener('keydown', (e) => { // Tab stays inside the open sheet
+    if (e.key !== 'Tab' || !shOpen) return;
+    const f = $$('a, button, input', shOpen).filter((x) => x.offsetParent), i = f.indexOf(document.activeElement);
+    if (i < 0 || (e.shiftKey ? i === 0 : i === f.length - 1)) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
   });
   // drag the handle area down to close
-  $$('.sheet').forEach((sh) => {
+  $$('.sheet:not(#sh-shop)').forEach((sh) => {
     const pn = $('.sheet-pn', sh), hd = $('.sheet-hd', sh); let y0 = null, dy = 0;
     hd.addEventListener('touchstart', (e) => { y0 = e.touches[0].clientY; dy = 0; pn.style.transition = 'none'; }, { passive: true });
     hd.addEventListener('touchmove', (e) => { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); if (sh.classList.contains('sheet-top')) dy = 0; pn.style.transform = `translateY(${dy}px)`; }, { passive: true });
     hd.addEventListener('touchend', () => { pn.style.transition = ''; if (dy > 90) closeSheet(); else pn.style.transform = ''; y0 = null; });
   });
   // phones: the header slides away while scrolling down and comes back on the way up
-  const navH = $('#nav'), mqPh = matchMedia('(max-width: 809px)'); let lastY = scrollY;
+  const navH = $('#nav'); let lastY = scrollY;
   addEventListener('scroll', () => {
     const y = scrollY; if (!navH) return;
     navH.classList.toggle('nav-hide', mqPh.matches && y > 140 && y > lastY + 4 && !shOpen);
