@@ -360,6 +360,7 @@
 [dir="rtl"] .mix .pc-fl .fl-ings { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
 [dir="rtl"] .mix .pc-fl .fl-back h4 { padding-left: 46px; padding-right: 0; }
 [dir="rtl"] .mix .pc-fl .fl-back .c-heart { left: 12px; right: auto; }
+[dir="rtl"] .mix .pc-fl .fl-more { margin-left: 0; margin-right: 0; }
 
 /* ---- hero-loop.css ---- */
 [dir="rtl"] .hl-splash { left: 50%; right: auto; }

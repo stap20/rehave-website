@@ -239,11 +239,11 @@
   const flipCard = (p, i = 0) => `
     <article class="pc pc-fl" data-id="${p.id}" data-flip-id="${p.id}"><div class="fl-inner">
       <div class="fl-face fl-front">${corner(p)}
-        <div class="fl-media" data-qv="${p.id}" role="button" tabindex="0" aria-label="Quick view ${p.name}">${blobArt(p, i)}<button type="button" class="fl-info" data-fl aria-label="Show what is inside">i</button></div>
-        <div class="fl-pad"><h3 class="fl-name">${p.name}</h3><div class="fl-price"><span class="fl-now" ${vNow(p)}>${LE(vx(p).price)}</span><s class="fl-was" ${vOld(p)}>${LE(vx(p).old)}</s></div>
+        <div class="fl-media" data-go="${p.id}" role="link" tabindex="0" aria-label="${p.name}, view details">${blobArt(p, i)}<button type="button" class="fl-info" data-fl aria-label="Show what is inside">i</button></div>
+        <div class="fl-pad"><h3 class="fl-name"><a href="${R.prodHref(p.id)}">${p.name}</a></h3><div class="fl-price"><span class="fl-now" ${vNow(p)}>${LE(vx(p).price)}</span><s class="fl-was" ${vOld(p)}>${LE(vx(p).old)}</s></div>
           <button type="button" class="fl-btn fl-add" data-addp="${p.id}">${BAG}<span>Add To Cart</span></button></div></div>
-      <div class="fl-face fl-back">${heartBtn(p)}<h4>What's inside</h4>${ingRows(p)}<p>${FDESC[p.id]}</p>${flMeta(p)}
-        ${optBtn(p, 'fl-btn')}${R.optPanel(p.id)}</div>
+      <div class="fl-face fl-back" data-go="${p.id}">${heartBtn(p)}<h4>What's inside</h4>${ingRows(p)}<p>${FDESC[p.id]}</p>${flMeta(p)}
+        <a class="pl-more fl-more" href="${R.prodHref(p.id)}">View details &rarr;</a>${optBtn(p, 'fl-btn')}${R.optPanel(p.id)}</div>
     </div></article>`;
   const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const mainCard = FINE ? flipCard : plainCard;
@@ -399,10 +399,10 @@
   /* ---------- flash deal ---------- */
   const DEAL = P.mask;
   $('#s-deal').innerHTML = `
-    <div class="s-deal-art" data-qv="${DEAL.id}"><span class="s-blob"></span><img src="${cut(DEAL)}" alt="${DEAL.name}" loading="lazy"><span class="s-sticker"><span><small>SAVE</small>${off(DEAL)}%</span></span></div>
+    <div class="s-deal-art" data-go="${DEAL.id}" role="link" tabindex="0" aria-label="${DEAL.name}, view details"><span class="s-blob"></span><img src="${cut(DEAL)}" alt="${DEAL.name}" loading="lazy"><span class="s-sticker"><span><small>SAVE</small>${off(DEAL)}%</span></span></div>
     <div class="s-deal-body">
       <span class="s-deal-k"><span class="s-dot" style="background:#fff"></span>Flash deal · today only</span>
-      <h3>${DEAL.name}</h3>
+      <h3><a href="${R.prodHref(DEAL.id)}">${DEAL.name}</a></h3>
       <p>${DESC.mask}</p>
       <div class="s-deal-price"><b>${LE(DEAL.price)}</b><s>${LE(DEAL.old)}</s></div>
       <div class="s-cd" id="s-cd"></div>
@@ -477,7 +477,7 @@
   const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
   const qCard = ([id, q, who, av]) => { const p = P[id]; return `<article class="qv-card"><div class="qv-stars">${STAR.repeat(5)}</div><blockquote>"${q}"</blockquote>
     <div class="qv-who"><img src="assets/img/z/review-${av}.webp" alt="" loading="lazy"><div><b>${who}</b>Verified buyer</div></div>
-    <div class="qv-prow"><img src="${SQ(id)}" alt="${p.name}" loading="lazy" data-qv="${id}"><div><h3 class="qv-name">${p.name}</h3><span class="qv-now">${LE(p.price)}</span> <s class="qv-was">${LE(p.old)}</s></div><button type="button" class="qv-rnd" data-addp="${id}" aria-label="Add ${p.name}">${PLUS}</button></div></article>`; };
+    <div class="qv-prow"><img src="${SQ(id)}" alt="${p.name}" loading="lazy" data-go="${id}" role="link"><div><h3 class="qv-name"><a href="${R.prodHref(id)}">${p.name}</a></h3><span class="qv-now">${LE(p.price)}</span> <s class="qv-was">${LE(p.old)}</s></div><button type="button" class="qv-rnd" data-addp="${id}" aria-label="Add ${p.name}">${PLUS}</button></div></article>`; };
   const qHtml = QUOTES.map(qCard).join('');
   { const lk = document.querySelector('.lk-track'); if (lk) lk.innerHTML += lk.innerHTML.replace(/<a class="lk"/g, '<a class="lk" aria-hidden="true" tabindex="-1"'); } // v90 poster strip loop
   $('#q-track').innerHTML = qHtml + qHtml.replace(/<article class="qv-card">/g, '<article class="qv-card" aria-hidden="true">');

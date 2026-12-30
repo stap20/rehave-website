@@ -615,3 +615,15 @@ html.sheet-lock, html.sheet-lock body { overflow: hidden; }
   .mix .pc-fl.flipped .fl-inner { transform: none; }
 }
 .mix .hd-grid > .pc-fl { align-self: stretch; } /* equal-height flip cards in shop/category grids */
+/* v113: every card links to its product page (photo, name, flip back, View details) */
+.mix .pc-fl .fl-more { align-self: flex-start; margin: -6px 0 -4px; color: #7d5a9b; font-size: 14px; font-weight: 700; text-decoration: none; }
+.mix .pc-fl .fl-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.mix .pc-fl .fl-back[data-go], .mix .ff-media[data-go], .mix .s-deal-art[data-go] { cursor: pointer; }
+.mix .ff-name a, .mix .s-deal-body h3 a { color: inherit; text-decoration: none; }
+.mix .ff-name a:hover, .mix .s-deal-body h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.mix .qv-prow img[data-go] { cursor: pointer; }
+.mix .qv-name a { color: inherit; text-decoration: none; }
+.mix .qv-name a:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* v113: once flipped, the hidden front (its i button) must not catch clicks meant for the back */
+@media (hover: hover) { .mix .pc-fl:hover .fl-front { pointer-events: none; } }
+.mix .pc-fl.flipped .fl-front { pointer-events: none; }

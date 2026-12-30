@@ -91,9 +91,9 @@
   const BAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg>';
   function card(p, o = {}) {
     return `<article class="pcard ffc${o.cls ? ' ' + o.cls : ''}" data-id="${p.id}">
-      <div class="ff-media" data-qv="${p.id}" role="button" tabindex="0" aria-label="Quick view ${p.name}"><span class="ff-off">-${off(p)}%</span><img src="${PH}${p.id}-sq.webp" alt="${p.name}" loading="lazy"></div>
+      <div class="ff-media" data-go="${p.id}" role="link" tabindex="0" aria-label="${p.name}, view details"><span class="ff-off">-${off(p)}%</span><img src="${PH}${p.id}-sq.webp" alt="${p.name}" loading="lazy"></div>
       <div class="ff-info">
-        <h3 class="ff-name">${p.name}</h3>
+        <h3 class="ff-name"><a href="${prodHref(p.id)}">${p.name}</a></h3>
         <div class="ff-price"><span class="ff-now">${LE2(p.price)}</span><s class="ff-was">${LE2(p.old)}</s></div>
         <span class="ff-save">&#9825; You save ${LE2(p.old - p.price)}</span>
         <button type="button" class="ff-btn" data-add="${p.id}">${BAG} Add To Cart</button>
