@@ -75,7 +75,8 @@
 .sp-pill { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px 0 12px; border: 0; border-radius: 99px; background: var(--soft); color: var(--plum) !important; font-size: 13px; font-weight: 600; }
 .sp-pill::after { content: "✕"; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #fff; font-size: 9px; }
 .sp-clr { border: 0; background: none; color: var(--plum) !important; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.mix .sp-grid, .mix .sp-sets { align-items: start; }
+.mix .sp-grid, .mix .sp-sets { align-items: stretch; }
+@media (min-width: 810px) { .mix .sp-grid { grid-auto-rows: 1fr; } }
 .sp-btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 22px; border: 0; border-radius: 99px; background: linear-gradient(90deg, #b48ad6, #7d5a9b); color: #fff !important; font-size: 14.5px; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .sp-btn.ghost { border: 1.5px solid var(--line); background: #fff; color: var(--ink) !important; }
 
@@ -201,9 +202,9 @@
 /* v99: free consultation card inside the product grid */
 .sp-cq { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; min-height: 100%; padding: 28px; border-radius: 28px; background: linear-gradient(160deg, #9a78b8, #5b3f78); color: #fff !important; text-decoration: none; position: relative; overflow: hidden; transition: transform .25s; }
 .sp-cq:hover { transform: translateY(-3px); }
-.sp-cq-b { position: absolute; top: 22px; left: 50%; display: grid; place-items: center; width: 210px; height: 210px; transform: translateX(-50%); border-radius: 46% 54% 42% 58% / 55% 45% 55% 45%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.55), rgba(255,255,255,.1)); }
-.sp-cq-b img { height: 180px; width: auto; filter: drop-shadow(0 16px 20px rgba(0,0,0,.25)); }
-.sp-cq-e { margin: 220px 0 0; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+.sp-cq-b { position: absolute; top: 22px; left: 50%; display: grid; place-items: center; width: 170px; height: 170px; transform: translateX(-50%); border-radius: 46% 54% 42% 58% / 55% 45% 55% 45%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.55), rgba(255,255,255,.1)); }
+.sp-cq-b img { height: 145px; width: auto; filter: drop-shadow(0 16px 20px rgba(0,0,0,.25)); }
+.sp-cq-e { margin: 176px 0 0; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
 .sp-cq b { font-size: 28px; line-height: 1.1; font-weight: 500; letter-spacing: -.02em; }
 .sp-cq p:not(.sp-cq-e) { margin: 0; font-size: 15px; line-height: 1.45; opacity: .88; }
 .sp-cq-go { align-self: flex-start; margin-top: 10px; padding: 11px 18px; border-radius: 99px; background: #fff; color: #5b3f78; font-size: 15px; font-weight: 700; }

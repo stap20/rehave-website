@@ -389,7 +389,6 @@ body[data-vp="dd"] .pc-cl .vp[data-vp] .vp-dd { padding-right: 22px; background-
 @keyframes nav-shine { 0% { transform: translateX(-100%); } 16%, 100% { transform: translateX(100%); } }
 @media (prefers-reduced-motion: reduce) { .nav-cq::after { display: none; } .nav-cq, .nav-shop svg { transition: none; } }
 /* home "Shop by hair goal" bar: link to the category page */
-.s-filter-go { color: var(--plum-d, #5b3f78); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 /* quick view: link to the product's category page */
 .qv-cat { display: inline-flex; gap: 4px; margin-top: 6px; font-size: 14px; font-weight: 500; color: var(--plum, #7d5a9b); text-decoration: underline; text-underline-offset: 3px; }
 .qv-cat[hidden] { display: none; }
@@ -645,3 +644,37 @@ html.sheet-lock, html.sheet-lock body { overflow: hidden; }
 /* v113: once flipped, the hidden front (its i button) must not catch clicks meant for the back */
 @media (hover: hover) { .mix .pc-fl:hover .fl-front { pointer-events: none; } }
 .mix .pc-fl.flipped .fl-front { pointer-events: none; }
+/* v115 flip card: the photo box takes all the free height, so nothing is empty under the price. The product is sized from the blob */
+.mix .pc-fl .fl-media { flex: 1 0 auto; height: auto; min-height: 270px; container-type: size; }
+.mix .pc-fl .fl-media > * { --b: min(84cqw, 100cqh); }
+.mix .pc-fl .fl-media .fl-blob { width: var(--b); height: var(--b); }
+.mix .pc-fl .fl-media .fl-cut { top: 50%; bottom: auto; height: calc(var(--b) * .9); max-width: calc(var(--b) * .7); transform: translate(-50%, -50%); }
+.mix .pc-fl .fl-front .fl-pad { flex: none; gap: 4px; padding-top: 18px; }
+.mix .c-for { margin: 0; color: #6b5a7b; font-size: 14px; line-height: 1.4; }
+.mix .pc-fl .fl-back { padding: 22px 22px 20px; gap: 12px; }
+.mix .pc-fl .fl-back h4 { margin-top: -10px; }
+.mix .pc-fl .fl-ings { gap: 11px; }
+.mix .pc-fl .fl-back p { padding-top: 12px; }
+.mix .pc-fl .fl-more { margin: -4px 0 -2px; }
+.mix .pc-fl .fl-meta { flex-wrap: wrap; gap: 0 8px; }
+@media (hover: hover) { .mix .pc-fl:hover .fl-media .fl-cut { transform: translate(-50%, calc(-50% - 6px)) rotate(-3deg); } }
+/* v115 bundle: every item grouped inside the blob */
+.mix .fl-set { position: absolute; left: 50%; top: 50%; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; width: 68%; transform: translate(-50%, -50%); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.mix .pc-fl .fl-media .fl-set { width: calc(var(--b) * .78); }
+.mix .fl-set.fl-set.fl-set img { width: 46%; height: auto; aspect-ratio: .8; margin-inline: -2%; object-fit: contain; mix-blend-mode: normal; filter: drop-shadow(0 10px 12px rgba(60,30,90,.22)); }
+.mix .fl-set.fl-set.fl-set[data-n="3"] img { width: 38%; aspect-ratio: .56; margin-inline: -3%; }
+.mix .fl-set.fl-set.fl-set[data-n="5"] img { width: 27%; aspect-ratio: .52; margin-inline: 1%; } /* 3 bottles behind, the 2 jars in front */
+.mix .fl-set.fl-set.fl-set[data-n="5"] img:nth-child(-n+2) { order: 2; z-index: 1; width: 37%; aspect-ratio: 1; margin-top: -9%; }
+@media (hover: hover) { .mix .pc-set:hover .fl-set { transform: translate(-50%, calc(-50% - 6px)); } }
+.mix .pc-fl .fl-items { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; margin: 0; padding: 0; list-style: none; }
+.mix .pc-fl .fl-items li { display: flex; align-items: center; gap: 10px; color: #2e1f3d; font-size: 14px; }
+.mix .pc-fl .fl-items img { width: 34px; height: 34px; flex: none; border-radius: 10px; object-fit: cover; background: var(--soft); }
+.mix .pc-fl .fl-items span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mix .pc-fl .fl-items em { flex: none; color: #6b5a7b; font-size: 13px; font-style: normal; }
+.mix .pc-fl .fl-items:not(:has(li:nth-child(4))) { gap: 12px; }
+.mix .pc-fl .fl-items:not(:has(li:nth-child(4))) img { width: 48px; height: 48px; border-radius: 14px; }
+.mix .pc-fl .fl-items:not(:has(li:nth-child(3))) { gap: 16px; padding-top: 4px; }
+.mix .pc-fl .fl-items:not(:has(li:nth-child(3))) img { width: 64px; height: 64px; }
+.mix .pc-fl .fl-back .fl-save { margin-top: auto; color: #5b3f78; font-weight: 700; }
+.mix .pc-fl .fl-back .fl-save ~ .fl-btn { margin-top: 0; }
+@media (min-width: 810px) and (max-width: 1250px) { .mix .pc-fl .op .vp-row { grid-template-columns: 1fr; row-gap: 4px; } } /* narrow cards: size/scent label above its buttons, so nothing is cut */

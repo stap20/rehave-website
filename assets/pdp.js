@@ -197,7 +197,7 @@
       <div class="pj-ly" data-ly="1">${blob}<span class="pj-bubbles pj-fly">${bub}</span></div>
       <div class="pj-ly pj-ph" data-ly="2"><img src="${photo}" alt="${esc(p.name)}" loading="lazy"><span class="pd-cap">${p.bundle ? 'Everything inside' : 'Apply, massage, glow'}</span></div>
       <div class="pj-ly pj-ph" data-ly="3"><img src="${PI}${POSTER[CAT_OF[id]]}.webp" alt="" loading="lazy"><span class="pd-cap">Real results, real routine</span></div>
-      ${sc.length ? `<button type="button" class="pj-chip" data-pick="0" title="Pick this scent"><i style="background:${R.SW[sc[0]] || '#ddd'}"></i><span>${sc[0]}</span><b>Pick</b></button>` : ''}</div>`;
+      ${sc.length ? `<button type="button" class="pj-chip" data-pick="0" aria-pressed="false"><i style="background:${R.SW[sc[0]] || '#ddd'}"></i><span>${sc[0]}</span><b>Choose</b></button>` : ''}</div>`;
   }
   function journeyHTML(id, j) {
     const p = P[id], d = info(id), pr = d.problem || ['', ''];
@@ -235,15 +235,18 @@
     }));
     $$('.pj-story', host).forEach((s) => {
       const nav = $$('[data-nav]', s), art = $('.pj-art', s), id = s.dataset.id, sc = scentsOf(id), chip = $('.pj-chip', s);
+      // the chip always tells the truth: "Selected" when its scent is the one picked at the top of the page
+      const syncChip = () => { if (!chip) return; const on = R.vInfo(id).c === +chip.dataset.pick; chip.setAttribute('aria-pressed', String(on)); $('b', chip).textContent = on ? 'Selected' : 'Choose'; };
       const show = (i) => {
         nav.forEach((n, k) => n.classList.toggle('on', k === i)); art.dataset.ch = i;
         $$('.pj-ly', art).forEach((l) => l.classList.toggle('on', +l.dataset.ly === i));
         if (!chip) return;
         const n = sc[i % sc.length]; art.style.setProperty('--sc', R.SB[n] || '#e4d6f1');
-        chip.dataset.pick = i % sc.length; $('span', chip).textContent = n; $('i', chip).style.background = R.SW[n] || '#ddd';
+        chip.dataset.pick = i % sc.length; $('span', chip).textContent = n; $('i', chip).style.background = R.SW[n] || '#ddd'; syncChip();
       };
       const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) show(+en.target.dataset.ch); }), { rootMargin: '-45% 0px -45% 0px' });
-      if (chip) chip.addEventListener('click', () => { const b = $(`.pd-buy [data-vc="${chip.dataset.pick}"]`); if (b) b.click(); chip.classList.add('done'); setTimeout(() => chip.classList.remove('done'), 1200); });
+      if (chip) chip.addEventListener('click', () => { const b = $(`.pd-buy [data-vc="${chip.dataset.pick}"]`); if (b) b.click(); });
+      if (chip) { document.addEventListener('rehave:cart', syncChip); syncChip(); }
       $$('.pj-ch', s).forEach((c) => io.observe(c));
       // v95: a chapter lines up with the pinned picture (same top), and invisible space under the last chapter (card keeps its size),
       // so jumping to 04 never scrolls past the section and clips the picture under the header
@@ -360,16 +363,12 @@
   }
 
   /* ---------- 8-10. deals, best sellers, recently viewed (the real site cards) ---------- */
-  const dealCard = (id, i) => { const p = P[id]; return `<article class="hd-card hd-d4">${C.corner(p)}
-    <div class="bm-media" data-go="${id}" role="link" tabindex="0" aria-label="${esc(p.name)}, view details">${C.blobArt(p, i + 1)}</div>
-    <div class="hd-pad">${p.stock <= 10 ? `<span class="hd-urg"><i></i>Only ${p.stock} left</span><span class="hd-bar"><i style="width:${Math.max(10, p.stock / p.cap * 100)}%"></i></span>` : ''}<h3 class="hd-name"><a href="${R.prodHref(id)}">${p.name}</a></h3>${C.ings(p)}
-    <div class="hd-price"><span class="hd-now" data-vnow="${id}">${LE(vx(id).price)}</span><s class="hd-was" data-vold="${id}">${LE(vx(id).old)}</s></div>${C.optBtn(p, 'hd-btn')}${R.optPanel(id)}</div></article>`; };
   const railHTML = (cls, eb, h, sub, inner, more) => `<section class="pd-sec ${cls}"><div class="pd-sh"><div><p class="s-eyebrow">${eb}</p><h2>${h}</h2></div>${more || `<p class="s-sub">${sub}</p>`}</div><div class="hd-grid hd-3 pd-grid">${inner}</div></section>`;
   function extrasHTML(id) {
-    const deals = IDS.filter((i) => i !== id).sort((a, b) => offOf(b) - offOf(a)).slice(0, 3);
+    const deals = C.HOT.filter((i) => i !== id).slice(0, 3);
     const best = IDS.filter((i) => i !== id && P[i].single).sort((a, b) => P[b].sold - P[a].sold).slice(0, 3);
     const seen = store.get('rehave-seen', []).filter((i) => i !== id && P[i]).slice(0, 4);
-    return railHTML('pd-deals', 'Today only', 'Hot <em>deals</em>', 'Softly priced while stock lasts.', deals.map(dealCard).join(''))
+    return railHTML('pd-deals', 'Today only', 'Hot <em>deals</em>', 'Softly priced while stock lasts.', deals.map(C.deal).join(''))
       + railHTML('pd-best', 'The leaderboard', 'Best <em>sellers</em>', '', best.map((i, k) => C.flip(P[i], k)).join(''), '<a class="pd-more" href="shop.html">Shop all <span aria-hidden="true">&rarr;</span></a>')
       + (seen.length >= 2 ? `<section class="pd-sec pd-seen"><div class="pd-sh"><div><p class="s-eyebrow">Pick up where you left off</p><h2>Recently <em>viewed</em></h2></div></div><div class="pd-seen-row">${seen.map((i) => `<a href="${R.prodHref(i)}" class="pd-seen-c"><span style="--g:${C.GRAD[i]}"><img src="${C.cut(P[i])}" alt=""></span><b>${P[i].name}</b><em data-vnow="${i}">${LE(vx(i).price)}</em></a>`).join('')}</div></section>` : '');
   }

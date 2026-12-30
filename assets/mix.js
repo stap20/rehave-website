@@ -8,8 +8,7 @@
   const LE = (n) => 'LE ' + Math.round(n).toLocaleString('en-US');
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const mob = matchMedia('(max-width: 809px)').matches;
-  const hasFlip = typeof Flip !== 'undefined';
-  gsap.registerPlugin(ScrollTrigger); if (hasFlip) gsap.registerPlugin(Flip);
+  gsap.registerPlugin(ScrollTrigger);
   const VW = innerWidth, VH = innerHeight;
 
   /* ================= HERO: the secret is inside (from journey.js chapter 3) ================= */
@@ -157,7 +156,6 @@
     store.set('rehave-wish', [...wish]);
     $$(`[data-wish="${id}"]`).forEach((b) => b.setAttribute('aria-pressed', String(on)));
     if (on) burst(btn);
-    updateSavedTab();
   }
 
   /* ---------- card markup ---------- */
@@ -224,25 +222,30 @@
   /* product cutout in front of a morphing blob: shared by every product card (Look inside, Best sellers, Flash, Hot deals) */
   const sbl = (p) => (R.VAR[p.id] ? ` data-sblob="${p.id}"` : ''), sbc = (p) => (R.VAR[p.id] ? `--sc:${R.blobC(p.id)};` : ''); // v85 blob = scent tint
   const blobArt = (p, i = 0) => `<span class="s-blob fl-blob"${sbl(p)} style="--g:${GRAD[p.id]};${sbc(p)}${BLOBS[i % BLOBS.length]};animation-delay:-${(i * 1.7).toFixed(1)}s"></span><img class="pc-a fl-cut" src="${cut(p)}" alt="${p.name}" loading="lazy" draggable="false">`;
-  const optBtn = (p, cls) => `<button type="button" class="${cls}" ${R.VAR[p.id] ? `data-opn="${p.id}" aria-haspopup="dialog"` : `data-addp="${p.id}"`}>${BAG}<span>Add To Cart</span></button>`; // v82: opens the options panel
+  const optBtn = (p, cls) => `<button type="button" class="${cls}" ${R.VAR[p.id] ? `data-opn="${p.id}" aria-haspopup="dialog"` : `data-addp="${p.id}"`}>${BAG}<span>${p.bundle ? 'Add bundle' : 'Add To Cart'}</span></button>`; // v82: opens the options panel
   /* v108 plain card: the hot-deals look with no stock bar. Replaces the flip card everywhere (hover flips don't work on phones) */
+  // v115 bundles in the shop grids: same card as the singles, all items grouped inside one blob
+  const setArt = (p, i = 0) => `<span class="s-blob fl-blob" style="--g:${GRAD[p.id]};${BLOBS[i % BLOBS.length]};animation-delay:-${(i * 1.7).toFixed(1)}s"></span><span class="fl-set" data-n="${BITEMS[p.id].length}">${BITEMS[p.id].map((x, n) => `<img class="${n ? '' : 'pc-a'}" src="${cut(P[x])}" alt="" loading="lazy" draggable="false">`).join('')}</span>`;
+  const art = (p, i) => (p.bundle ? setArt(p, i) : blobArt(p, i));
+  const forLine = (p) => `<p class="c-for">${p.bundle ? `Set of ${BITEMS[p.id].length}` : (R.CATS.find((c) => c.id === R.CAT_OF[p.id]) || {}).k || ''}</p>`;
   const plainCard = (p, i = 0) => `
-    <article class="pc pc-pl hd-card" data-id="${p.id}">${corner(p)}
-      <div class="bm-media" data-go="${p.id}" role="link" tabindex="0" aria-label="${p.name}, view details">${blobArt(p, i)}</div>
-      <div class="hd-pad"><h3 class="hd-name"><a href="${R.prodHref(p.id)}">${p.name}</a></h3>${ings(p)}
+    <article class="pc pc-pl${p.bundle ? ' pc-set' : ''} hd-card" data-id="${p.id}">${corner(p)}
+      <div class="bm-media" data-go="${p.id}" role="link" tabindex="0" aria-label="${p.name}, view details">${art(p, i)}</div>
+      <div class="hd-pad"><h3 class="hd-name"><a href="${R.prodHref(p.id)}">${p.name}</a></h3>${p.bundle ? forLine(p) : ings(p)}
         <div class="pl-row"><div class="hd-price"><span class="hd-now" ${vNow(p)}>${LE(vx(p).price)}</span><s class="hd-was" ${vOld(p)}>${LE(vx(p).old)}</s></div><span class="pc-rate">${STAR}${p.rating.toFixed(1)} <em>(${p.reviews})</em></span></div>
         <a class="pl-more" href="${R.prodHref(p.id)}">View details &rarr;</a>
         ${optBtn(p, 'hd-btn')}${R.optPanel(p.id)}</div></article>`;
   /* v109: Look inside flip card back on desktop (mouse + hover); touch screens get plainCard (hover flips don't work there) */
   const ingRows = (p) => `<ul class="fl-ings" style="--g:${GRAD[p.id]}">${ING[p.id].map((x) => `<li><i></i><b>${x}</b>${BENEFIT[x] ? `<span>${BENEFIT[x]}</span>` : ''}</li>`).join('')}</ul>`;
-  const flMeta = (p) => `<div class="fl-meta"><div class="fl-price"><span class="fl-now" ${vNow(p)}>${LE(vx(p).price)}</span><s class="fl-was" ${vOld(p)}>${LE(vx(p).old)}</s></div><span class="fl-sr">${R.VAR[p.id] ? '' : p.size + ' · '}<span class="pc-rate">${STAR}${p.rating.toFixed(1)} <em>(${p.reviews})</em></span></span></div>`; // price on the back too: it has its own Add To Cart
+  const setRows = (p) => `<ul class="fl-items">${BITEMS[p.id].map((x) => `<li><img src="assets/img/p/sq/${x}.webp" alt="" loading="lazy"><span>${P[x].name.replace('Caffiplus ', '')}</span><em>${LE(P[x].price)}</em></li>`).join('')}</ul>`;
+  const flMeta = (p) => `<div class="fl-meta"><div class="fl-price"><span class="fl-now" ${vNow(p)}>${LE(vx(p).price)}</span><s class="fl-was" ${vOld(p)}>${LE(vx(p).old)}</s></div><span class="fl-sr">${R.VAR[p.id] || p.bundle ? '' : p.size + ' · '}<span class="pc-rate">${STAR}${p.rating.toFixed(1)} <em>(${p.reviews})</em></span></span></div>`; // price on the back too: it has its own Add To Cart
   const flipCard = (p, i = 0) => `
-    <article class="pc pc-fl" data-id="${p.id}" data-flip-id="${p.id}"><div class="fl-inner">
+    <article class="pc pc-fl${p.bundle ? ' pc-set' : ''}" data-id="${p.id}" data-flip-id="${p.id}"><div class="fl-inner">
       <div class="fl-face fl-front">${corner(p)}
-        <div class="fl-media" data-go="${p.id}" role="link" tabindex="0" aria-label="${p.name}, view details">${blobArt(p, i)}<button type="button" class="fl-info" data-fl aria-label="Show what is inside">i</button></div>
-        <div class="fl-pad"><h3 class="fl-name"><a href="${R.prodHref(p.id)}">${p.name}</a></h3><div class="fl-price"><span class="fl-now" ${vNow(p)}>${LE(vx(p).price)}</span><s class="fl-was" ${vOld(p)}>${LE(vx(p).old)}</s></div>
+        <div class="fl-media" data-go="${p.id}" role="link" tabindex="0" aria-label="${p.name}, view details">${art(p, i)}<button type="button" class="fl-info" data-fl aria-label="Show what is inside">i</button></div>
+        <div class="fl-pad"><h3 class="fl-name"><a href="${R.prodHref(p.id)}">${p.name}</a></h3>${forLine(p)}<div class="fl-price"><span class="fl-now" ${vNow(p)}>${LE(vx(p).price)}</span><s class="fl-was" ${vOld(p)}>${LE(vx(p).old)}</s></div>
           <button type="button" class="fl-btn fl-add" data-addp="${p.id}">${BAG}<span>Add To Cart</span></button></div></div>
-      <div class="fl-face fl-back" data-go="${p.id}">${heartBtn(p)}<h4>What's inside</h4>${ingRows(p)}<p>${FDESC[p.id]}</p>${flMeta(p)}
+      <div class="fl-face fl-back" data-go="${p.id}">${heartBtn(p)}<h4>What's inside</h4>${p.bundle ? `${setRows(p)}<p class="fl-save">You save ${LE(p.old - p.price)}</p>` : `${ingRows(p)}<p>${FDESC[p.id]}</p>`}${flMeta(p)}
         <a class="pl-more fl-more" href="${R.prodHref(p.id)}">View details &rarr;</a>${optBtn(p, 'fl-btn')}${R.optPanel(p.id)}</div>
     </div></article>`;
   const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -293,8 +296,15 @@
     });
   };
   addEventListener('load', () => R.railDots()); // after every page script has drawn its rows
+  /* ---------- Hot deals card + list (home and product page) ---------- */
+  const hdPrice = (p) => `<div class="hd-price"><span class="hd-now" ${vNow(p)}>${LE(vx(p).price)}</span><s class="hd-was" ${vOld(p)}>${LE(vx(p).old)}</s></div>`;
+  const hdBtn = (id) => `${optBtn(P[id], 'hd-btn')}${R.optPanel(id)}`;
+  const dealCard = (id, i = 0) => { const p = P[id]; return `<article class="hd-card hd-d4">${corner(p)}
+    <div class="bm-media" data-go="${id}" role="link" tabindex="0" aria-label="${p.name}, view details">${blobArt(p, i + 1)}</div>
+    <div class="hd-pad"><span class="hd-urg"><i></i>Only ${p.stock} left</span><span class="hd-bar"><i style="width:${Math.max(10, p.stock / p.cap * 100)}%"></i></span><h3 class="hd-name"><a href="${R.prodHref(id)}">${p.name}</a></h3>${ings(p)}${hdPrice(p)}${hdBtn(id)}</div></article>`; };
+  const HOT = ['cream', 'leavein', 'mask', 'lotion', 'dandruff', 'candy-cream'];
   /* shop pages (shop.html, shop/*.html) use the same cards; everything below is the home page only */
-  R.cards = { flip: mainCard, plain: plainCard, eq: eqCard, GRAD, ING, BENEFIT, BITEMS, FDESC, cut, blobArt, addProduct, toggleWish, insideList, ings, corner, optBtn, STAR, HEART, BAG, wish, qtyOf };
+  R.cards = { flip: mainCard, plain: plainCard, eq: eqCard, deal: dealCard, HOT, GRAD, ING, BENEFIT, BITEMS, FDESC, cut, blobArt, addProduct, toggleWish, insideList, ings, corner, optBtn, STAR, HEART, BAG, wish, qtyOf };
   if (!$('#s-rail')) return;
 
   /* ---------- podium ---------- */
@@ -311,48 +321,12 @@
       <div class="s-step-foot"><div class="pc-price"><b ${vNow(p)}>${LE(vx(p).price)}</b><span><s ${vOld(p)}>${LE(vx(p).old)}</s><em data-voff="${p.id}">-${vOff(p)}%</em></span></div>${cta(p.id)}</div>
     </article>`).join('');
 
-  /* ---------- row 1: Best sellers (Flair cards). The goal cards (shop.js) filter it. ---------- */
+  /* ---------- row 1: Best sellers, row 2: Look inside ---------- */
   const SINGLES = PRODUCTS.filter((p) => !p.bundle);
-  const LIST = { best: () => [...SINGLES].sort((a, b) => b.sold - a.sold).map((p) => p.id) };
-  const rail = $('#s-rail'), fchip = $('#s-filter');
-  rail.innerHTML = SINGLES.map(mainCard).join(''); // v109: flip card on desktop, plain card on touch
-  let cardEl = Object.fromEntries($$('.pc', rail).map((c) => [c.dataset.id, c])), watchCards = () => {};
-  /* row 2: Look inside */
-  const rail2 = $('#s-rail2');
+  const rail = $('#s-rail'), rail2 = $('#s-rail2');
+  let watchCards = () => {};
+  rail.innerHTML = [...SINGLES].sort((a, b) => b.sold - a.sold).map(mainCard).join(''); // v109: flip card on desktop, plain card on touch
   if (rail2) rail2.innerHTML = [...SINGLES.filter((p) => p.isNew), ...SINGLES.filter((p) => !p.isNew)].map(mainCard).join('');
-  let goalIds = null;
-  function updateSavedTab() {}
-  const moveInd = () => {};
-  function applyList(key, animate) {
-    const ids = key === 'goal' ? goalIds : LIST.best();
-    const state = animate && hasFlip ? Flip.getState($$('.pc', rail)) : null;
-    if (state) rail.style.minHeight = rail.offsetHeight + 'px'; // absolute Flip would collapse the rail
-    SINGLES.forEach((p) => { cardEl[p.id].style.display = ids.includes(p.id) ? '' : 'none'; });
-    ids.forEach((id) => cardEl[id] && rail.appendChild(cardEl[id]));
-    rail.scrollLeft = 0;
-    $('#s-empty').hidden = ids.some((id) => cardEl[id]);
-    if (state) {
-      Flip.from(state, { duration: 0.7, ease: 'power3.inOut', absolute: true, scale: false, nested: true,
-        onEnter: (els) => gsap.fromTo(els, { opacity: 0, y: 40, scale: 0.92, transition: 'none' }, { opacity: 1, y: 0, scale: 1, duration: 0.6, stagger: 0.05, delay: 0.15, ease: 'back.out(1.5)', clearProps: 'transform,opacity,transition' }),
-        onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.88, duration: 0.35, ease: 'power2.in' }),
-        onComplete: () => { rail.style.minHeight = ''; railProg(); } });
-    } else if (animate) {
-      gsap.from($$('.pc', rail).filter((c) => c.style.display !== 'none'), { y: 40, opacity: 0, duration: 0.6, stagger: 0.06, ease: 'back.out(1.4)', transition: 'none', clearProps: 'transform,opacity,transition' });
-    }
-    railProg();
-  }
-  const setTab = () => { fchip.hidden = true; applyList('best', true); };
-  // "What does your hair need?" goal cards (shop.js) filter the Best sellers row
-  document.addEventListener('rehave:goal', (e) => {
-    const g = e.detail; goalIds = g.ids;
-    $('b', fchip).textContent = g.t; fchip.hidden = false;
-    const go = $('.s-filter-go', fchip); if (go && R.catHref) go.href = R.catHref(g.id); // its own category page
-    const y = $('#bestsellers .s-rail-head').getBoundingClientRect().top + scrollY - ($('#nav') ? $('#nav').offsetHeight : 0) - 20;
-    scrollTo({ top: y, behavior: 'smooth' });
-    setTimeout(() => applyList('goal', true), 450);
-  });
-  document.addEventListener('rehave:tab', setTab);
-  $('button', fchip).addEventListener('click', setTab);
 
   const progOf = (r, bar) => () => {
     if (!r || !bar) return;
@@ -411,19 +385,14 @@
     </div>`;
   /* more flash items (small deal cards) and the Hot deals row (low stock) */
   const SQ = (id) => `assets/img/p/sq/${id}.webp`;
-  const hdPrice = (p) => `<div class="hd-price"><span class="hd-now" ${vNow(p)}>${LE(vx(p).price)}</span><s class="hd-was" ${vOld(p)}>${LE(vx(p).old)}</s></div>`;
-  const hdBtn = (id) => `${optBtn(P[id], 'hd-btn')}${R.optPanel(id)}`;
   const D = '<span class="s-cd-d"><span>0</span></span>';
   const mini = `<div class="hd-cd" aria-label="Ends at midnight">${[0, 1, 2].map((i) => `${i ? '<i>:</i>' : ''}${D}${D}`).join('')}</div>`;
   const d2 = (id, i = 0) => { const p = P[id], cl = p.cap - p.stock; return `<article class="hd-card hd-d2">${corner(p)}
     <div class="bm-media" data-go="${id}" role="link" tabindex="0" aria-label="${p.name}, view details">${blobArt(p, i + 5)}${mini}</div>
     <div class="hd-pad"><h3 class="hd-name"><a href="${R.prodHref(id)}">${p.name}</a></h3>${ings(p)}${hdPrice(p)}<div class="hd-claim"><div><span>${cl} claimed</span><span>${p.stock} left</span></div><span class="hd-bar"><i style="width:${cl / p.cap * 100}%"></i></span></div>${hdBtn(id)}</div></article>`; };
-  const d4 = (id, i = 0) => { const p = P[id]; return `<article class="hd-card hd-d4">${corner(p)}
-    <div class="bm-media" data-go="${id}" role="link" tabindex="0" aria-label="${p.name}, view details">${blobArt(p, i + 1)}</div>
-    <div class="hd-pad"><span class="hd-urg"><i></i>Only ${p.stock} left</span><span class="hd-bar"><i style="width:${Math.max(10, p.stock / p.cap * 100)}%"></i></span><h3 class="hd-name"><a href="${R.prodHref(id)}">${p.name}</a></h3>${ings(p)}${hdPrice(p)}${hdBtn(id)}</div></article>`; };
-  const FLASH = ['cream', 'lotion', 'shampoo'], HOT = ['cream', 'leavein', 'mask', 'lotion', 'dandruff', 'candy-cream'];
+  const FLASH = ['cream', 'lotion', 'shampoo'];
   $('#s-deal-more').innerHTML = FLASH.map(d2).join('');
-  $('#s-hot').innerHTML = HOT.map(d4).join('');
+  $('#s-hot').innerHTML = HOT.map(dealCard).join('');
   /* v83: one bundle section, Pair & save equation card + What's inside list */
   const SETS = ['duo', 'set', 'candy']; // v90: 3 per row on home; all 4 on shop/sets.html
   $('#s-eq').innerHTML = SETS.map((id) => eqCard(P[id])).join('');
@@ -449,7 +418,7 @@
   tick(); setInterval(tick, 1000);
 
   /* ---------- initial render + motion ---------- */
-  updateSavedTab(); syncCTAs(true); moveInd(); applyList('best', false);
+  syncCTAs(true); railProg();
   const rv = (sel, trig, vars = {}) => gsap.from(sel, { y: 50, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', transition: 'none', clearProps: 'transform,opacity,transition', // v109: no CSS transition fighting the tween (cards drifted up after fading in)
     ...vars, scrollTrigger: { trigger: trig, start: 'top 85%', once: true } });
   $$('.s-sh').forEach((h) => rv(h.children, h));

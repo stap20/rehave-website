@@ -173,7 +173,7 @@
 
   /* ---------- cards: built once, re-ordered on every change ---------- */
   const tmp = document.createElement('div');
-  const mk = (id, i) => { tmp.innerHTML = P[id].bundle ? R.cards.eq(P[id]) : R.cards.flip(P[id], i); return tmp.firstElementChild; };
+  const mk = (id, i) => { tmp.innerHTML = R.cards.flip(P[id], i); return tmp.firstElementChild; };
   const CARDS = Object.fromEntries(IDS.map((id, i) => [id, mk(id, i)]));
   const setsEl = $('[data-sets]', root);
   if (setsEl) setsEl.append(...SETS_FOR[CUR].map((id) => mk(id, 0)));

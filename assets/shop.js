@@ -443,9 +443,8 @@
     if (animate && !reduce) gsap.from($$('.pcard', grid), { y: 40, opacity: 0, duration: 0.7, stagger: 0.07, ease: 'back.out(1.4)', clearProps: 'transform' });
   }
   function setTab(k) {
-    if (!tabs) return document.dispatchEvent(new CustomEvent('rehave:tab', { detail: k }));
-    const b = $(`[data-tab="${k}"]`, tabs); if (!b || (b.getAttribute('aria-selected') === 'true' && !goalOn)) return;
-    goalOn && clearGoal();
+    if (!tabs) return;
+    const b = $(`[data-tab="${k}"]`, tabs); if (!b || b.getAttribute('aria-selected') === 'true') return;
     $$('[data-tab]', tabs).forEach((x) => x.setAttribute('aria-selected', String(x === b)));
     moveInd(); renderGrid(true);
   }
@@ -454,7 +453,7 @@
   renderGrid(false); grid && $$('.pcard', grid).forEach((c) => c.classList.add('rv')); moveInd();
   document.fonts && document.fonts.ready.then(moveInd);
 
-  /* ---------- 3b. shop by hair goal (accordion -> filters best sellers) ---------- */
+  /* ---------- 3b. shop by hair goal (accordion -> each goal opens its category page) ---------- */
   const GOALS = [
     { id: 'soft', k: 'For curls & frizz', t: 'Softness & definition', ids: ['cream', 'leavein'], img: PI + 'caf-cream.webp', s: .3, g: 'linear-gradient(160deg,#f4ecfa 0%,#d9c1ec 100%)' },
     { id: 'repair', k: 'For dry, tired ends', t: 'Deep repair', ids: ['mask'], img: PI + 'caf-mask.webp', s: .42, g: 'linear-gradient(160deg,#f8eef4 0%,#e3c2d9 100%)' },
@@ -463,22 +462,11 @@
     { id: 'curly', k: 'For curly & kids\' hair', t: 'Curly care', ids: ['candy-shampoo', 'candy-conditioner', 'candy-cream', 'candy-mask'], img: PI + 'candy-cream.webp', s: .32, g: 'linear-gradient(160deg,#fbeef6 0%,#e6c6e4 100%)' },
     { id: 'ritual', k: 'For the full routine', t: 'Rituals & bundles', ids: ['duo', 'wash', 'set', 'candy'], img: PI + 'set-caffiplus.webp', s: .4, g: 'linear-gradient(160deg,#9a78b8 0%,#5b3f78 100%)', dark: true },
   ];
-  const goalRow = $('#goal-row'), gf = $('#goal-filter');
-  let goalOn = null;
-  function clearGoal() { goalOn = null; if (gf) gf.hidden = true; tabs && tabs.classList.remove('dim'); }
-  function filterGoal(id) {
-    const g = GOALS.find((x) => x.id === id); if (!g) return;
-    if (!grid) return document.dispatchEvent(new CustomEvent('rehave:goal', { detail: g }));
-    goalOn = g; $('b', gf).textContent = g.t; gf.hidden = false; tabs.classList.add('dim');
-    grid.innerHTML = g.ids.map((x) => card(P[x])).join('');
-    $('#bestsellers').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-    reduce || gsap.from($$('.pcard', grid), { y: 40, opacity: 0, duration: 0.7, delay: 0.35, stagger: 0.07, ease: 'back.out(1.4)', clearProps: 'transform' });
-  }
-  gf && $('button', gf).addEventListener('click', () => { clearGoal(); renderGrid(true); });
+  const goalRow = $('#goal-row');
   if (goalRow) {
     goalRow.innerHTML = GOALS.map((g, i) => {
       const ps = g.ids.map((x) => P[x]), from = Math.min(...ps.map((p) => p.price));
-      return `<article class="goal${i ? '' : ' on'}${g.dark ? ' dark' : ''}" style="--g:${g.g};--s:${g.s}" data-goal="${g.id}" tabindex="0" role="button" aria-label="Shop ${g.t}">
+      return `<article class="goal${i ? '' : ' on'}${g.dark ? ' dark' : ''}" style="--g:${g.g};--s:${g.s}" data-goal="${g.id}" tabindex="0" role="link" aria-label="Shop ${g.t}">
         <span class="goal-num" aria-hidden="true">0${i + 1}</span>
         <span class="goal-v" aria-hidden="true">${g.t}</span>
         <img class="goal-img" src="${g.img}" alt="" loading="lazy">
@@ -497,9 +485,9 @@
     goalRow.addEventListener('click', (e) => {
       const el = e.target.closest('.goal'); if (!el) return;
       if (wide.matches && !el.classList.contains('on')) { openGoal(el); return; } // touch tablets: first tap opens
-      filterGoal(el.dataset.goal);
+      location.href = catHref(el.dataset.goal);
     });
-    goalRow.addEventListener('keydown', (e) => { const el = e.target.closest('.goal'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); filterGoal(el.dataset.goal); } });
+    goalRow.addEventListener('keydown', (e) => { const el = e.target.closest('.goal'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); location.href = catHref(el.dataset.goal); } });
   }
 
   /* ---------- 4. bundle builder ---------- */
