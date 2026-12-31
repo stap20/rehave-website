@@ -93,6 +93,19 @@
     if (act) $('button', el).addEventListener('click', () => { el.classList.remove('on'); fn(); });
     clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), act ? 6000 : 1800);
   };
+  // copy buttons answer on the button itself; if the browser blocks copying, the number is selected instead
+  const copyBtn = (t) => `<button type="button" class="st-cp" data-copy="${t}" aria-live="polite">${IC.copy}<span>Copy</span></button>`;
+  async function copyNo(b) {
+    const box = b.parentElement, v = $('[data-cv]', box), old = box.nextElementSibling; let ok = true;
+    if (old && old.matches('.st-cp-no')) old.remove();
+    try { await navigator.clipboard.writeText(b.dataset.copy); } catch (_) {
+      getSelection().selectAllChildren(v); try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+      if (ok) getSelection().removeAllRanges();
+    }
+    if (!ok) return box.insertAdjacentHTML('afterend', `<p class="st-cp-no" role="alert">${matchMedia('(pointer: coarse)').matches ? 'Hold the number to copy' : 'Press Ctrl+C to copy'}</p>`);
+    b.classList.add('ok'); b.innerHTML = `${IC.check}<span>Copied</span>`; clearTimeout(b._t);
+    b._t = setTimeout(() => { b.classList.remove('ok'); b.innerHTML = `${IC.copy}<span>Copy</span>`; }, 2000);
+  }
   const steps = (list, cur) => `<ol class="st-steps">${list.map((s, i) => `<li class="${i < cur ? 'done' : i === cur ? 'cur' : ''}"><i>${i < cur ? IC.check : i + 1}</i><span>${s}</span></li>`).join('')}</ol>`;
   const seen = () => store.get('rehave-seen', []).filter((i) => P[i]).slice(0, 4);
   const seenSec = () => (seen().length >= 2 ? sec('Pick up where you left off', 'Recently <em>viewed</em>', `<div class="pd-seen-row">${seen().map((i) => `<a href="${R.prodHref(i)}" class="st-seen">${thumb(i)}<b>${P[i].name}</b><span>${LE(P[i].price)}</span></a>`).join('')}</div>`) : '');
@@ -112,7 +125,7 @@
     const v = R.VAR[l.v.id];
     return `<div class="st-chg-r" role="group" aria-label="Size"><b>Size</b><div>${v.sizes.map((z, k) => `<button type="button" data-cs="${k}" aria-pressed="${k === chg.s}"><span>${z[0]}</span><small>${LE(z[1])}</small></button>`).join('')}</div></div>
       <div class="st-chg-r" role="group" aria-label="Scent"><b>Scent</b><div>${v.scents.map((t, k) => `<button type="button" data-cc="${k}" aria-pressed="${k === chg.c}"><i style="--sw:${R.SW[t]}"></i><span>${t}</span></button>`).join('')}</div></div>
-      <div class="st-btns eq"><button type="button" class="pd-btn sm" data-cgo>Update</button><button type="button" class="pd-btn ghost sm" data-cx>Cancel</button></div>`;
+      <div class="st-chg-a"><button type="button" class="pd-btn sm" data-cgo>Update</button><button type="button" class="st-cx" data-cx>Cancel</button></div>`;
   };
   function bagLive(err, typed) { // everything on the bag page that changes with the bag
     const B = EMPTY ? [] : bag(), later = EMPTY ? [] : get('later', []), code = promo(), T = sums(B, code), GIFT = 750;
@@ -222,7 +235,7 @@
           <label class="st-opt"><input type="radio" name="pay" value="ip">${IC.phone}<span><b>InstaPay / mobile wallet</b><small>Transfer now, upload a screenshot, we confirm it</small></span><span class="st-logos"><b>InstaPay</b><b>Vodafone Cash</b></span></label>
           <div class="st-panel st-ip" data-for="ip">
             <ol class="st-ipsteps">
-              <li><b>1. Send the money to</b><div class="st-copy"><span><small>InstaPay</small>${CFG.instapay}</span><button type="button" data-copy="${CFG.instapay}">${IC.copy}Copy</button></div><div class="st-copy"><span><small>Wallet (Vodafone Cash, Etisalat, Orange)</small>${CFG.wallet}</span><button type="button" data-copy="${CFG.wallet}">${IC.copy}Copy</button></div></li>
+              <li><b>1. Send the money to</b><div class="st-copy"><span><small>InstaPay</small><span data-cv>${CFG.instapay}</span></span>${copyBtn(CFG.instapay)}</div><div class="st-copy"><span><small>Wallet (Vodafone Cash, Etisalat, Orange)</small><span data-cv>${CFG.wallet}</span></span>${copyBtn(CFG.wallet)}</div></li>
               <li><b>2. What did you transfer?</b><div class="st-opts sm" data-grp="covers">
                 <label class="st-opt on"><input type="radio" name="covers" value="all" checked><span><b>Items + delivery</b><small>Nothing to pay at the door</small></span><em data-amt="all"></em></label>
                 <label class="st-opt"><input type="radio" name="covers" value="items"><span><b>Items only</b><small>I'll pay <span data-amt="ship"></span> delivery to the courier</small></span><em data-amt="items"></em></label></div></li>
@@ -290,7 +303,6 @@
     });
     f.addEventListener('change', calc);
     f.addEventListener('click', (e) => {
-      const c = e.target.closest('[data-copy]'); if (c) { navigator.clipboard && navigator.clipboard.writeText(c.dataset.copy); toast('Copied'); }
       if (e.target.closest('[data-drop]')) file.click();
     });
     if (Q.get('pay') === 'ip') { $('input[value=ip]', f).checked = true; if (DEMO) { proof.hidden = false; drop.hidden = true; } }
@@ -315,7 +327,7 @@
     const first = o.sample ? 'Mariam' : esc((o.name || '').split(/\s+/)[0]), ph = o.sample ? '+20 10 •••• 4821' : o.phone ? `+20 •••• ${esc(o.phone.replace(/\D/g, '').slice(-4))}` : '';
     return `<div class="st-thanks st-card"><span class="st-ok">${IC.check}</span><p class="s-eyebrow">Order confirmed</p><h1>${first ? `Thank you, <em${o.sample ? '' : ' translate="no"'}>${first}!</em>` : 'Thank <em>you!</em>'}</h1>
         <p class="st-lead"><span>${ip ? 'We received your order and your transfer screenshot.' : 'Your order is in. We will call you to confirm before it ships.'}</span> ${ph ? `<span>A text with the details is on its way to</span> <span class="ltr">${ph}</span>` : '<span>A text with the details is on its way.</span>'}</p>
-        <div class="st-no"><span>Order number</span><b>${o.no}</b><button type="button" data-copy="${o.no}">${IC.copy}Copy</button></div>
+        <div class="st-no"><span>Order number</span><b data-cv>${o.no}</b>${copyBtn(o.no)}</div>
         ${steps(flow, 1)}
         ${ip ? `<div class="st-check">${IC.clock}<div><b>We're checking your InstaPay transfer</b><p><strong>${LE(sent)}</strong> <span>${o.covers === 'items' ? 'for your items' : 'for items + delivery'}</span></p><p>Usually confirmed within 2 hours. We will text you once it is approved.</p></div><span class="st-rcpt sm"><i>${IC.check}</i><b>InstaPay</b><strong>${LE(sent)}</strong></span></div>` : ''}
         <div class="st-btns eq">${btn('Track your order', 'account/track.html' + DQ)}<a class="pd-btn ghost" href="#">${IC.wa}Message us on WhatsApp</a>${btn('Continue shopping', 'shop.html', 'ghost')}</div></div>
@@ -333,6 +345,32 @@
   const mine = () => { const l = store.get('rehave-orders', null), o = store.get('rehave-last-order', null); return l || (o ? [o] : []); }; // orders placed on this device, newest first
   const orderNo = (t) => { const d = String(t).replace(/[٠-٩]/g, (c) => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g, ''); return d ? 'RH-' + d : ''; };
   const findOrder = (no) => mine().find((o) => o.no === no) || PAST.find((o) => o.no === no) || null;
+  /* problem requests: kept in this browser only, each one belongs to an order */
+  const reqs = () => store.get('rehave-reqs', []); // newest first
+  const SREQ = { id: 'HR-48213', no: 'RH-10188', t: 'Something is damaged', items: [0], st: 1, sample: 1 };
+  let shown = null; // the sample request, only when it was asked for
+  const reqsOf = (o) => [...reqs(), ...(shown ? [shown] : [])].filter((q) => q.no === o.no);
+  // finds an order by its own number (RH) or by the number of a request on it (HR)
+  function lookup(t) {
+    const no = orderNo(t); if (!no) return { no: '' };
+    const id = 'HR-' + no.slice(3), hr = /^\s*hr/i.test(t), q = reqs().find((x) => x.id === id) || (id === SREQ.id ? SREQ : null), o = hr ? null : findOrder(no);
+    if (o || !q) return { no: hr ? id : no, o };
+    if (q.sample) shown = shown || q; return { no: id, o: findOrder(q.no), q };
+  }
+  function reqCard(q, o) {
+    const at = q.at || o.at + 52 * 36e5, st = q.st || 0, when = (t) => `${day(t)} · ${clock(t)}`;
+    const T = [['Received', when(at)], ['In review', 'We usually reply within 2 hours, Sat to Thu, 10 am to 8 pm'], ['Solved', st === 2 ? when(at + 5 * 36e5) : 'We will call or text you with the answer']];
+    return `<section class="st-req" data-req="${q.id}"><div class="st-req-h"><div><p class="s-eyebrow">Your request</p><h3 tabindex="-1">${q.t}</h3><small class="ltr">${q.id}</small></div><span class="st-badge ${st === 2 ? 'ok' : 'ship'}">${st === 2 ? IC.check : IC.clock}${T[st][0]}</span></div>
+      <ol class="st-tl">${T.map(([t, d], i) => `<li class="${i <= st ? 'done' : ''}${i === st && st < 2 ? ' cur" aria-current="step' : ''}"><i>${i <= st ? IC.check : ''}</i><div><b>${t}</b><small>${d}</small></div></li>`).join('')}</ol>
+      ${(q.items || []).length ? `<ul class="st-req-i">${q.items.map((i) => o.lines[i]).filter(Boolean).map((l) => `<li>${lthumb(l)}<span><b>${lname(l)}</b><small>${lsub(l)}</small></span></li>`).join('')}</ul>` : ''}
+      ${q.addr ? `<p class="st-req-n"><b>New address</b><span translate="no">${esc(q.addr)}</span></p>` : ''}${q.note ? `<p class="st-req-n"><b>Your note</b><span translate="no">${esc(q.note)}</span></p>` : ''}
+      <a class="pd-btn ghost sm" href="#">${IC.wa}WhatsApp us</a></section>`;
+  }
+  function goReq(id) {
+    const c = $(`[data-req="${id}"]`, root); if (!c) return; const li = c.closest('.st-ord'), t = li && $('[data-toggle]', li);
+    if (li && !li.classList.contains('open')) t.click();
+    $('h3', c).focus({ preventScroll: true }); c.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
   const stOf = (o) => o.st || 'Placed';
   const badge = (s) => `<span class="st-badge ${s === 'Delivered' ? 'ok' : 'ship'}">${s === 'Shipped' ? IC.truck : IC.check}${s}</span>`;
   // an order number is easy to guess, so anyone who is not the buyer sees only a short, masked version of the address
@@ -348,22 +386,22 @@
   }
   function trackRes(o) {
     const T = sums(o.lines, o.code), s = stOf(o), done = s === 'Delivered', tl = timeline(o), cur = tl.filter((x) => x[2]).length - 1, own = ownOrder(o);
-    return `<div class="st-2col st-tr"><div class="st-card st-blk"><div class="st-trh"><div><p class="s-eyebrow">Order ${o.no}</p><h2 tabindex="-1">${done ? 'Delivered, <em>enjoy!</em>' : s === 'Shipped' ? 'On its <em>way</em>' : 'We have your <em>order</em>'}</h2><p class="st-hint">${done ? `<span>Arrived</span> <b>${day(o.at + 49 * 36e5)}</b>` : `${o.express ? 'Express delivery' : 'Standard delivery'} · arriving <b>${etaOf(o)}</b>`}</p></div>${badge(s)}</div>
+    return `<div class="st-2col st-tr"><div class="st-trl"><div class="st-card st-blk"><div class="st-trh"><div><p class="s-eyebrow">Order ${o.no}</p><h2 tabindex="-1">${done ? 'Delivered, <em>enjoy!</em>' : s === 'Shipped' ? 'On its <em>way</em>' : 'We have your <em>order</em>'}</h2><p class="st-hint">${done ? `<span>Arrived</span> <b>${day(o.at + 49 * 36e5)}</b>` : `${o.express ? 'Express delivery' : 'Standard delivery'} · arriving <b>${etaOf(o)}</b>`}</p></div>${badge(s)}</div>
           <div class="st-bar"><span style="width:${done ? 100 : s === 'Shipped' ? 62 : 12}%"></span></div>
           <ol class="st-tl">${tl.map(([t, d, on], i) => `<li class="${on ? 'done' : ''}${i === cur && !done ? ' cur" aria-current="step' : ''}"><i>${on ? IC.check : ''}</i><div><b>${t}</b><small>${d}</small></div></li>`).join('')}</ol>
-          ${s === 'Shipped' ? `<div class="st-courier">${IC.box}<div><b>Bosta · tracking BST-8841 2207</b><small>Your courier will call from an unknown number, please answer</small></div></div>` : ''}</div>
+          ${s === 'Shipped' ? `<div class="st-courier">${IC.box}<div><b>Bosta · tracking BST-8841 2207</b><small>Your courier will call from an unknown number, please answer</small></div></div>` : ''}</div>${reqsOf(o).map((q) => `<div class="st-card st-blk">${reqCard(q, o)}</div>`).join('')}</div>
         <aside class="st-card st-blk"><h3>${IC.box}In this order</h3>${mini(o.lines)}${row('Total', LE(T.net + o.ship), 'tot')}<p class="st-addr st-sm">${own ? addrOf(o) : maskAddr}</p>
           ${own ? '' : `<p class="st-priv">${IC.lock}<span>We hide the full address to protect your privacy. <a href="account/index.html?guest=1">Sign in</a> to see it.</span></p>`}
           <button type="button" class="pd-btn ghost w-full" data-prob="${o.no}">Problem with this order?</button></aside></div>`;
   }
-  const trackForm = (no, small) => `<form class="st-trf${small ? ' sm' : ''}" data-track novalidate><label class="st-f"><span>${small ? 'Track another order' : 'Order number'}</span><span class="st-trf-r"><input class="st-in" data-no placeholder="e.g. RH-10234" value="${esc(no)}" autocomplete="off" autocapitalize="characters"><button class="pd-btn">Track</button></span></label></form>`;
+  const trackForm = (no, small) => `<form class="st-trf${small ? ' sm' : ''}" data-track novalidate><label class="st-f"><span>${small ? 'Track another order or request' : 'Order number'}</span><span class="st-trf-r"><input class="st-in" data-no placeholder="e.g. RH-10234" value="${esc(no)}" autocomplete="off" autocapitalize="characters"><button class="pd-btn">Track</button></span></label>${small ? '' : '<p class="st-hint">Following a problem? Type your request number, it starts with HR.</p>'}</form>`;
   // o = the order to show, null = not found, undefined = nothing searched yet
   function trackView(o, no = '') {
     if (o) return `${head('Where is my order?', 'Track your <em>order</em>', '', trackForm('', 1))}${trackRes(o)}`;
     const stages = [[IC.check, 'Placed', 'We call you to confirm'], [IC.box, 'Prepared', 'Packed with care, by hand'], [IC.truck, 'Shipped', 'We text you the courier details'], [IC.heart, 'Delivered', 'The courier calls before arriving']];
     return `<div class="st-t0"><div class="st-t0-l">${head('Where is my order?', 'Track your <em>order</em>', 'Type your order number to see where your order is. No account needed.')}
           <div class="st-card st-blk">${trackForm(no)}
-            ${o === null ? `<div class="st-nf" role="alert">${IC.search}<div><b>We couldn't find this order</b><p>Check the number in your text message and try again. New orders can take a few minutes to show.</p></div></div>` : ''}
+            ${o === null ? `<div class="st-nf" role="alert">${IC.search}<div>${/^HR/.test(no) ? `<b>We couldn't find this request</b><p>Check the number and try again. You can also type your order number to see its requests.</p>` : `<b>We couldn't find this order</b><p>Check the number in your text message and try again. New orders can take a few minutes to show.</p>`}</div></div>` : ''}
             <div class="st-where"><b>Where do I find my order number?</b><p>It is in the text message we sent after you ordered, and on the order confirmed page. It starts with RH.</p></div></div></div>
         <div class="st-t0-r" aria-hidden="true"><div class="st-sms"><div class="st-sms-h"><img src="assets/img/z/rehave-logo.webp" alt=""><small>Text message</small></div>
           <div class="st-sms-b"><p>Thank you for your order! We will call you to confirm it.</p><p>Your order number is</p><mark>RH-10234</mark></div><span class="st-sms-tip">${IC.up}<b>This is your order number</b></span></div></div></div>
@@ -371,17 +409,18 @@
       <div class="st-card st-stuck">${IC.wa}<div><h3>Can't find <em>your number?</em></h3><p>Message us with your name and we will look it up for you.</p></div><div class="st-btns"><a class="pd-btn" href="#">WhatsApp us</a>${btn('Read the FAQ', 'help/faq.html', 'ghost')}</div></div>`;
   }
   function track() {
-    const asked = orderNo(Q.get('no') || ''), o = EMPTY ? null : DEMO ? SORDER : asked ? findOrder(asked) : Q.get('new') === '1' ? undefined : mine()[0];
+    const rq = +Q.get('req'); if (rq) shown = { ...SREQ, st: rq === 2 ? 2 : 1 };
+    const { no: asked, o: hit } = lookup(rq ? SREQ.id : Q.get('no') || ''), o = EMPTY ? null : DEMO ? SORDER : asked ? hit || null : Q.get('new') === '1' ? undefined : mine()[0];
     return `${crumb('Track order')}<div data-trres>${trackView(o, EMPTY ? 'RH-99999' : asked)}</div>
-      ${demo([['My order', '?'], ['First visit', '?new=1'], ['Order found', '?demo=1'], ['Not found', '?empty=1']])}`;
+      ${demo([['My order', '?'], ['First visit', '?new=1'], ['Order found', '?demo=1'], ['Not found', '?empty=1'], ['Request in review', '?req=1'], ['Request solved', '?req=2']])}`;
   }
   function wireTrack() {
-    const box = $('[data-trres]', root);
+    const box = $('[data-trres]', root), h = lookup(Q.get('no') || ''); if (h.q) requestAnimationFrame(() => goReq(h.q.id));
     box.addEventListener('submit', (e) => {
-      e.preventDefault(); const i = $('[data-no]', e.target), no = orderNo(i.value), l = i.closest('.st-f'), was = $('.st-err', l);
+      e.preventDefault(); const i = $('[data-no]', e.target), { no, o, q } = lookup(i.value), l = i.closest('.st-f'), was = $('.st-err', l);
       if (was) was.remove(); l.classList.toggle('err', !no);
-      if (!no) { l.insertAdjacentHTML('beforeend', '<em class="st-err" role="alert">Enter your order number</em>'); return i.focus(); }
-      const o = findOrder(no); box.innerHTML = trackView(o, no);
+      if (!no) { l.insertAdjacentHTML('beforeend', '<em class="st-err" role="alert">Enter your order or request number</em>'); return i.focus(); }
+      box.innerHTML = trackView(o || null, no); if (o) history.replaceState(null, '', `${location.pathname}?no=${no}`); if (q) return goReq(q.id);
       const f = $(o ? '.st-trh h2' : '[data-no]', box); f.focus({ preventScroll: true }); if (o) f.scrollIntoView({ block: 'center', behavior: 'smooth' });
     });
   }
@@ -440,9 +479,15 @@
       e.preventDefault(); if (err('kind', !kind())) return $('input[name=kind]', f).focus();
       if (err('item', /^(missing|damaged|wrong)$/.test(kind()) && !$('input[name=item]:checked', f))) return $('input[name=item]', f).focus();
       if (!valid(f)) return;
+      let n = Date.now() % 1e5; const id = () => 'HR-' + String(n).padStart(5, '0'); while (reqs().some((x) => x.id === id())) n = (n + 1) % 1e5;
+      const its = /^(missing|damaged|wrong)$/.test(kind()), q = { id: id(), no: o.no, t: KIND.find((x) => x[0] === kind())[1], items: its ? $$('input[name=item]:checked', f).map((i) => +i.value) : [], addr: kind() === 'address' ? $('[data-on=address] input', f).value.trim() : '', note: note.value.trim(), at: Date.now(), st: 0 };
+      store.set('rehave-reqs', [q, ...reqs()].slice(0, 30));
+      const li = $(`[data-ord="${o.no}"]`, root), tr = $('[data-trres]', root); // show it on the page behind the pop-up
+      if (tr) tr.innerHTML = trackView(o); if (li) { const op = li.classList.contains('open'); li.outerHTML = ord(o, op ? 0 : 1); }
+      d.addEventListener('close', () => { if (d.returnValue === 'go') { if (tr) history.replaceState(null, '', `${location.pathname}?no=${q.id}`); goReq(q.id); } else { const b = $(`[data-prob="${o.no}"]`, root); if (b) b.focus({ preventScroll: true }); } });
       const b = $('.st-dlg-in', d); f.remove();
-      b.insertAdjacentHTML('beforeend', `<div class="st-got" role="status"><span class="st-ok">${IC.check}</span><h3 tabindex="-1">We got <em>it</em></h3><p>We usually reply within 2 hours, Sat to Thu, 10 am to 8 pm. We will call or text the mobile number on the order.</p><p class="st-no"><span>Request number</span><b>HR-${String(Date.now()).slice(-5)}</b></p><div class="st-btns eq"><button type="button" class="pd-btn" data-dx>Back to my order</button><a class="pd-btn ghost" href="#">${IC.wa}WhatsApp us</a></div></div>`);
-      $('.st-got h3', d).focus();
+      b.insertAdjacentHTML('beforeend', `<div class="st-got" role="status"><span class="st-ok">${IC.check}</span><h3 tabindex="-1">We got <em>it</em></h3><p>We usually reply within 2 hours, Sat to Thu, 10 am to 8 pm. We will call or text the mobile number on the order.</p><div class="st-no"><span>Request number</span><b data-cv>${q.id}</b>${copyBtn(q.id)}</div><div class="st-btns eq"><button type="button" class="pd-btn" data-go>Follow my request</button><a class="pd-btn ghost" href="#">${IC.wa}WhatsApp us</a></div></div>`);
+      $('[data-go]', d).addEventListener('click', () => d.close('go')); $('.st-got h3', d).focus();
     });
   }
 
@@ -473,6 +518,10 @@
           <div class="st-f"><span>My hair type <i>(helps us recommend)</i></span><div class="st-chips" data-one>${['Straight', 'Wavy', 'Curly', 'Coily'].map((h) => `<button type="button" data-v="${h}" aria-pressed="${h === m.hair}" class="${h === m.hair ? 'on' : ''}">${h}</button>`).join('')}</div></div>
           <div class="st-f"><span>My concerns</span><div class="st-chips" data-con>${['Frizz', 'Dryness', 'Hair fall', 'Dandruff', 'Damage'].map((h) => `<button type="button" data-v="${h}" aria-pressed="${m.con.includes(h)}" class="${m.con.includes(h) ? 'on' : ''}">${h}</button>`).join('')}</div></div>
           ${chk('Send me offers and routine tips by SMS', m.sms)}<div class="st-btns"><button class="pd-btn">Save changes</button><button type="button" class="pd-btn ghost" data-pass>Change password</button></div>`; };
+  const ord = (o, i) => { const T = sums(o.lines, o.code), s = stOf(o), tot = LE(T.net + o.ship); return `<li class="st-card st-ord${i === 0 ? ' open' : ''}" data-ord="${o.no}"><div class="st-ord-h"><div class="st-stack">${o.lines.slice(0, 3).map((l) => lthumb(l)).join('')}</div><div><b>${o.no}</b><small>${dateOf(o.at)} · ${T.n} item${T.n > 1 ? 's' : ''}</small>${reqsOf(o).some((q) => (q.st || 0) < 2) ? `<span class="st-rqo">${IC.clock}Request open</span>` : ''}</div>${badge(s)}<b class="st-ord-t">${tot}</b>
+        <div class="st-ord-a"><button type="button" class="pd-btn ghost sm" data-toggle aria-expanded="${i === 0}">${i === 0 ? 'Hide details' : 'Details'}</button>${s === 'Delivered' ? `<button type="button" class="pd-btn sm" data-reorder="${o.no}">Reorder</button>` : btn('Track', 'account/track.html?no=' + o.no, 'sm')}</div></div>
+        <div class="st-ord-d">${mini(o.lines)}<div class="st-g2"><p class="st-addr st-sm">${addrOf(o)}</p><div>${row('Payment', o.pay === 'ip' ? 'InstaPay' : 'Cash on delivery')}${T.disc ? row(`Promo (${o.code})`, '−' + LE(T.disc), 'disc') : ''}${row('Delivery', o.ship ? LE(o.ship) : 'Free')}${row('Total', tot, 'tot')}</div></div>
+          ${reqsOf(o).map((q) => reqCard(q, o)).join('')}<div class="st-btns st-ord-f">${s === 'Delivered' ? '' : `<button type="button" class="pd-btn ghost sm" data-reorder="${o.no}">Reorder</button>`}<button type="button" class="pd-btn ghost sm" data-prob="${o.no}">Problem with this order?</button></div></div></li>`; };
   function account() {
     store.set('rehave-in', Q.get('guest') === '1' ? 0 : 1); // the header's account menu follows this preview
     if (Q.get('guest') === '1') return `${crumb('Account')}<div class="st-auth"><div class="st-auth-art"><img src="${pic('set')}" alt=""><h2>Your hair, <em>remembered</em></h2><ul><li>${IC.check}Track every order</li><li>${IC.check}Reorder your routine in one tap</li><li>${IC.check}Saved addresses, faster checkout</li><li>${IC.check}Birthday treat and early access to deals</li></ul></div>
@@ -481,10 +530,6 @@
         <div data-pane="up" hidden><div class="st-g2">${field('First name', inp('Mariam'))}${field('Last name', inp('Ahmed'))}</div>${field('Mobile number', inp('010 1234 5678', '', 'tel'))}${field('Email', inp('you@example.com', '', 'email'), 1)}${field('Password', inp('At least 8 characters', '', 'password'))}${chk('Send me offers and routine tips', true)}${btn('Create account', 'account/index.html', 'w-full mt-4')}</div>
         <p class="st-hint st-c">No account? You can still <a href="checkout.html">check out as a guest</a>.</p></div></div>
       ${demo([['Signed in', '?'], ['Sign in / sign up', '?guest=1']])}`;
-    const ord = (o, i) => { const T = sums(o.lines, o.code), s = stOf(o), tot = LE(T.net + o.ship); return `<li class="st-card st-ord${i === 0 ? ' open' : ''}"><div class="st-ord-h"><div class="st-stack">${o.lines.slice(0, 3).map((l) => lthumb(l)).join('')}</div><div><b>${o.no}</b><small>${dateOf(o.at)} · ${T.n} item${T.n > 1 ? 's' : ''}</small></div>${badge(s)}<b class="st-ord-t">${tot}</b>
-        <div class="st-ord-a"><button type="button" class="pd-btn ghost sm" data-toggle aria-expanded="${i === 0}">${i === 0 ? 'Hide details' : 'Details'}</button>${s === 'Delivered' ? `<button type="button" class="pd-btn sm" data-reorder="${o.no}">Reorder</button>` : btn('Track', 'account/track.html?no=' + o.no, 'sm')}</div></div>
-        <div class="st-ord-d">${mini(o.lines)}<div class="st-g2"><p class="st-addr st-sm">${addrOf(o)}</p><div>${row('Payment', o.pay === 'ip' ? 'InstaPay' : 'Cash on delivery')}${T.disc ? row(`Promo (${o.code})`, '−' + LE(T.disc), 'disc') : ''}${row('Delivery', o.ship ? LE(o.ship) : 'Free')}${row('Total', tot, 'tot')}</div></div>
-          <div class="st-btns st-ord-f">${s === 'Delivered' ? '' : `<button type="button" class="pd-btn ghost sm" data-reorder="${o.no}">Reorder</button>`}<button type="button" class="pd-btn ghost sm" data-prob="${o.no}">Problem with this order?</button></div></div></li>`; };
     const all = [...mine(), ...PAST], sum = all.reduce((t, o) => t + sums(o.lines, o.code).net + o.ship, 0);
     return `${crumb('My account')}${accountShell('orders', `
         <div data-pane="orders">${head('Welcome back', 'My <em>orders</em>', `${all.length} orders · ${LE(sum)} with Rehave`)}<ul class="st-ords">${all.map(ord).join('')}</ul></div>
@@ -647,7 +692,7 @@
       const tg = e.target.closest('[data-toggle]'); if (tg) { const on = tg.closest('.st-ord').classList.toggle('open'); tg.setAttribute('aria-expanded', String(on)); tg.textContent = on ? 'Hide details' : 'Details'; }
       const pr = e.target.closest('[data-prob]'); if (pr) problem(pr.dataset.prob);
       const re = e.target.closest('[data-reorder]'); if (re) addLines(findOrder(re.dataset.reorder).lines.map((l) => ({ ...(l.v ? R.lineOf(l.v.id, l.v.s, l.v.c) : l), q: l.q })));
-      const cp = e.target.closest('[data-copy]'); if (cp && PAGE !== 'checkout') { navigator.clipboard && navigator.clipboard.writeText(cp.dataset.copy); toast('Copied'); }
+      const cp = e.target.closest('[data-copy]'); if (cp) copyNo(cp);
     });
   }
   const WA = `<a class="st-wa" href="#" aria-label="Chat with us on WhatsApp">${IC.wa}<span>Chat with us</span></a>`;

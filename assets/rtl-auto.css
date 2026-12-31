@@ -768,8 +768,10 @@
   [dir="rtl"] .st-no { padding-left: 0; padding-right: 14px; }
 }
 [dir="rtl"] .st-var button { padding-left: 14px; padding-right: 14px; }
-[dir="rtl"] .st-chg { padding-left: 18px; padding-right: 18px; }
-[dir="rtl"] .st-chg-r button { padding-left: 16px; padding-right: 16px; }
+[dir="rtl"] .st-chg { padding-left: 12px; padding-right: 12px; }
+[dir="rtl"] .st-chg-r button { padding-left: 10px; padding-right: 10px; }
+[dir="rtl"] .st-chg-a .pd-btn { padding-left: 18px; padding-right: 18px; }
+[dir="rtl"] .st-cx { padding-left: 12px; padding-right: 12px; }
 [dir="rtl"] .st-dlg { margin-left: auto; margin-right: auto; padding-left: 0; padding-right: 0; }
 [dir="rtl"] .st-dlg-in { padding-left: 28px; padding-right: 28px; }
 [dir="rtl"] .st-dlg-h { margin-left: -28px; margin-right: -28px; padding-left: 28px; padding-right: 28px; }
@@ -809,8 +811,21 @@
   [dir="rtl"] .st-dlg-in { padding-left: 18px; padding-right: 18px; }
   [dir="rtl"] .st-dlg-h { margin-left: -18px; margin-right: -18px; padding-left: 18px; padding-right: 18px; }
   [dir="rtl"] .st-dlg .st-chg { padding-left: 0; padding-right: 0; }
+  [dir="rtl"] .st-chg-r button { padding-left: 12px; padding-right: 12px; }
+  [dir="rtl"] .st-chg-a { padding-left: 0; padding-right: 0; }
   [dir="rtl"] .st-t0-r { padding-left: 16px; padding-right: 16px; }
   [dir="rtl"] .st-t0-s li { padding-left: 16px; padding-right: 16px; }
+}
+[dir="rtl"] .st-cp-no { margin-left: 0; margin-right: 0; }
+[dir="rtl"] .st-copy + .st-cp-no { margin-left: 0; margin-right: 0; }
+[dir="rtl"] .st-req-h h3 { margin-left: 0; margin-right: 0; }
+[dir="rtl"] .st-req-i { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+[dir="rtl"] .st-req-n { margin-left: 0; margin-right: 0; }
+[dir="rtl"] .st-ord-d .st-req { padding-left: 18px; padding-right: 18px; }
+[dir="rtl"] .st-rqo { padding-left: 9px; padding-right: 9px; }
+[dir="rtl"] .st-trf > .st-hint { margin-left: 0; margin-right: 0; }
+@media (max-width: 809px) {
+  [dir="rtl"] .st-got .st-no { padding-left: 8px; padding-right: 14px; }
 }
 
 /* ---- consult.css ---- */
