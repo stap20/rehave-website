@@ -13,7 +13,7 @@ PAGES = [  # (file, page, title, meta description)
     ('cart.html', 'cart', 'Your bag', 'Review your Rehave bag: change sizes and scents, add a promo code and check out.'),
     ('checkout.html', 'checkout', 'Secure checkout', 'Checkout: delivery anywhere in Egypt, cash on delivery or InstaPay.'),
     ('order.html', 'order', 'Order confirmed', 'Thank you for your Rehave order.'),
-    ('account/track.html', 'track', 'Track your order', 'Track your Rehave order with your order number and phone.'),
+    ('account/track.html', 'track', 'Track your order', 'Track your Rehave order with your order number.'),
     ('account/index.html', 'account', 'My account', 'Your Rehave account: orders, addresses and profile.'),
     ('account/wishlist.html', 'wishlist', 'Wishlist', 'The Rehave products you saved for later.'),
     ('help/contact.html', 'contact', 'Contact us', 'Questions about an order or your hair? Message Rehave.'),

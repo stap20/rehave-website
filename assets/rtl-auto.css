@@ -647,7 +647,6 @@
 [dir="rtl"] .st-lines { margin-left: 0; margin-right: 0; padding-left: 26px; padding-right: 26px; }
 [dir="rtl"] .st-line { padding-left: 0; padding-right: 0; }
 [dir="rtl"] .st-price { text-align: left; }
-[dir="rtl"] .st-var { padding-left: 12px; padding-right: 12px; }
 [dir="rtl"] .st-inc { margin-left: 0; margin-right: 0; }
 [dir="rtl"] .st-note { padding-left: 22px; padding-right: 22px; }
 [dir="rtl"] .st-empty { padding-left: 20px; padding-right: 20px; text-align: center; }
@@ -678,7 +677,6 @@
 [dir="rtl"] .st-check { margin-left: 0; margin-right: 0; padding-left: 18px; padding-right: 18px; text-align: right; }
 [dir="rtl"] .st-check p { margin-left: 0; margin-right: 0; }
 [dir="rtl"] .st-addr { margin-left: 0; margin-right: 0; }
-[dir="rtl"] .st-trackf { padding-left: 24px; padding-right: 24px; }
 [dir="rtl"] .st-trh h2 { margin-left: 0; margin-right: 0; }
 [dir="rtl"] .st-badge { padding-left: 12px; padding-right: 12px; }
 [dir="rtl"] .st-bar { margin-left: 0; margin-right: 0; }
@@ -761,18 +759,58 @@
   [dir="rtl"] .st-demo { left: auto; right: 10px; }
   [dir="rtl"] .st-wa { left: 12px; right: auto; }
 }
-[dir="rtl"] .st-var { padding-left: 0; padding-right: 0; }
-[dir="rtl"] .st-var small { padding-left: 0; padding-right: 12px; }
-[dir="rtl"] .st-var select { padding-left: 32px; padding-right: 0; }
-[dir="rtl"] .st-var svg { left: 11px; right: auto; }
 [dir="rtl"] .st-later h2 { margin-left: 0; margin-right: 0; }
 [dir="rtl"] .st-line.sm { padding-left: 0; padding-right: 0; }
 [dir="rtl"] .st-toast.act { padding-left: 6px; padding-right: 20px; }
 [dir="rtl"] .st-toast button { padding-left: 16px; padding-right: 16px; }
 [dir="rtl"] .st-check p { margin-left: 0; margin-right: 0; }
-[dir="rtl"] .st-trhint { text-align: center; }
 @media (max-width: 809px) {
   [dir="rtl"] .st-no { padding-left: 0; padding-right: 14px; }
+}
+[dir="rtl"] .st-var button { padding-left: 14px; padding-right: 14px; }
+[dir="rtl"] .st-chg { padding-left: 18px; padding-right: 18px; }
+[dir="rtl"] .st-chg-r button { padding-left: 16px; padding-right: 16px; }
+[dir="rtl"] .st-dlg { margin-left: auto; margin-right: auto; padding-left: 0; padding-right: 0; }
+[dir="rtl"] .st-dlg-in { padding-left: 28px; padding-right: 28px; }
+[dir="rtl"] .st-dlg-h { margin-left: -28px; margin-right: -28px; padding-left: 28px; padding-right: 28px; }
+[dir="rtl"] .st-dlg-h h2 { margin-left: 0; margin-right: 0; }
+[dir="rtl"] .st-dlg-x { padding-left: 16px; padding-right: 16px; }
+[dir="rtl"] .st-dlg .st-hint { margin-left: 0; margin-right: 0; }
+[dir="rtl"] .st-kinds { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+[dir="rtl"] .st-kinds legend, [dir="rtl"] .st-dl { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+[dir="rtl"] .st-kinds label { padding-left: 14px; padding-right: 14px; }
+[dir="rtl"] .st-dlg .st-err[data-e] { margin-left: 0; margin-right: 0; }
+[dir="rtl"] .st-dlg [data-on] .st-f { margin-left: 0; margin-right: 0; }
+[dir="rtl"] .st-pits .st-chk { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+[dir="rtl"] .st-got { padding-left: 0; padding-right: 0; text-align: center; }
+[dir="rtl"] .st-got h3 { margin-left: 0; margin-right: 0; }
+[dir="rtl"] .st-got > p:not(.st-no) { margin-left: 0; margin-right: 0; }
+[dir="rtl"] .st-got .st-no { padding-left: 20px; padding-right: 20px; }
+[dir="rtl"] .st-trf .st-f { margin-left: 0; margin-right: 0; }
+[dir="rtl"] .st-where p { margin-left: 0; margin-right: 0; }
+[dir="rtl"] .st-nf { padding-left: 16px; padding-right: 16px; }
+[dir="rtl"] .st-nf p { margin-left: 0; margin-right: 0; }
+[dir="rtl"] .st-t0-r { padding-left: 30px; padding-right: 30px; }
+[dir="rtl"] .st-sms { padding-left: 20px; padding-right: 20px; }
+[dir="rtl"] .st-sms-b { padding-left: 18px; padding-right: 18px; }
+[dir="rtl"] .st-sms-b p { margin-left: 0; margin-right: 0; }
+[dir="rtl"] .st-sms mark { padding-left: 12px; padding-right: 12px; }
+[dir="rtl"] .st-sms-tip { margin-left: 0; margin-right: 18px; }
+[dir="rtl"] .st-t0-s { margin-left: 0; margin-right: 0; }
+[dir="rtl"] .st-t0-s h2 { margin-left: 0; margin-right: 0; }
+[dir="rtl"] .st-t0-s ol { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+[dir="rtl"] .st-t0-s li { padding-left: 20px; padding-right: 20px; }
+[dir="rtl"] .st-t0-s svg { padding-left: 10px; padding-right: 10px; }
+[dir="rtl"] .st-priv { margin-left: 0; margin-right: 0; padding-left: 14px; padding-right: 14px; }
+[dir="rtl"] .st-adr-a .pd-more, [dir="rtl"] .st-adr-h .pd-more { padding-left: 0; padding-right: 0; }
+[dir="rtl"] .st-guest { margin-left: 0; margin-right: 0; padding-left: 18px; padding-right: 18px; }
+@media (max-width: 809px) {
+  [dir="rtl"] .st-dlg { margin-left: 0; margin-right: 0; }
+  [dir="rtl"] .st-dlg-in { padding-left: 18px; padding-right: 18px; }
+  [dir="rtl"] .st-dlg-h { margin-left: -18px; margin-right: -18px; padding-left: 18px; padding-right: 18px; }
+  [dir="rtl"] .st-dlg .st-chg { padding-left: 0; padding-right: 0; }
+  [dir="rtl"] .st-t0-r { padding-left: 16px; padding-right: 16px; }
+  [dir="rtl"] .st-t0-s li { padding-left: 16px; padding-right: 16px; }
 }
 
 /* ---- consult.css ---- */

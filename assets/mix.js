@@ -152,10 +152,11 @@
     gsap.fromTo(btn, { scale: 0.6 }, { scale: 1, duration: 0.8, ease: 'elastic.out(1,0.35)', clearProps: 'transform' });
   }
   function toggleWish(id, btn) {
-    const on = !wish.has(id); on ? wish.add(id) : wish.delete(id);
+    const was = [...wish], on = !wish.has(id); on ? wish.add(id) : wish.delete(id);
     store.set('rehave-wish', [...wish]);
     $$(`[data-wish="${id}"]`).forEach((b) => b.setAttribute('aria-pressed', String(on)));
     if (on) burst(btn);
+    document.dispatchEvent(new CustomEvent('rehave:wish', { detail: { id, on, was } })); // the wishlist page redraws
   }
 
   /* ---------- card markup ---------- */

@@ -14,6 +14,7 @@
 .pd-btn svg { width: 20px; height: 20px; }
 .pd-btn.ok { background: var(--ok); }
 .pd-btn.ghost { background: #fff; border: 1.5px solid var(--line); color: var(--ink) !important; box-shadow: none; height: 44px; font-size: 14.5px; }
+.pd-btn.ghost { transition: transform .2s, background-color .25s, border-color .25s; } .pd-btn.ghost:hover { background-color: var(--soft); border-color: #cdb8e2; filter: none; } /* no brightness here: it fought the background and flashed */
 .pd-btn.sm { height: 40px; padding: 0 16px; font-size: 14px; box-shadow: none; }
 .pd-btn:disabled { opacity: .5; cursor: default; transform: none; }
 
