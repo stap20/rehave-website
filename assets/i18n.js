@@ -46,7 +46,7 @@
     if (nv !== v) n.nodeValue = nv;
   }
   function doEl(el) {
-    if (el.closest && el.closest(SKIP)) return;
+    if (el.tagName !== 'TEXTAREA' && el.closest && el.closest(SKIP)) return; // a textarea keeps its typed text, but its placeholder is translated
     ATTRS.forEach((a) => { const v = el.getAttribute(a); if (v && /[A-Za-z\d]/.test(v)) { const nv = Object.prototype.hasOwnProperty.call(ATTR, v.trim()) ? ATTR[v.trim()] : tr(v); if (nv !== v) el.setAttribute(a, nv); } });
     if (el.tagName === 'A') { const h = el.getAttribute('href'), nh = url(h); if (nh !== h && !el.hasAttribute('data-lang-sw')) el.setAttribute('href', nh); }
   }

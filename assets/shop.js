@@ -236,7 +236,8 @@
   const catHref = (id) => { const c = CATS.find((x) => x.id === id); return url(c ? `shop/${c.slug}.html` : 'shop.html'); };
   // language switch (header): same page in the other language, keeping ?p= and #hash; the choice is remembered
   document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('[data-lang-sw]'); if (!a) return; e.preventDefault(); store.set('rehave-lang', a.getAttribute('hreflang')); location.href = a.href.split(/[?#]/)[0] + location.search + location.hash; });
-  window.Rehave = { P, VAR, CATS, CAT_OF, catHref, prodHref, url, AR: !!L10N, store, LE, vInfo, vKey, lineOf, varPick, optPanel, blobC, SB, SW, sync(bump) { cart = store.get('rehave-cart', []); renderCart(bump); }, openCart: () => openCart() };
+  const WA = '<svg class="ic-wa" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'; // WhatsApp logo: the one shared copy
+  window.Rehave = { WA, P, VAR, CATS, CAT_OF, catHref, prodHref, url, AR: !!L10N, store, LE, vInfo, vKey, lineOf, varPick, optPanel, blobC, SB, SW, sync(bump) { cart = store.get('rehave-cart', []); renderCart(bump); }, openCart: () => openCart() };
   $('#d-lines').addEventListener('click', (e) => {
     const v = e.target.closest('[data-ls], [data-lc]');
     if (v) { const l = cart.find((x) => x.k === v.closest('[data-k]').dataset.k); if (l && l.v) switchLine(l, v.dataset.ls != null ? +v.dataset.ls : l.v.s, v.dataset.lc != null ? +v.dataset.lc : l.v.c); return; }
@@ -307,6 +308,37 @@
     lastY = y;
   }, { passive: true });
   $('.js-close', drawer).addEventListener('click', closeCart);
+
+  /* ---------- v116 account menu (desktop) + guest order tracking ----------
+     'rehave-in' = the signed-in preview is on; 'rehave-last-order' = the order placed on this device (both design only) */
+  const accB = $('#acc-btn'), accM = $('#acc-menu'), signedIn = () => store.get('rehave-in', 0) === 1;
+  if (!signedIn()) $$('.sh-links a[href$="account/index.html"]').forEach((a) => a.setAttribute('href', a.getAttribute('href') + '?guest=1'));
+  if (accB && accM) {
+    const accShow = (on, focus) => {
+      if (on) accM.innerHTML = (signedIn()
+        ? [['My orders', 'account/index.html'], ['Track my order', 'account/track.html'], ['Wishlist', 'account/wishlist.html'], ['Sign out', 'account/index.html?guest=1']]
+        : [['Track my order', 'account/track.html'], ['Sign in', 'account/index.html?guest=1'], ['Create account', 'account/index.html?guest=1&tab=up']]).map(([t, h]) => `<a href="${url(h)}">${t}</a>`).join('');
+      accM.hidden = !on; accB.setAttribute('aria-expanded', String(on));
+      if (focus) (on ? $('a', accM) : accB).focus();
+    };
+    accB.addEventListener('click', (e) => { e.preventDefault(); accShow(accM.hidden, e.detail === 0); });
+    accB.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); accShow(true, true); } });
+    document.addEventListener('click', (e) => { if (!accM.hidden && !e.target.closest('.acc')) accShow(false); });
+    accB.parentElement.addEventListener('focusout', (e) => { if (!accM.hidden && e.relatedTarget && !e.relatedTarget.closest('.acc')) accShow(false); });
+    accB.parentElement.addEventListener('keydown', (e) => {
+      if (accM.hidden) return;
+      if (e.key === 'Escape') return accShow(false, true);
+      const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0; if (!d || e.target === accB) return;
+      e.preventDefault(); const a = $$('a', accM); a[(a.indexOf(document.activeElement) + d + a.length) % a.length].focus();
+    });
+  }
+  const lastO = store.get('rehave-last-order', null);
+  if ($('#hl-hero') && lastO && lastO.no && store.get('rehave-obar-x', '') !== lastO.no) { // home: a way back to tracking after closing the site
+    const b = document.createElement('div'); b.className = 'obar'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Your order');
+    b.innerHTML = `<b>Order ${lastO.no}</b><a href="${url('account/track.html')}">Track</a><button type="button">Close</button>`;
+    $('button', b).addEventListener('click', () => { store.set('rehave-obar-x', lastO.no); b.remove(); });
+    document.body.appendChild(b);
+  }
 
   // feedback
   let tT;

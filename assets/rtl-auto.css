@@ -373,6 +373,14 @@
 [dir="rtl"] .mix .pc-fl .fl-more { margin-left: 0; margin-right: 0; }
 [dir="rtl"] .mix .fl-set { left: 50%; right: auto; }
 [dir="rtl"] .mix .pc-fl .fl-items { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+[dir="rtl"] .acc-menu { padding-left: 8px; padding-right: 8px; }
+[dir="rtl"] .acc-menu a { padding-left: 14px; padding-right: 14px; }
+[dir="rtl"] .obar { left: 50%; right: auto; padding-left: 6px; padding-right: 18px; }
+[dir="rtl"] .obar a, [dir="rtl"] .obar button { padding-left: 18px; padding-right: 18px; }
+[dir="rtl"] .obar button { padding-left: 12px; padding-right: 12px; }
+@media (max-width: 809px) {
+  [dir="rtl"] .obar { left: 12px; right: 12px; }
+}
 
 /* ---- hero-loop.css ---- */
 [dir="rtl"] .hl-splash { left: 50%; right: auto; }
@@ -627,8 +635,9 @@
 [dir="rtl"] .st-row { padding-left: 0; padding-right: 0; }
 [dir="rtl"] .st-row b { text-align: left; }
 [dir="rtl"] .st-sum { padding-left: 26px; padding-right: 26px; }
-[dir="rtl"] .st-applied { margin-left: 0; margin-right: 0; padding-left: 12px; padding-right: 12px; }
-[dir="rtl"] .st-applied button { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .st-applied { margin-left: 0; margin-right: 0; padding-left: 6px; padding-right: 14px; }
+[dir="rtl"] .st-applied button { margin-left: 0; margin-right: auto; padding-left: 12px; padding-right: 12px; }
+[dir="rtl"] .st-perr { margin-left: 2px; margin-right: 2px; }
 [dir="rtl"] .st-free { margin-left: 0; margin-right: 0; }
 [dir="rtl"] .st-secure { margin-left: 0; margin-right: 0; text-align: center; }
 [dir="rtl"] .st-trust { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
@@ -751,6 +760,19 @@
 @media (max-width: 809px) {
   [dir="rtl"] .st-demo { left: auto; right: 10px; }
   [dir="rtl"] .st-wa { left: 12px; right: auto; }
+}
+[dir="rtl"] .st-var { padding-left: 0; padding-right: 0; }
+[dir="rtl"] .st-var small { padding-left: 0; padding-right: 12px; }
+[dir="rtl"] .st-var select { padding-left: 32px; padding-right: 0; }
+[dir="rtl"] .st-var svg { left: 11px; right: auto; }
+[dir="rtl"] .st-later h2 { margin-left: 0; margin-right: 0; }
+[dir="rtl"] .st-line.sm { padding-left: 0; padding-right: 0; }
+[dir="rtl"] .st-toast.act { padding-left: 6px; padding-right: 20px; }
+[dir="rtl"] .st-toast button { padding-left: 16px; padding-right: 16px; }
+[dir="rtl"] .st-check p { margin-left: 0; margin-right: 0; }
+[dir="rtl"] .st-trhint { text-align: center; }
+@media (max-width: 809px) {
+  [dir="rtl"] .st-no { padding-left: 0; padding-right: 14px; }
 }
 
 /* ---- consult.css ---- */

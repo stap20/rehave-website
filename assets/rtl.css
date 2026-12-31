@@ -47,7 +47,7 @@
 /* ---------- arrows and chevrons point the reading way ---------- */
 [dir="rtl"] .hl-shop svg, [dir="rtl"] .sbtn svg, [dir="rtl"] .cqb-btn svg, [dir="rtl"] .op-go svg, [dir="rtl"] .pd-crumbs svg,
 [dir="rtl"] .sp-crumbs svg, [dir="rtl"] .st-crumbs svg, [dir="rtl"] .arr, [dir="rtl"] .st-btn svg,
-[dir="rtl"] .pd-btn svg, [dir="rtl"] .cq-next svg, [dir="rtl"] .cq-back svg { transform: scaleX(-1); }
+[dir="rtl"] .pd-btn svg:not(.ic-wa), [dir="rtl"] .cq-next svg:not(.ic-wa), [dir="rtl"] .cq-back svg:not(.ic-wa) { transform: scaleX(-1); }
 
 /* ---------- numbers in prices/stats look better a touch larger in Arabic digits ---------- */
 [dir="rtl"] .j-stat b { font-weight: 600; }
