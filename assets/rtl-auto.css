@@ -425,6 +425,17 @@
   [dir="rtl"] .hl-ctl { left: 0; right: 0; }
   [dir="rtl"] .hl-shop { padding-left: 14px; padding-right: 16px; }
   [dir="rtl"] .hl-dot { padding-left: 5px; padding-right: 5px; }
+  [dir="rtl"] #hl-stat { padding-left: 18px; padding-right: 18px; }
+  [dir="rtl"] #hl-hero.t-1 #j-secret-t { padding-left: 12px; padding-right: 12px; }
+  [dir="rtl"] #hl-ings .j-ing { padding-left: 11px; padding-right: 5px; }
+  [dir="rtl"] .h-c #hl-ings { left: 0; right: 0; padding-left: 16px; padding-right: 16px; }
+  [dir="rtl"] .h-c #hl-ings .j-ing { left: auto; right: auto; }
+  [dir="rtl"] .hl-tt { margin-left: auto; margin-right: auto; padding-left: 0; padding-right: 0; text-align: center; }
+  [dir="rtl"] .hl-tt p { margin-left: 0; margin-right: 0; }
+  [dir="rtl"] .hl-tt div { padding-left: 0; padding-right: 0; }
+  [dir="rtl"] .hl-tt h2 { margin-left: 0; margin-right: 0; padding-left: 20px; padding-right: 20px; }
+  [dir="rtl"] .hl-tt h2.t1 { padding-left: 12px; padding-right: 12px; }
+  [dir="rtl"] .hl-tt button { padding-left: 28px; padding-right: 28px; }
   [dir="rtl"] .hl-demo { left: 10px; right: 10px; }
 }
 

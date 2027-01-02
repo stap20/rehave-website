@@ -57,9 +57,45 @@
   const pills = $$('#hl-ings .j-ing');
   const DEF = pills.map((el) => [$('b', el).textContent, $('small', el).textContent]);
   const RX = mob ? VW * 0.27 : Math.min(VW * 0.3, 460), RY = Math.max(VH, 620) * (mob ? 0.17 : VH < 1000 ? 0.16 : 0.2); // phone: a bit tighter than today so the stat + shop row fit below
-  const IS = mob ? (VW < 380 ? 0.8 : 0.88) : 1;
+  const IS = 1;
+  /* v120 phones: 4 versions to compare (?h=a|b|c|d) and 2 titles for small phones (?t=1|2).
+     a = all 4 cards around the product, b = 2 cards then the other 2, c = one swipe row, d = small tags that open on tap */
+  const HQ = new URLSearchParams(location.search), pick = (k, all) => (all.includes(HQ.get(k)) ? HQ.get(k) : all[0]);
+  const HV = mob ? pick('h', ['a', 'b', 'c', 'd']) : '', TV = pick('t', ['1', '2']);
+  const ings = $('#hl-ings'), stage = $('.j-stage', hero), L = {};
+  if (mob) hero.classList.add('h-' + HV, 't-' + TV);
+  // rows and product centre come from the free space between the title and the stat pill
+  const layout = () => {
+    if (!mob) return;
+    const h = $('#j-secret-t'), top = h.offsetTop + h.offsetHeight, end = $('#hl-stat').offsetTop, ph = pills[0].offsetHeight, half = ph / 2 + (HV === 'd' ? 18 : 12); // d: room for an open tag
+    L.w = stage.clientWidth;
+    let space; // height the product may use
+    if (HV === 'c') {
+      ings.style.top = `${end - 10 - ings.offsetHeight}px`;
+      L.cy = (top + end - ings.offsetHeight) / 2; space = end - ings.offsetHeight - top - 30;
+    } else if (HV === 'b') {
+      L.y0 = top + half; const a = L.y0 + ph / 2 - 6, b = end - 14;
+      L.cy = (a + b) / 2; space = b - a;
+    } else {
+      const ry = Math.min((end - top) / 2 - half, Math.max(150, VH * 0.17));
+      L.cy = (top + end) / 2; L.ry = ry; space = 2 * ry - ph + 12;
+    }
+    stage.style.setProperty('--cy', `${Math.round(L.cy)}px`);
+    S.forEach((s, k) => s.co.style.setProperty('--mh', `${Math.round(space + (LOOP[k].w < 0.5 && HV !== 'c' ? 34 : 0))}px`)); // the slim bottle may reach between the cards
+  };
+  const mpos = (el) => {
+    if (HV === 'c') return { x: 0, y: 0 };
+    return { x: +el.dataset.x * Math.min(L.w * 0.27, L.w / 2 - 8 - el.offsetWidth / 2), y: HV === 'b' ? L.y0 - L.cy : +el.dataset.y * L.ry };
+  };
+  let half = 0; // version b: which pair is on screen
+  const op = (j) => (HV === 'b' && (j < 2 ? 0 : 1) !== half ? 0 : 1);
+  const swapPair = () => {
+    half = 1;
+    gsap.to(pills.slice(0, 2), { opacity: 0, scale: 0.7, duration: 0.35, ease: 'power2.in', stagger: 0.06 });
+    gsap.fromTo(pills.slice(2), { opacity: 0, scale: 0.7 }, { opacity: 1, scale: IS, duration: 0.6, ease: 'back.out(1.5)', stagger: 0.1, delay: 0.35 });
+  };
   const PK = MODE === 'b' && !mob ? 1.28 : 1; // orbit: pills sit a little wider so the side products stay clear
-  const pos = (el, k = 1) => ({ x: +el.dataset.x * RX * k * PK, y: +el.dataset.y * RY * k });
+  const pos = (el, k = 1) => (mob ? mpos(el) : { x: +el.dataset.x * RX * k * PK, y: +el.dataset.y * RY * k });
   const setPills = (n) => pills.forEach((el, j) => { const t = (LOOP[n].pills || DEF)[j] || DEF[j]; $('b', el).textContent = t[0]; $('small', el).textContent = t[1]; });
 
   /* ---------- copy: kicker, stat, shop button, tint ---------- */
@@ -144,7 +180,7 @@
   const startTimer = () => {
     if (timer) timer.kill();
     prog.v = 0; ring();
-    timer = gsap.to(prog, { v: 1, duration: DUR, ease: 'none', onUpdate: ring, onComplete: () => go((i + 1) % N) });
+    timer = gsap.to(prog, { v: 1, duration: DUR, ease: 'none', onUpdate: () => { ring(); if (HV === 'b' && !half && prog.v >= 0.5) swapPair(); }, onComplete: () => go((i + 1) % N) });
     if (why.size) timer.pause();
   };
   const hold = (k, on) => {
@@ -152,23 +188,55 @@
     hero.classList.toggle('is-paused', why.size > 0);
     if (timer && !busy) why.size ? timer.pause() : timer.resume();
   };
-  const drift = () => pills.forEach((el, j) => gsap.to(el, { y: pos(el).y + (j % 2 ? 8 : -8), duration: 2.4 + j * 0.35, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+  const AMP = mob ? 5 : 8;
+  const drift = () => HV !== 'c' && pills.forEach((el, j) => gsap.to(el, { y: pos(el).y + (j % 2 ? AMP : -AMP), duration: 2.4 + j * 0.35, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+  // version d: a tag opens its benefit line on tap; the loop waits while it is open
+  let openTag = null, tagT = null;
+  const fit = (el) => gsap.to(el, { x: pos(el).x, duration: 0.3, ease: 'power2.out' });
+  function closeTag() {
+    clearTimeout(tagT);
+    if (!openTag) return;
+    const el = openTag; openTag = null;
+    el.classList.remove('on'); el.setAttribute('aria-expanded', 'false'); if (!busy) fit(el);
+    hold('tag', false);
+  }
+  if (HV === 'd') {
+    pills.forEach((el) => {
+      el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-expanded', 'false');
+      const tap = () => {
+        if (busy) return;
+        const was = openTag === el; closeTag(); if (was) return;
+        openTag = el; el.classList.add('on'); el.setAttribute('aria-expanded', 'true'); fit(el);
+        hold('tag', true); tagT = setTimeout(closeTag, 5000);
+      };
+      el.addEventListener('click', tap);
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(); } });
+    });
+    document.addEventListener('click', (e) => { if (!e.target.closest('#hl-ings .j-ing')) closeTag(); });
+  }
+  // version c: the loop waits while the row is being swiped
+  if (HV === 'c') {
+    let t = null;
+    ings.addEventListener('touchstart', () => { clearTimeout(t); hold('row', true); }, { passive: true });
+    ['touchend', 'touchcancel'].forEach((ev) => ings.addEventListener(ev, () => { clearTimeout(t); t = setTimeout(() => hold('row', false), 2500); }, { passive: true }));
+  }
   function go(n) {
     if (busy || n === i) return;
     busy = true;
     if (timer) timer.kill();
     const f = i; i = n;
     setDots(n); prog.v = 0; ring();
+    closeTag();
     gsap.killTweensOf(pills);
     const tl = gsap.timeline({ onComplete: () => { busy = false; drift(); startTimer(); } });
     T[MODE](tl, f, n);
     if (MODE === 'd') { // reverse intro: pills pull into the centre, copy fades; then the intro brings everything back
       tl.to(pills, { x: 0, y: 0, scale: 0.2, opacity: 0, duration: 0.55, ease: 'power2.in', stagger: { each: 0.08, from: 'end' } }, 0)
         .to([kick, stat], { opacity: 0, y: 10, duration: 0.35, ease: 'power2.in' }, 0.1)
-        .add(() => { setPills(n); setCopy(n); gsap.set(pills, { x: 0, y: 0, scale: 0.2 }); gsap.set(stat, { y: 30 }); }, SWAP)
+        .add(() => { half = 0; setPills(n); setCopy(n); layout(); ings.scrollLeft = 0; gsap.set(pills, { x: 0, y: 0, scale: 0.2 }); gsap.set(stat, { y: 30 }); }, SWAP)
         .to(tint, { '--hl-c': LOOP[n].tint, duration: 1.2, ease: 'sine.inOut' }, SWAP - 0.4)
         .to(kick, { opacity: 0.8, y: 0, duration: 0.6, ease: 'power3.out' }, SWAP)
-        .to(pills, { x: (j, el) => pos(el).x, y: (j, el) => pos(el).y, scale: IS, opacity: 1, duration: 0.9, ease: 'back.out(1.5)', stagger: 0.14 }, SWAP + 0.8)
+        .to(pills, { x: (j, el) => pos(el).x, y: (j, el) => pos(el).y, scale: IS, opacity: op, duration: 0.9, ease: 'back.out(1.5)', stagger: 0.14 }, SWAP + 0.8)
         .to(stat, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, SWAP + 1.2)
         .add(() => countUp(), SWAP + 1.2);
       return;
@@ -193,7 +261,7 @@
     go(n); dots[n].focus();
   });
   let tx = null;
-  hero.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; }, { passive: true });
+  hero.addEventListener('touchstart', (e) => { tx = HV === 'c' && e.target.closest('#hl-ings') ? null : e.touches[0].clientX; }, { passive: true });
   hero.addEventListener('touchend', (e) => {
     if (tx == null) return;
     const dx = e.changedTouches[0].clientX - tx; tx = null;
@@ -214,7 +282,7 @@
   });
 
   /* ---------- intro (same feel as today's hero), then the loop starts ---------- */
-  const h1 = $('#j-secret-t');
+  const h1 = $('#j-secret-t'), H1 = h1.innerHTML;
   [...h1.childNodes].forEach((nd) => {
     if (nd.nodeType === 3) {
       const fr = document.createDocumentFragment();
@@ -226,7 +294,8 @@
   setPills(0); setCopy(0); setDots(0);
   gsap.set(tint, { '--hl-c': LOOP[0].tint });
   gsap.set(words, { yPercent: 110, opacity: 0, rotation: 6 });
-  gsap.set(pills, { xPercent: -50, yPercent: -50, x: 0, y: 0, scale: 0.2, opacity: 0 });
+  layout();
+  gsap.set(pills, { xPercent: HV === 'c' ? 0 : -50, yPercent: HV === 'c' ? 0 : -50, x: 0, y: 0, scale: 0.2, opacity: 0 });
   S.forEach((s) => { gsap.set(s.sp, { opacity: 0, scale: 0.92, rotation: 10 }); gsap.set(s.co, { opacity: 0 }); });
   const intro = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' }, onComplete: () => { drift(); startTimer(); } })
     .fromTo(kick, { opacity: 0, y: 12 }, { opacity: 0.8, y: 0, duration: 0.6 })
@@ -240,7 +309,7 @@
     intro.fromTo(S[0].co, { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.1, ease: 'back.out(1.6)' }, 0.45)
       .fromTo(S[0].sp, { scale: 0.2, opacity: 0, rotation: -20 }, { scale: 0.92, opacity: 1, rotation: 10, duration: 1.4, ease: 'expo.out' }, 1.1);
   }
-  intro.to(pills, { x: (j, el) => pos(el).x, y: (j, el) => pos(el).y, scale: IS, opacity: 1, duration: 0.9, ease: 'back.out(1.5)', stagger: 0.14 }, 1.45)
+  intro.to(pills, { x: (j, el) => pos(el).x, y: (j, el) => pos(el).y, scale: IS, opacity: op, duration: 0.9, ease: 'back.out(1.5)', stagger: 0.14 }, 1.45)
     .fromTo(stat, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7 }, 2.2)
     .add(() => countUp(), 2.2)
     .fromTo('.hl-ctl', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7 }, 2.35)
@@ -249,8 +318,32 @@
   // preload every loop image so no hand-over waits on the network, start once the first scene is ready
   LOOP.forEach((p) => { [p.img, p.splash].forEach((src) => { const im = new Image(); im.src = src; }); });
   let started = false;
-  const start = () => { if (started) return; started = true; requestAnimationFrame(() => intro.play()); };
-  Promise.all($$('img', S[0].el).map((im) => (im.decode ? im.decode() : Promise.resolve()).catch(() => {}))).then(start);
+  const start = () => { if (started) return; started = true; layout(); requestAnimationFrame(() => intro.play()); };
+  const replace = () => { layout(); if (started && !busy && intro.progress() === 1) { gsap.killTweensOf(pills, 'x,y'); pills.forEach((el) => gsap.set(el, pos(el))); drift(); } };
+  if (mob) {
+    if (document.fonts) document.fonts.ready.then(replace); // the title may wrap differently once its font is in
+    addEventListener('resize', () => { if (stage.clientWidth !== L.w) replace(); });
+  }
+  Promise.all([...$$('img', S[0].el).map((im) => (im.decode ? im.decode() : Promise.resolve()).catch(() => {})), mob && document.fonts ? document.fonts.ready : 0]).then(start);
   setTimeout(start, 1200);
+
+  /* ---------- Preview tab (phones, until a version is chosen) ---------- */
+  if (mob && !TEST) {
+    const small = VW < 386;
+    const bar = document.createElement('div');
+    bar.className = 'st-demo'; bar.setAttribute('role', 'navigation'); bar.setAttribute('aria-label', 'Preview states');
+    bar.innerHTML = `<span>Preview</span>${[['a', 'A: all 4 around'], ['b', 'B: 2 that swap'], ['c', 'C: swipe row'], ['d', 'D: small tags']].map(([h, t]) => `<a href="${location.pathname}?h=${h}&t=${TV}" class="${h === HV ? 'on' : ''}">${t}</a>`).join('')}`
+      + (small ? [['1', 'Title: one line'], ['2', 'Title: two lines']].map(([t, x]) => `<a href="${location.pathname}?h=${HV}&t=${t}" class="${t === TV ? 'on' : ''}">${x}</a>`).join('') : '<a href="#" data-tt>Compare titles</a>');
+    document.body.appendChild(bar);
+    const tt = $('[data-tt]', bar);
+    if (tt) tt.addEventListener('click', (e) => {
+      e.preventDefault(); bar.classList.remove('on');
+      const d = document.createElement('dialog');
+      d.className = 'hl-tt';
+      d.innerHTML = `<p>On small phones (360 px)</p><div><small>Title: one line</small><h2 class="t1">${H1}</h2></div><div><small>Title: two lines</small><h2>${H1}</h2></div><button type="button">Close</button>`;
+      document.body.appendChild(d); d.showModal();
+      $('button', d).addEventListener('click', () => d.close()); d.addEventListener('close', () => d.remove());
+    });
+  }
   window.RehaveHeroLoop = { go, get i() { return i; }, get busy() { return busy; }, LOOP, MODE };
 })();

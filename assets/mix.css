@@ -538,10 +538,9 @@ html.sheet-lock, html.sheet-lock body { overflow: hidden; }
   .mix .toast { bottom: calc(var(--ab-h) + 12px); }
 }
 @keyframes ab-bump { 40% { transform: scale(1.35); } }
-/* lighter phone hero: fits above the app bar, 2 ingredient chips instead of 4, smaller jar */
+/* phone hero: fits above the app bar (v120: the 4 ingredient cards are placed by hero-loop.js) */
 @media (max-width: 809px) {
   .mx-hero .j-stage { height: calc(100svh - var(--ab-h)); min-height: 560px; max-height: 760px; }
-  .mx-hero .j-ing[data-y="1"] { display: none !important; }
   .mx-hero .j-core { scale: .88; }
 }
 /* phones: rails show about 1.5 cards so it's clear they swipe; dots under the deal rows (mix.js) */
