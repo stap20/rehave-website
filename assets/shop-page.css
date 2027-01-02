@@ -209,25 +209,6 @@
 .sp-cq p:not(.sp-cq-e) { margin: 0; font-size: 15px; line-height: 1.45; opacity: .88; }
 .sp-cq-go { align-self: flex-start; margin-top: 10px; padding: 11px 18px; border-radius: 99px; background: #fff; color: #5b3f78; font-size: 15px; font-weight: 700; }
 @media (max-width: 809px) { .sp-cq { grid-column: 1 / -1; min-height: 0; padding: 22px; } .sp-cq-b { width: 130px; height: 130px; left: auto; right: 14px; top: 14px; transform: none; } .sp-cq-b img { height: 110px; } .sp-cq-e { margin-top: 0; } .sp-cq b, .sp-cq p:not(.sp-cq-e) { max-width: 60%; } .sp-cq b { font-size: 22px; } }
-/* v108 phones: two plain cards per row (compact), like a shopping app; set cards stay one per row */
-@media (max-width: 809px) {
-  .mix .sp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
-  .mix .sp-grid .pc-pl { border-radius: 20px; }
-  .mix .sp-grid .pc-pl .bm-media { margin: 6px 6px 0; }
-  .mix .sp-grid .pc-pl .hd-pad { gap: 5px; padding: 8px 10px 10px; }
-  .mix .sp-grid .pc-pl .hd-name { font-size: 14px; line-height: 1.25; }
-  .mix .sp-grid .pc-pl .c-ings span:nth-child(n+3) { display: none; }
-  .mix .sp-grid .pc-pl .c-ings span { font-size: 10.5px; padding: 2px 7px; }
-  .mix .sp-grid .pc-pl .hd-now { font-size: 16px; }
-  .mix .sp-grid .pc-pl .hd-was { font-size: 12px; }
-  .mix .sp-grid .pc-pl .pc-rate { font-size: 12px; }
-  .mix .sp-grid .pc-pl .pl-more { display: none; }
-  .mix .sp-grid .pc-pl .hd-btn { min-height: 44px; height: 44px; padding: 0 8px; gap: 6px; font-size: 13.5px; }
-  .mix .sp-grid .pc-pl .hd-btn svg { width: 16px; height: 16px; }
-  .mix .sp-grid .pc-pl .c-heart { top: 8px; left: 8px; width: 34px; height: 34px; }
-  .mix .sp-grid .pc-pl .c-tags { top: 8px; right: 8px; }
-  .mix .sp-grid .pc-pl .c-off { padding: 4px 8px; font-size: 11.5px; }
-}
 /* v108 phones: filters + sort open as a bottom sheet above the app bar */
 @media (max-width: 809px) {
   .sp-side { z-index: 83; top: auto; left: 0; right: 0; width: 100%; max-height: 88vh; border-radius: 26px 26px 0 0; box-shadow: 0 -18px 50px rgba(46,31,61,.2); transform: translateY(104%); }
@@ -238,4 +219,29 @@
   .sp-df { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
   .sp-df .sp-btn { min-height: 48px; }
   .sp-scrim { z-index: 82; }
+}
+
+/* ---------- v119 phones: category row, tools that stay in reach ---------- */
+.sp-cats { display: none; }
+@media (max-width: 809px) {
+  .sp-main { display: flex; flex-direction: column; }
+  .sp-main > * { min-width: 0; }
+  .sp-top { display: contents; }
+  .sp-cats { order: -3; display: flex; gap: 8px; margin: 0 -16px; padding: 2px 16px 12px; overflow-x: auto; scrollbar-width: none; }
+  .sp-cats::-webkit-scrollbar { display: none; }
+  .sp-cats a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 99px; background: #fff; color: #5b3f78; font-size: 14.5px; font-weight: 600; text-decoration: none; }
+  .sp-cats .on { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .sp-tools { order: -2; position: sticky; top: 60px; z-index: 30; flex: none; flex-wrap: nowrap; gap: 8px; margin: 0 -16px; padding: 8px 16px; background: rgba(251,248,253,.96); transition: top .35s cubic-bezier(.2,.8,.2,1); }
+  body:has(#nav.nav-hide) .sp-tools { top: 0; }
+  .sp-count { order: -1; margin: 6px 0 10px; }
+  .sp-tools .sp-search { flex: 1 0 104px; order: 0; min-width: 0; }
+  .sp-tools .sp-search input { padding-inline: 38px 8px; font-size: 16px; }
+  .sp-tools .sp-fbtn { flex: none; padding: 0 14px; }
+  .sp-tools .sp-sort { flex: 0 1 136px; min-width: 90px; } .sp-tools .sp-sort select { width: 100%; padding-inline: 12px 30px; font-size: 16px; text-overflow: ellipsis; }
+  .sp-tools:has(.sp-search input:focus) .sp-fbtn { display: none; } /* typing: the field takes the row */
+  .sp-tools:has(.sp-search input:focus) .sp-sort { display: none; }
+  .sp-opt, .sp-tog { min-height: 44px; } .sp-seg button { height: 44px; } .sp-pill { height: 36px; }
+  .sp-step button { height: 44px; } .sp-step small { font-size: 12px; }
+  .sp-extra { margin-top: 44px; padding-top: 30px; }
+  .sp-more a { display: inline-block; padding-block: 10px; }
 }

@@ -305,6 +305,7 @@
     const y = scrollY; if (!navH) return;
     navH.classList.toggle('nav-hide', mqPh.matches && y > 140 && y > lastY + 4 && !shOpen);
     if (y < lastY - 4 || y < 140) navH.classList.remove('nav-hide');
+    document.documentElement.classList.toggle('scr-dn', navH.classList.contains('nav-hide')); // the WhatsApp button hides with the header
     lastY = y;
   }, { passive: true });
   $('.js-close', drawer).addEventListener('click', closeCart);
@@ -313,11 +314,14 @@
      'rehave-in' = the signed-in preview is on; 'rehave-last-order' = the order placed on this device (both design only) */
   const accB = $('#acc-btn'), accM = $('#acc-menu'), signedIn = () => store.get('rehave-in', 0) === 1;
   if (!signedIn()) $$('.sh-links a[href$="account/index.html"]').forEach((a) => a.setAttribute('href', a.getAttribute('href') + '?guest=1'));
-  if (accB && accM) {
-    const accShow = (on, focus) => {
-      if (on) accM.innerHTML = (signedIn()
+  const accLinks = () => (signedIn()
         ? [['My orders', 'account/index.html'], ['Track my order', 'account/track.html'], ['Wishlist', 'account/wishlist.html'], ['Sign out', 'account/index.html?guest=1']]
         : [['Track my order', 'account/track.html'], ['Sign in', 'account/index.html?guest=1'], ['Create account', 'account/index.html?guest=1&tab=up']]).map(([t, h]) => `<a href="${url(h)}">${t}</a>`).join('');
+  // phones: the same choices in a bottom sheet, filled when it opens
+  const accS = $('[data-acc-links]'); if (accS) document.addEventListener('click', (e) => { if (e.target.closest('[data-sheet="sh-acc"]')) accS.innerHTML = accLinks(); }, true);
+  if (accB && accM) {
+    const accShow = (on, focus) => {
+      if (on) accM.innerHTML = accLinks();
       accM.hidden = !on; accB.setAttribute('aria-expanded', String(on));
       if (focus) (on ? $('a', accM) : accB).focus();
     };
@@ -332,6 +336,17 @@
       e.preventDefault(); const a = $$('a', accM); a[(a.indexOf(document.activeElement) + d + a.length) % a.length].focus();
     });
   }
+  /* phones: footer lists open on tap; the designer's Preview switch is a small side tab */
+  const foldFoot = () => {
+    const ft = $('#footer'); if (!mqPh.matches || !ft || ft.classList.contains('ft-fold')) return; ft.classList.add('ft-fold');
+    $$('nav > div', ft).forEach((d) => { const h = $('h4', d), b = document.createElement('button'); b.type = 'button'; b.className = 'ft-b'; b.setAttribute('aria-expanded', 'false'); b.append(...h.childNodes); h.append(b);
+      b.addEventListener('click', () => b.setAttribute('aria-expanded', String(d.classList.toggle('on')))); });
+  };
+  foldFoot(); mqPh.addEventListener('change', foldFoot);
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('.st-demo > span'), d = $('.st-demo.on'); if (t) return t.parentElement.classList.toggle('on');
+    if (d && !e.target.closest('.st-demo')) d.classList.remove('on');
+  });
   const lastO = store.get('rehave-last-order', null);
   if ($('#hl-hero') && lastO && lastO.no && store.get('rehave-obar-x', '') !== lastO.no) { // home: a way back to tracking after closing the site
     const b = document.createElement('div'); b.className = 'obar'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Your order');

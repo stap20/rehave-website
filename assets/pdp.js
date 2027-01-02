@@ -8,6 +8,8 @@
   const { P, VAR, CATS, CAT_OF, store, LE } = R, C = R.cards, IDS = Object.keys(P);
   const MODE = root.dataset.mode, Q = new URLSearchParams(location.search);
   const BY_SLUG = Object.fromEntries(IDS.map((id) => [P[id].slug, id]));
+  // v119 phones, for the client to pick: ?m=a = shorter, tap for more (default) · ?m=b = everything open
+  const PH = matchMedia('(max-width: 809px)').matches, SHORT = PH && Q.get('m') !== 'b';
   const JOURNEYS = ['story', 'blocks', 'path', 'tabs'];
   const PI = 'assets/img/p/', SQ = (id) => `${PI}sq/${id}.webp`;
   const POSTER = { soft: 'poster-caffiplus', repair: 'poster-caffiplus', scalp: 'poster-hairfall', wash: 'poster-dandruff', curly: 'poster-curly', ritual: 'poster-caffiplus' };
@@ -169,7 +171,9 @@
   }
   function wireSticky(id) {
     const bar = $('.pd-bar'), buy = $('.pd-buy .pd-row, .pd-buy .pd-oos', root); if (!bar || !buy) return;
-    new IntersectionObserver(([en]) => { const on = !en.isIntersecting && en.boundingClientRect.top < 0; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', String(!on)); }).observe(buy);
+    let past = false, end = false; const set = () => { const on = past && !end; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', String(!on)); };
+    new IntersectionObserver(([en]) => { past = !en.isIntersecting && en.boundingClientRect.top < 0; set(); }).observe(buy);
+    const ft = PH && $('#footer'); if (ft) new IntersectionObserver(([en]) => { end = en.isIntersecting; set(); }).observe(ft); // phones: out of the way at the footer
     bar.addEventListener('click', (e) => { const b = e.target.closest('[data-bar-add]'); if (b) { addN(id, 1, $('img', bar)); flash(b); } });
   }
 
@@ -240,6 +244,7 @@
       const show = (i) => {
         nav.forEach((n, k) => n.classList.toggle('on', k === i)); art.dataset.ch = i;
         $$('.pj-ly', art).forEach((l) => l.classList.toggle('on', +l.dataset.ly === i));
+        $$('.pj-ch', s).forEach((c) => c.classList.toggle('cur', +c.dataset.ch === i));
         if (!chip) return;
         const n = sc[i % sc.length]; art.style.setProperty('--sc', R.SB[n] || '#e4d6f1');
         chip.dataset.pick = i % sc.length; $('span', chip).textContent = n; $('i', chip).style.background = R.SW[n] || '#ddd'; syncChip();
@@ -247,12 +252,12 @@
       const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) show(+en.target.dataset.ch); }), { rootMargin: '-45% 0px -45% 0px' });
       if (chip) chip.addEventListener('click', () => { const b = $(`.pd-buy [data-vc="${chip.dataset.pick}"]`); if (b) b.click(); });
       if (chip) { document.addEventListener('rehave:cart', syncChip); syncChip(); }
-      $$('.pj-ch', s).forEach((c) => io.observe(c));
+      if (SHORT) { show(0); nav.forEach((n) => { n.setAttribute('role', 'button'); n.tabIndex = 0; n.addEventListener('keydown', (e) => { if (e.key === 'Enter') n.click(); }); }); } else $$('.pj-ch', s).forEach((c) => io.observe(c));
       // v95: a chapter lines up with the pinned picture (same top), and invisible space under the last chapter (card keeps its size),
       // so jumping to 04 never scrolls past the section and clips the picture under the header
       const pin = $('.pj-pin', s), last = $('.pj-ch:last-child', s), fit = () => s.style.setProperty('--padb', `${Math.max(0, pin.offsetHeight - last.offsetHeight)}px`);
       fit(); addEventListener('resize', fit); $$('img', pin).forEach((im) => im.addEventListener('load', fit));
-      nav.forEach((n) => n.addEventListener('click', () => { const i = +n.dataset.nav; show(i); $(`.pj-ch[data-ch="${i}"]`, s).scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+      nav.forEach((n) => n.addEventListener('click', () => { const i = +n.dataset.nav; show(i); if (!SHORT) $(`.pj-ch[data-ch="${i}"]`, s).scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
     });
     $$('.pj-path', host).forEach((s) => {
       const path = $('.pj-line path', s), road = $('.pj-road', s), L = path.getTotalLength();
@@ -317,15 +322,16 @@
       <div class="pd-rev-main"><form class="pd-wr" hidden><h3>Write a review</h3><div class="pd-wr-stars" role="radiogroup" aria-label="Your rating">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-ws="${n}" aria-label="${n} stars">★</button>`).join('')}</div>
           <input type="text" placeholder="Your name" aria-label="Your name"><textarea rows="3" placeholder="How did it work for your hair?" aria-label="Your review"></textarea><button type="submit" class="pd-btn">Post review</button><p class="pd-note" hidden>Thanks! (Demo: reviews are not connected yet.)</p></form>
         <div class="pd-rev-bar"><span class="pd-rev-f"></span><label>Sort <select data-rsort><option value="new">Newest</option><option value="hi">Highest rated</option><option value="lo">Lowest rated</option></select></label></div>
-        <div class="pd-rev-list"></div><p class="pd-sample">Sample reviews for the demo.</p></div></div></section>`;
+        <div class="pd-rev-list"></div><button type="button" class="pd-btn ghost pd-rev-all" data-rall hidden>Show all reviews</button><p class="pd-sample">Sample reviews for the demo.</p></div></div></section>`;
   }
   function wireReviews(id) {
     const s = $('#pd-reviews'); if (!s) return;
-    const all = reviewsOf(id); let f = 0, sort = 'new';
+    const all = reviewsOf(id); let f = 0, sort = 'new', more = !SHORT;
     const draw = () => {
       let l = all.filter((r) => !f || r.s === f);
       l = l.sort(sort === 'hi' ? (a, b) => b.s - a.s : sort === 'lo' ? (a, b) => a.s - b.s : (a, b) => a.days - b.days);
-      $('.pd-rev-f', s).innerHTML = f ? `Showing ${f}-star reviews <button type="button" data-rclear>Clear ✕</button>` : `Showing ${all.length} of ${P[id].reviews}`;
+      $('[data-rall]', s).hidden = more || l.length <= 3; if (!more) l = l.slice(0, 3);
+      $('.pd-rev-f', s).innerHTML = f ? `Showing ${f}-star reviews <button type="button" data-rclear>Clear ✕</button>` : `Showing ${l.length} of ${P[id].reviews}`;
       $('.pd-rev-list', s).innerHTML = l.length ? l.map((r) => `<article class="pd-rc"><header><span class="av">${r.n[0]}</span><div><b>${r.n}</b>${r.ver ? `<small class="ver">${CHECK} Verified buyer</small>` : ''}</div><time>${ago(r.days)}</time></header>${stars(r.s, 'pd-stars sm')}<h4>${r.t}</h4><p>${r.x}</p><small class="vr">Bought: ${r.vr}</small></article>`).join('')
         : `<p class="pd-rev-none">No ${f}-star reviews yet.</p>`;
       $$('[data-rs]', s).forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.rs === f)));
@@ -333,7 +339,8 @@
     s.addEventListener('click', (e) => {
       const b = e.target.closest('[data-rs]'); if (b) { f = f === +b.dataset.rs ? 0 : +b.dataset.rs; return draw(); }
       if (e.target.closest('[data-rclear]')) { f = 0; return draw(); }
-      if (e.target.closest('[data-wr]')) { const w = $('.pd-wr', s); w.hidden = !w.hidden; return; }
+      if (e.target.closest('[data-wr]')) { const w = $('.pd-wr', s); w.hidden = !w.hidden; if (PH && !w.hidden) w.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      if (e.target.closest('[data-rall]')) { more = true; draw(); const n = $$('.pd-rc', s)[3]; if (n) { n.tabIndex = -1; n.focus({ preventScroll: true }); } return; }
       const w = e.target.closest('[data-ws]'); if (w) $$('[data-ws]', s).forEach((x) => x.classList.toggle('on', +x.dataset.ws <= +w.dataset.ws));
     });
     $('[data-rsort]', s).addEventListener('change', (e) => { sort = e.target.value; draw(); });
@@ -352,7 +359,7 @@
     const ids = [id, ...similar(id)];
     const row = (lab, f) => `<tr><th scope="row">${lab}</th>${ids.map((i, k) => `<td${k ? '' : ' class="me"'}>${f(i)}</td>`).join('')}</tr>`;
     return `<section class="pd-sec pd-cmp"><div class="pd-sh"><div><p class="s-eyebrow">Still deciding?</p><h2>Compare with <em>similar items</em></h2></div></div>
-      <div class="pd-cmp-wrap"><table><thead><tr><th></th>${ids.map((i, k) => `<th scope="col"${k ? '' : ' class="me"'}>${k ? '' : '<span class="pd-this">This item</span>'}<a href="${R.prodHref(i)}" class="pd-cmp-p"><span style="--g:${C.GRAD[i]}"><img src="${C.cut(P[i])}" alt=""></span><b>${P[i].name}</b></a></th>`).join('')}</tr></thead><tbody>
+      <p class="pd-swipe">Swipe to compare <span aria-hidden="true">&rarr;</span></p><div class="pd-cmp-wrap" tabindex="0" role="region" aria-label="Compare with similar items"><table><thead><tr><th></th>${ids.map((i, k) => `<th scope="col"${k ? '' : ' class="me"'}>${k ? '' : '<span class="pd-this">This item</span>'}<a href="${R.prodHref(i)}" class="pd-cmp-p"><span style="--g:${C.GRAD[i]}"><img src="${C.cut(P[i])}" alt=""></span><b>${P[i].name}</b></a></th>`).join('')}</tr></thead><tbody>
       ${row('Customer rating', (i) => `${stars(P[i].rating, 'pd-stars sm')} <small>${P[i].rating.toFixed(1)} (${P[i].reviews})</small>`)}
       ${row('Price', (i) => `<b data-vnow="${i}">${LE(vx(i).price)}</b> <s data-vold="${i}">${LE(vx(i).old)}</s>`)}
       ${row('Size', (i) => VAR[i] ? VAR[i].sizes.map((z) => z[0]).join(' / ') : P[i].size)}
@@ -398,7 +405,8 @@
     meta(id);
     const seen = [id, ...store.get('rehave-seen', []).filter((i) => i !== id)].slice(0, 8);
     root.innerHTML = `<div class="pd-wrap">${crumbHTML(id)}<div class="pd-main">${galleryHTML(id)}${buyHTML(id)}</div>
-      ${journeyHTML(id, j)}${togetherHTML(id)}${reviewsHTML(id)}${compareHTML(id)}${extrasHTML(id)}</div>${stickyHTML(id)}`;
+      ${journeyHTML(id, j)}${togetherHTML(id)}${reviewsHTML(id)}${compareHTML(id)}${extrasHTML(id)}</div>${stickyHTML(id)}${PH ? `<div class="st-demo" role="navigation" aria-label="Preview states"><span>Preview</span>${[['A: shorter', 'a'], ['B: all open', 'b']].map(([t, m]) => { const q = new URLSearchParams(location.search); q.set('m', m); return `<a href="product.html?${esc(q.toString())}" class="${(m === 'a') === SHORT ? 'on' : ''}">${t}</a>`; }).join('')}</div>` : ''}`;
+    root.classList.toggle('m-a', SHORT); root.classList.toggle('m-b', PH && !SHORT);
     store.set('rehave-seen', seen);
     wireGallery(id); wireBuy(id); wireSticky(id); wireJourney(root); wireTogether(); wireReviews(id);
     root.addEventListener('click', (e) => { const b = e.target.closest('[data-cmp-add]'); if (b) { C.addProduct(b.dataset.cmpAdd, $('img', b.closest('table').querySelector(`a[href="${R.prodHref(b.dataset.cmpAdd)}"]`))); flash(b); } });

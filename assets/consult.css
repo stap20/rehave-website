@@ -147,3 +147,10 @@
 }
 /* v108 phones: Back / Next stay above the app bar */
 @media (max-width: 809px) { .cq-foot { bottom: var(--ab-h); z-index: 5; box-shadow: 0 -10px 20px -14px rgba(46,31,61,.25); } .cq-foot button { min-height: 48px; } }
+
+/* ---------- v119 phones: Next sits just above the app bar; the 4 notes take 2 rows ---------- */
+@media (max-width: 809px) {
+  .cq-card { overflow: clip; padding-bottom: 0; }
+  .cq-foot { margin-bottom: 0; padding-block: 12px; border-radius: 0 0 22px 22px; }
+  .cq-prom { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .cq-prom li { border-radius: 14px; padding: 8px 10px; font-size: 13px; line-height: 1.25; gap: 8px; }
+}

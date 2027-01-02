@@ -151,7 +151,8 @@
         <p class="st-free">${IC.truck}<span>${left > 0 ? `Add ${LE(left)} more for free standard delivery` : 'You have free standard delivery'}</span></p>
         ${row('Total', LE(T.net), 'tot')}
         <a href="checkout.html${DQ}" class="sbtn mt-4 w-full"><span class="ov"></span><span class="lbl"><span>Checkout</span><span>Checkout</span></span></a>
-        <p class="st-secure">${IC.lock}Secure checkout · no account needed</p>${trust}</aside></div>`;
+        <p class="st-secure">${IC.lock}Secure checkout · no account needed</p>${trust}</aside></div>
+      <div class="st-cbar" aria-hidden="true" inert><span>Total<b>${LE(T.net)}</b></span><a class="pd-btn" href="checkout.html${DQ}">Checkout</a></div>`;
   }
   const applied = (code, rm) => `<p class="st-applied">${IC.check}<b>${code}</b><span>${CODES[code]}% off</span>${rm ? '<button type="button" data-rmcode data-f="rmcode">Remove</button>' : ''}</p>`;
   function cart() {
@@ -162,9 +163,12 @@
   function wireCart() {
     const box = $('[data-bag]', root); let shown = '';
     const sig = () => JSON.stringify([bag(), get('later', []), promo()]);
+    // phones: total + Checkout stay above the app bar until the real button is on screen
+    let io; const watch = () => { if (io) io.disconnect(); const b = $('.st-sum .sbtn', box), bar = $('.st-cbar', box); if (!b) return;
+      io = new IntersectionObserver(([en]) => { const on = !en.isIntersecting && en.boundingClientRect.top > 0; bar.classList.toggle('on', on); bar.inert = !on; bar.setAttribute('aria-hidden', String(!on)); }, { rootMargin: '0px 0px -70px 0px' }); io.observe(b); };
     const draw = (err, typed) => {
       const a = document.activeElement, f = a && box.contains(a) ? a.dataset.f : ''; shown = sig();
-      const code = $('[data-f=code]', box); box.innerHTML = bagLive(err, typed ?? (code ? code.value : ''));
+      const code = $('[data-f=code]', box); box.innerHTML = bagLive(err, typed ?? (code ? code.value : '')); watch();
       if (f) { const n = $(`[data-f="${f}"]`, box) || $('[data-f=code], [data-f^=p], .pd-btn', box); if (n) n.focus({ preventScroll: true }); }
     };
     const save = (cart, later) => { put('cart', cart); if (later) put('later', later); if (!DEMO) R.sync(); if (sig() !== shown) draw(); };
@@ -172,7 +176,7 @@
     const undoable = (msg, fn) => { const was = JSON.stringify([bag(), get('later', [])]); fn(); toast(msg, 'Undo', () => save(...JSON.parse(was))); };
     const copy = (k) => JSON.parse(JSON.stringify(get(k, [])));
     if (!EMPTY) document.addEventListener('rehave:cart', () => { if (sig() !== shown) draw(); }); // changed in the drawer, on a card or in another tab
-    shown = sig();
+    shown = sig(); watch();
     box.addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return; const d = b.dataset, B = copy('cart'), L = copy('later');
       const rm = (i) => undoable('Removed from your bag', () => { B.splice(i, 1); save(B); });
@@ -253,7 +257,7 @@
         <a href="order.html${DQ}" class="sbtn st-place w-full" data-place><span class="ov"></span><span class="lbl"><span>Place order · <b data-amt="total"></b></span><span>Place order · <b data-amt="total"></b></span></span></a>
         <p class="st-secure">${IC.lock}By placing your order you agree to our <a href="help/terms.html">terms</a> and <a href="help/privacy.html">privacy policy</a>.</p>
       </form>
-      <aside class="st-card st-sum"><h3>Your order <a href="cart.html${DQ}" class="pd-more">Edit</a></h3>${mini(bag())}
+      <aside class="st-card st-sum"><button type="button" class="st-ost" data-ost aria-expanded="false"><span>Your order</span><b data-amt="total"></b><em>Show</em></button><h3>Your order <a href="cart.html${DQ}" class="pd-more">Edit</a></h3>${mini(bag())}
         ${row('Subtotal', LE(T.sub))}${code ? row(`Promo (${code})`, '−' + LE(T.disc), 'disc') : ''}${row('Delivery', '<span data-amt="ship"></span>')}<div data-cod>${row('Cash on delivery fee', 'Free')}</div>
         ${row('Total', '<span data-amt="total"></span>', 'tot')}<div data-ipdue>${row('Pay at the door', '<span data-amt="door"></span>', 'mut')}</div>${trust}</aside></div>
       <div class="st-slimfoot"><a href="help/shipping-returns.html">Shipping & returns</a><a href="help/privacy.html">Privacy</a><a href="help/terms.html">Terms</a><a href="help/contact.html">Need help?</a></div>
@@ -308,6 +312,7 @@
     if (Q.get('pay') === 'ip') { $('input[value=ip]', f).checked = true; if (DEMO) { proof.hidden = false; drop.hidden = true; } }
     if (Q.get('err') === '1') $$('[data-err]', f).forEach((i) => { const l = i.closest('.st-f'); l.classList.add('err'); l.insertAdjacentHTML('beforeend', `<em class="st-err">${i.dataset.err}</em>`); });
     calc();
+    const ost = $('[data-ost]', root); ost.addEventListener('click', () => { const on = ost.parentElement.classList.toggle('open'); ost.setAttribute('aria-expanded', String(on)); $('em', ost).textContent = on ? 'Hide' : 'Show'; });
   }
 
   /* ================= ORDER CONFIRMED ================= */
@@ -586,7 +591,7 @@
     return `${SHARED ? head('Shared with you', 'A shared <em>wishlist</em>', n, `<div class="st-btns"><button type="button" class="pd-btn ghost" data-saveall>${IC.heart}Save to my wishlist</button>${add}</div>`)
       : head('Saved for later', 'Your <em>wishlist</em>', n, `<div class="st-btns"><button type="button" class="pd-btn ghost" data-share>${IC.copy}Share list</button>${add}</div>`)}
       ${SHARED || signed() ? '' : `<p class="st-guest">${IC.phone}<span><span>Saved on this device only.</span> <a href="account/index.html?guest=1&tab=up">Create an account</a> <span>to keep it everywhere.</span></span></p>`}
-      <div class="hd-grid hd-3 pd-grid st-wgrid">${ids.map((i, k) => C.flip(P[i], k)).join('')}</div>`;
+      <div class="hd-grid hd-3 pd-grid st-wgrid two-up">${ids.map((i, k) => C.flip(P[i], k)).join('')}</div>`;
   }
   function wishlist() {
     const v = `<div data-wbox>${wishView()}</div>`, ids = wids();

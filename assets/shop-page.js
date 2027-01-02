@@ -158,13 +158,14 @@
         <div class="sp-df"><button type="button" class="sp-btn ghost" data-clear>Clear all</button><button type="button" class="sp-btn" data-dclose data-showbtn></button></div>
       </aside>
       <div class="sp-main">
+        <nav class="sp-cats" aria-label="Categories"><a href="shop.html"${CC ? '' : ' class="on" aria-current="page"'}>All</a>${CAT.map((c) => `<a href="${href(c)}"${c.id === CUR ? ' class="on" aria-current="page"' : ''}>${c.t}</a>`).join('')}</nav>
         <div class="sp-top"><span class="sp-count" data-count aria-live="polite"></span>
           <div class="sp-tools"><button type="button" class="sp-fbtn" data-drawer aria-controls="sp-filters">${ICON_F}<span>Filters</span><i data-fcount></i></button>
             <label class="sp-search">${ICON_S}<input type="search" data-f="q" placeholder="${CC ? 'Search in ' + CC.t : 'Search products or ingredients'}" aria-label="Search"></label>
             <label class="sp-sort"><span>Sort by</span><select data-f="sort"><option value="best">Best selling</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="save">Biggest saving</option><option value="rate">Top rated</option></select></label></div></div>
         <div class="sp-pills" data-pills></div>
         <div data-hint></div>
-        <div class="hd-grid hd-3 sp-grid"></div>
+        <div class="hd-grid hd-3 sp-grid two-up"></div>
       </div>
     </div>
     ${extraHTML()}
@@ -212,7 +213,8 @@
   CQ.innerHTML = `<span class="sp-cq-b" aria-hidden="true"><img src="assets/img/p/caf-lotion.webp" alt=""></span><p class="sp-cq-e">Free consultation</p><b>Not sure what to pick?</b><p>Answer a few quick questions and our expert sends you a routine on WhatsApp.</p><span class="sp-cq-go">Take the 3-min consult <span aria-hidden="true">&rarr;</span></span>`;
   function render() {
     const ids = results();
-    if (ids.length) { const els = ids.map((id) => CARDS[id]); if (els.length >= 2) els.splice(Math.min(6, els.length), 0, CQ); grid.replaceChildren(...els); } else grid.innerHTML = emptyHTML();
+    if (ids.length) { const els = ids.map((id) => CARDS[id]); els.forEach((c, i) => c.classList.toggle('wide', i === els.length - 1 && i % 2 === 0)); // phones: an odd last card fills its row
+      if (els.length >= 2) els.splice(Math.min(6, els.length), 0, CQ); grid.replaceChildren(...els); } else grid.innerHTML = emptyHTML();
     $$('[data-tog]', root).forEach((b) => b.setAttribute('aria-pressed', String(!!st[b.dataset.tog])));
     $$('[data-type]', root).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.type === st.type)));
     $$('[data-set]', root).forEach((b) => b.setAttribute('aria-pressed', String(st[b.dataset.set].has(b.dataset.v))));
@@ -229,6 +231,9 @@
     $$('[data-fcount]', root).forEach((e) => { e.textContent = nf || ''; });
     $$('[data-showbtn]', root).forEach((e) => { e.textContent = 'Show ' + plural(ids.length); });
   }
+
+  if (matchMedia('(max-width: 809px)').matches) $('.sp-search input', root).placeholder = 'Search'; // the field is short there
+  const catOn = $('.sp-cats .on', root), catBar = catOn.parentElement; catBar.scrollLeft += catOn.getBoundingClientRect().left + catOn.offsetWidth / 2 - innerWidth / 2;
 
   /* ---------- events ---------- */
   let qT;

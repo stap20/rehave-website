@@ -176,7 +176,7 @@ void main(){
   /* ---------- stacked cards: wrapper rotated +-3deg, scale 1.05 -> 1 triggered (spring, slight overshoot) ---------- */
   const desk = matchMedia('(min-width: 810px)');
   $$('.stack').forEach((c) => {
-    gsap.set(c, { rotation: +c.dataset.rot, scale: desk.matches ? 1.05 : 1 });
+    gsap.set(c, { rotation: desk.matches ? +c.dataset.rot : 0, scale: desk.matches ? 1.05 : 1 }); // phones: a straight swipe row
     if (!desk.matches) return;
     const tw = gsap.to(c, { scale: 1, duration: 0.8, ease: 'back.out(1.6)', paused: true });
     ScrollTrigger.create({ trigger: c, start: 'top 65%', onEnter: () => tw.play(), onLeaveBack: () => tw.reverse() });

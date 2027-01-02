@@ -288,7 +288,7 @@
   /* v108 phones: dots under sideways rows (deal rows, product page rails); the home Look inside rows keep their progress bar */
   R.railDots = (root = document) => {
     if (!matchMedia('(max-width: 809px)').matches) return;
-    $$('.hd-grid:not(.sp-grid):not(.sp-sets)', root).forEach((g) => {
+    $$('.hd-grid:not(.two-up):not(.sp-sets), .mo-rail', root).forEach((g) => {
       if (g.dataset.dots || g.children.length < 2) return; g.dataset.dots = 1;
       const d = document.createElement('div'); d.className = 'rail-dots'; d.setAttribute('aria-hidden', 'true');
       d.innerHTML = [...g.children].map(() => '<i></i>').join(''); g.after(d);

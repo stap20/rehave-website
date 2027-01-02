@@ -111,7 +111,7 @@
 .pd-qty input { width: 36px; border: 0; background: none; text-align: center; font: 600 17px "DM Sans", sans-serif; color: var(--ink); -moz-appearance: textfield; }
 .pd-qty input::-webkit-inner-spin-button { -webkit-appearance: none; }
 .pd-add { flex: 1; }
-.pd-heart.c-heart { position: static; flex: none; width: 54px; height: 54px; border: 1.5px solid var(--line); background: #fff; }
+.pd-heart.c-heart { position: relative; inset: auto; flex: none; width: 54px; height: 54px; border: 1.5px solid var(--line); background: #fff; }
 .pd-now { width: 100%; background: var(--ink); box-shadow: none; }
 .pd-oos .pd-btn { width: 100%; background: #fff; color: var(--ink) !important; border: 1.5px solid var(--ink); box-shadow: none; }
 .pd-note { margin: 8px 0 0; color: var(--ok); font-size: 14px; font-weight: 600; }
@@ -188,6 +188,7 @@
 .pd-rc .vr { margin-top: auto; color: var(--mut); font-size: 12.5px; }
 .pd-rev-none, .pd-sample { color: var(--mut); font-size: 14px; } .pd-sample { margin-top: 14px; font-style: italic; }
 .pd-wr { display: grid; gap: 10px; margin-bottom: 22px; padding: 22px; border-radius: 22px; background: var(--soft); }
+.pd-wr[hidden] { display: none; }
 .pd-wr h3 { margin: 0; font-size: 20px; }
 .pd-wr input, .pd-wr textarea { padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; font: inherit; color: var(--ink); }
 .pd-wr .pd-btn { justify-self: start; height: 46px; }
@@ -388,3 +389,35 @@
   .pd-bar .pd-btn span { display: inline !important; }
 }
 @media (max-width: 380px) { .pd-bar img { display: none; } }
+
+/* ---------- v119 phones ---------- */
+.pd-swipe, .pd-rev-all[hidden] { display: none; }
+@media (max-width: 809px) {
+  .pd-th { width: 56px; height: 56px; } .pd-th:has(span) { width: 92px; padding: 4px; } .pd-th span { font-size: 12px; }
+  .pd-thumbs { gap: 8px; }
+  .pd-row { gap: 8px; } .pd-row .pd-add { min-width: 0; padding: 0 10px; gap: 7px; font-size: 16px; white-space: nowrap; }
+  .pd-row .pd-qty { flex: none; } .pd-row .pd-qty input { width: 30px; }
+  .mix .pd-buy .vp-sc .vp-opts button { position: relative; } .mix .pd-buy .vp-sc .vp-opts button::after { content: ""; position: absolute; inset: -5px; }
+  .pd-share button, .pd-share a { min-height: 44px; }
+  .pd-rate a { min-height: 40px; display: inline-flex; align-items: center; }
+  .pd-sec, .pj { margin-top: 56px; }
+  .pd-bar-in { padding: 7px 12px; } .pd-bar img { width: 36px; height: 36px; } .pd-bar .pd-btn { height: 44px; }
+  .pd-rev-bar select { min-height: 44px; font-size: 16px; }
+  .pd-wr input, .pd-wr textarea { font-size: 16px; } .pd-wr-stars button { min-width: 44px; min-height: 44px; }
+  .pd-hist button { min-height: 36px; }
+  .m-b .pd-wr { display: grid; }
+  .pd-rev-all { width: 100%; margin-top: 14px; }
+  .pd-fbt-in { grid-template-columns: minmax(0, 1fr); } .pd-fbt-imgs { gap: 6px; } .pd-fbt-img { flex: 0 1 88px; width: auto; min-width: 0; }
+  /* A: shorter */
+  .m-a .pj-pin { max-width: none; } .m-a .pj-art { aspect-ratio: auto; height: 270px; }
+  .m-a .pj-nav { gap: 4px; margin-top: 12px; } .m-a .pj-nav li { padding: 9px 4px; font-size: 13px; line-height: 1.2; background: #fff; border: 1.5px solid var(--line); } .m-a .pj-nav li.on { background: var(--ink); border-color: var(--ink); }
+  .m-a .pj-nav li:focus-visible { outline: 3px solid var(--plum); outline-offset: 2px; }
+  .m-a .pj-sgrid { gap: 12px; } .m-a .pj-ch:not(.cur) { display: none; }
+  .m-a .pj-ings { gap: 8px; } .m-a .pj-ings li { padding: 12px 14px; }
+  .m-a .pd-rev-sum { padding: 18px 20px; } .m-a .pd-rev-sum .big { font-size: 44px; }
+  .m-a .pd-swipe { display: block; margin: -6px 0 10px; color: var(--plum); font-size: 14.5px; font-weight: 700; }
+  .m-a .pd-cmp table { min-width: 640px; }
+  .m-a .pd-cmp th:first-child { position: sticky; inset-inline-start: 0; z-index: 2; width: 104px; background: #fff; box-shadow: 1px 0 0 var(--line); }
+  [dir="rtl"] .m-a .pd-cmp th:first-child { box-shadow: -1px 0 0 var(--line); }
+  .m-a .pd-cmp th, .m-a .pd-cmp td { padding: 12px; } .m-a .pd-cmp-p span { height: 104px; }
+}

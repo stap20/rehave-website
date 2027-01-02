@@ -37,7 +37,7 @@
   const SKIP = 'script,style,noscript,textarea,code,[translate="no"],.ltr,[dir="ltr"]';
   const ATTRS = ['placeholder', 'aria-label', 'alt', 'title'];
   const PAGE = /^(?!ar\/|[a-z]+:|#|\/\/|assets\/)[\w./-]+\.html(?:[?#].*)?$/i;
-  const url = (h) => (typeof h === 'string' && PAGE.test(h) ? 'ar/' + h : h);
+  const url = (h) => (typeof h === 'string' && h[0] !== '/' && PAGE.test(h) ? 'ar/' + h : h);
 
   function doText(n) {
     const p = n.parentElement;
