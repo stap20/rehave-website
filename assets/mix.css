@@ -737,14 +737,15 @@ html.sheet-lock, html.sheet-lock body { overflow: hidden; }
   .mix .s-podium .vp-opts button { height: 38px; } .mix .s-podium .vp-sc .vp-opts { gap: 14px; padding: 4px; } .mix .s-podium .vp-sc .vp-opts button { position: relative; width: 28px; height: 28px; }
   .mix .s-podium .vp-sc .vp-opts button::after { content: ""; position: absolute; inset: -7px; }
   .mix .sp-crumb a, .mix .pd-crumb a { display: inline-block; padding: 10px 2px; margin: -10px 0; }
-  /* moments: one straight swipe row */
-  .mix #moments { display: block; padding: 56px 0 12px; }
-  .mo-rail { display: flex; gap: 14px; margin-top: 26px; padding: 4px 16px 26px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none; }
-  .mo-rail::-webkit-scrollbar { display: none; }
-  .mo-rail > .stack { flex: 0 0 84%; max-width: 350px; margin: 0; scroll-snap-align: start; }
-  .mo-rail .card { height: 100%; }
-  .mo-rail .card > div:first-child { height: 230px; }
-  .mo-rail .card > div:last-child { flex: 1; justify-content: space-between; gap: 14px; padding: 14px 12px 12px; }
+  /* moments: cards stop under the header and the next one slides over (like desktop, without the tilt) */
+  .mix #moments { display: block; padding: 56px 0 28px; }
+  .mo-rail { display: block; margin-top: 26px; padding: 0 16px; }
+  .mo-rail > .stack { position: sticky; top: 76px !important; margin: 0 0 34px; }
+  .mo-rail > .stack:nth-child(2) { top: 86px !important; } .mo-rail > .stack:nth-child(3) { top: 96px !important; margin-bottom: 12px; }
+  .mo-rail .card { min-height: 460px; box-shadow: 0 -6px 24px -10px rgba(91,63,120,.28), var(--shadow); }
+  .mo-rail .card > div:first-child { flex: 1 1 0; height: auto; min-height: 160px; }
+  .mo-rail .card > div:first-child img { position: absolute; inset: 0; }
+  .mo-rail .card > div:last-child { flex: none; gap: 12px; padding: 8px 10px 10px; }
   .mo-rail .card > div:last-child > div:first-child { gap: 10px; }
   .mo-rail .card > div:last-child > div:last-child { padding-block: 4px; }
   .mo-rail .h-card { font-size: 23px; line-height: 28px; }
@@ -753,7 +754,27 @@ html.sheet-lock, html.sheet-lock body { overflow: hidden; }
   .mo-rail .items-center.justify-between > div { gap: 6px; height: 30px; }
   .mo-rail .items-center.justify-between span { font-size: 13px; letter-spacing: 0; }
   .mo-rail .items-center.justify-between span:first-child { width: 28px; height: 28px; font-size: 14px; }
-  .mo-rail + .rail-dots { margin-top: -10px; }
+  /* flash + hot deals: one full card at a time */
+  .mix #s-deal-more > .hd-card, .mix #s-hot > .hd-card { flex: 0 0 100%; max-width: none; }
+  .mix #s-deal-more .bm-media, .mix #s-hot .bm-media { aspect-ratio: auto; height: 224px; }
+  .mix #s-deal-more .fl-blob, .mix #s-hot .fl-blob { width: 214px; }
+  .mix #s-deal-more .fl-cut, .mix #s-hot .fl-cut { height: 66%; bottom: 17%; max-width: 150px; }
+  /* main flash deal card: photo beside name and price, timer as on desktop */
+  #s-deal { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 18px; border-radius: 30px; }
+  #s-deal .s-deal-body { display: contents; }
+  #s-deal .s-deal-body > p { display: none; }
+  #s-deal .s-deal-art { grid-area: art; min-height: 0; }
+  #s-deal .s-deal-k { grid-area: k; height: 28px; font-size: 12px; justify-self: start; }
+  #s-deal h3 { grid-area: name; font-size: 27px; line-height: 1.08; }
+  #s-deal .s-deal-price { grid-area: price; flex-wrap: wrap; gap: 2px 12px; } #s-deal .s-deal-price b, #s-deal .s-deal-k { white-space: nowrap; }
+  #s-deal .s-cd { grid-area: cd; } #s-deal .s-claim { grid-area: claim; max-width: none; }
+  #s-deal .s-deal-body > div:last-child { grid-area: cta; }
+  #s-deal .pc-add, #s-deal .pc-step { width: 100%; justify-content: center; } #s-deal .pc-step { justify-content: space-between; }
+  #s-deal .s-sticker { width: 66px; height: 66px; font-size: 18px; top: 0; right: auto; inset-inline-end: 0; }
+  #s-deal .s-sticker small { font-size: 12px; letter-spacing: .02em; }
+  #s-deal { grid-template-columns: 150px minmax(0, 1fr); grid-template-areas: "k k" "art name" "art price" "cd cd" "claim claim" "cta cta"; column-gap: 14px; }
+  #s-deal .s-deal-art { height: 168px; } #s-deal .s-deal-art img { height: 88%; max-width: 92%; } #s-deal .s-deal-art .s-blob { width: 100%; }
+  #s-deal h3 { align-self: end; } #s-deal .s-deal-price { align-self: start; align-content: start; } #s-deal .s-deal-price b { font-size: 34px; line-height: 1.1; }
   /* the "added" note: fits the screen, sits above the sticky bar */
   .mix .toast { width: max-content; max-width: calc(100vw - 24px); white-space: normal; border-radius: 22px; line-height: 1.3; } .mix .toast img { flex: none; }
   body.mix:has(.pd-bar.on, .st-cbar.on) .toast { bottom: calc(var(--ab-h) + 72px); }
